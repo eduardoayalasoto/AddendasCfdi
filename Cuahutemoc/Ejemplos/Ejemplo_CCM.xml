@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Comprobante xmlns="http://www.sat.gob.mx/cfd/2"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.sat.gob.mx/cfd/2  http://www.sat.gob.mx/sitio_internet/cfd/2/cfdv2.xsd"
+    version="2.0" serie="FAC" folio="1" fecha="2009-01-01T12:00:00"
+    sello="aGpx1f7L8tHmonSWC8T/fpXVS78sbeIYjDxBVubLfOwf9ly1LbSylX3mKNgP5wZ8MpcQuoJp0MQqoghs1P6FHTEia6ByAQIp1YGG6hqgXHxHmEHLe/XFxdXL2HQhf0ArmGobTg4jSFON1Z3YxoljvmyEaQGoO53PJjTgASI4cfI="
+    noAprobacion="6493" anoAprobacion="2007" tipoDeComprobante="ingreso"
+    formaDePago="PAGO EN UNA SOLA EXHIBICION" subTotal="100.00" total="116.00"
+    noCertificado="00001000000001433806">
+    <Emisor rfc="XAXX010101000" nombre="Empresa de Prueba CCM">
+        <DomicilioFiscal calle="Dato_Calle" noExterior="#_Exterior" colonia="Dato_Colonia"
+            municipio="Dato_Municipio" estado="Dato_Estado" pais="Dato_Pais" codigoPostal="Dato_CP"/>
+        <ExpedidoEn calle="Dato_Calle" noExterior="#_Exterior" colonia="Dato_Colonia"
+            municipio="Dato_Municipio" estado="Dato_Estado" pais="Dato_Pais" codigoPostal="Dato_CP"
+        />
+    </Emisor>
+    <Receptor rfc="CCM010710UU1" nombre="CERVEZAS CUAUHTEMOC MOCTEZUMA, S.A. DE C.V.">
+        <Domicilio calle="AV. ALFONSO REYES" noExterior="2202" colonia="COL. BELLA VISTA"
+            municipio="MONTERREY" estado="NL" pais="MEXICO" codigoPostal="64410"/>
+    </Receptor>
+    <Conceptos>
+        <Concepto cantidad="10" descripcion="Producto 1" valorUnitario="10.00" importe="100.00"/>
+    </Conceptos>
+    <Impuestos>
+        <Traslados>
+            <Traslado impuesto="IVA" tasa="16.00" importe="16.00"/>
+        </Traslados>
+    </Impuestos>
+    <Addenda>
+        <Documento>
+            <FacturaFemsa>
+                <noVersAdd>1</noVersAdd>
+                <claseDoc>1</claseDoc>
+                <noSociedad>0083</noSociedad>
+                <noProveedor>0013101010</noProveedor>
+                <noPedido>4501440813</noPedido>
+                <moneda>MXN</moneda>
+                <noEntrada>5000337077</noEntrada>
+                <noRemision>80237625</noRemision>
+                <noSocio/>
+                <centroCostos/>
+                <iniPerLiq/>
+                <finPerLiq/>
+                <retencion1/>
+                <retencion2/>
+                <email>correo_proveedor@proveedor.com</email>
+            </FacturaFemsa>
+        </Documento>
+    </Addenda>
+</Comprobante>

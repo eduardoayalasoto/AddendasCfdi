@@ -1,0 +1,1659 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:MODELO="http://www.gmodelo.com.mx/CFD/Addenda/Receptor" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.gmodelo.com.mx/CFD/Addenda/Receptor" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:element name="AddendaModelo">
+		<xs:annotation>
+			<xs:documentation>Nodo opcional para recibir las extensiones al presente formato que sean de utilidad al contribuyente. Para las reglas de uso del mismo, referirse al formato de origen.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="requestForPayment">
+					<xs:annotation>
+						<xs:documentation>Bloque que contiene información del mensaje.</xs:documentation>
+					</xs:annotation>
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="requestForPaymentIdentification">
+								<xs:annotation>
+									<xs:documentation>Bloque que contiene información del tipo de mensaje.</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="entityType">
+											<xs:annotation>
+												<xs:documentation>Se debe indicar:«FA» si se trata de Factura y Nota de Cargo. «AN» si se trata de Anticipo. «ND» si se trata de Nota de Crédito x devolución. «NA» si se trata de Nota de Crédito por ajuste en precio. «NE» si se trata de Nota de Crédito por descuento. «CO» factura de Mercancías en Consignación.</xs:documentation>
+											</xs:annotation>
+											<xs:simpleType>
+												<xs:restriction base="xs:NMTOKEN">
+													<xs:enumeration value="FA"/>
+													<xs:enumeration value="AN"/>
+													<xs:enumeration value="ND"/>
+													<xs:enumeration value="NA"/>
+													<xs:enumeration value="NE"/>
+													<xs:enumeration value="FS"/>
+												</xs:restriction>
+											</xs:simpleType>
+										</xs:element>
+										<xs:element name="uniqueCreatorIdentification">
+											<xs:annotation>
+												<xs:documentation> Número asignado por el emisor a la factura. Este numero será el numero de factura que estará estructurado de la siguiente manera: serie+folio.</xs:documentation>
+											</xs:annotation>
+											<xs:simpleType>
+												<xs:restriction base="xs:string">
+													<xs:minLength value="1"/>
+													<xs:maxLength value="17"/>
+												</xs:restriction>
+											</xs:simpleType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="specialInstruction" maxOccurs="4">
+								<xs:annotation>
+									<xs:documentation>Numero de serie+ no de folio / Timbre de la factura.</xs:documentation>
+								</xs:annotation>
+								<xs:complexType mixed="true">
+									<xs:sequence>
+										<xs:element name="text" maxOccurs="15">
+											<xs:annotation>
+												<xs:documentation>Texto general de la factura. Para el caso de nota de credito poner el descriptivo del concepto.</xs:documentation>
+											</xs:annotation>
+											<xs:simpleType>
+												<xs:restriction base="xs:string">
+													<xs:minLength value="1"/>
+													<xs:maxLength value="255"/>
+												</xs:restriction>
+											</xs:simpleType>
+										</xs:element>
+									</xs:sequence>
+									<xs:attribute name="code" use="required">
+										<xs:annotation>
+											<xs:documentation>AAB=Condiciones de pago DUT=Información de impuestos (Pedimentos)PUR=Información de compras ZZZ =Importe con letra</xs:documentation>
+										</xs:annotation>
+										<xs:simpleType>
+											<xs:restriction base="xs:NMTOKEN">
+												<xs:maxLength value="3"/>
+												<xs:minLength value="1"/>
+												<xs:enumeration value="AAB"/>
+												<xs:enumeration value="DUT"/>
+												<xs:enumeration value="PUR"/>
+												<xs:enumeration value="ZZZ"/>
+											</xs:restriction>
+										</xs:simpleType>
+									</xs:attribute>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="orderIdentification" minOccurs="0">
+								<xs:annotation>
+									<xs:documentation>Bloque que contiene los datos de la orden de compra relacionada al CFD</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="referenceIdentification">
+											<xs:annotation>
+												<xs:documentation>Número de  pedido (comprador) a la que hace referencia la factura.</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:simpleContent>
+													<xs:extension base="xs:string">
+														<xs:attribute name="type" use="required">
+															<xs:annotation>
+																<xs:documentation>ON = Número de pedido</xs:documentation>
+															</xs:annotation>
+															<xs:simpleType>
+																<xs:restriction base="xs:NMTOKEN">
+																	<xs:enumeration value="ON"/>
+																</xs:restriction>
+															</xs:simpleType>
+														</xs:attribute>
+													</xs:extension>
+												</xs:simpleContent>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="ReferenceDate" type="xs:date" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Fecha del pedido mencionado en la etiqueta anterior. Formato: AAAAMMDD.</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="AdditionalInformation" minOccurs="0">
+								<xs:annotation>
+									<xs:documentation>Estable el inicio de AdditionalInformation. Debe agregarse un bloque para cada referencia que se desee agregar</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="referenceIdentification">
+											<xs:annotation>
+												<xs:documentation>Serie-Folio / Timbre de la factura que hace referencia la nota de crédito</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:simpleContent>
+													<xs:extension base="xs:string">
+														<xs:attribute name="type" use="required">
+															<xs:annotation>
+																<xs:documentation>IV = FACTURA A LA CUAL HACE REFERENCIA LA NOTA DE CRÉDITO</xs:documentation>
+															</xs:annotation>
+															<xs:simpleType>
+																<xs:restriction base="xs:NMTOKEN">
+																	<xs:enumeration value="IV"/>
+																</xs:restriction>
+															</xs:simpleType>
+														</xs:attribute>
+													</xs:extension>
+												</xs:simpleContent>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="DeliveryNote" minOccurs="0">
+								<xs:annotation>
+									<xs:documentation>Establece el inicio del bloque Delivery Note.</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="referenceIdentification" maxOccurs="30">
+											<xs:annotation>
+												<xs:documentation>Numero de folio. Número emitido por el comprador cuando recibe la mercancía que es facturada.</xs:documentation>
+											</xs:annotation>
+											<xs:simpleType>
+												<xs:restriction base="xs:string">
+													<xs:minLength value="1"/>
+													<xs:maxLength value="35"/>
+												</xs:restriction>
+											</xs:simpleType>
+										</xs:element>
+										<xs:element name="ReferenceDate" type="xs:date" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Fecha en que fue asignado el no. de folio de recibo Formato AAAAMMDD</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="buyer">
+								<xs:annotation>
+									<xs:documentation>Bloque que indica los datos  del comprador</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="gln">
+											<xs:annotation>
+												<xs:documentation>Se indica el número global de localización (GLN) del comprador.</xs:documentation>
+											</xs:annotation>
+											<xs:simpleType>
+												<xs:restriction base="xs:string">
+													<xs:length value="13"/>
+												</xs:restriction>
+											</xs:simpleType>
+										</xs:element>
+										<xs:element name="contactInformation">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="personOrDepartmentName">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="text">
+																	<xs:annotation>
+																		<xs:documentation>Se debe indicar el número de sociedad de acuerdo al catálogo de SAP, el cual se tendrá que proporcionar al proveedor para que este pueda enviar el dato. Ej. «2007» - el cual pertenece a Torreón.</xs:documentation>
+																	</xs:annotation>
+																	<xs:simpleType>
+																		<xs:restriction base="xs:string">
+																			<xs:minLength value="1"/>
+																			<xs:maxLength value="35"/>
+																		</xs:restriction>
+																	</xs:simpleType>
+																</xs:element>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="seller" minOccurs="0">
+								<xs:annotation>
+									<xs:documentation>Bloque que indica los datos  del vendedor</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="gln">
+											<xs:annotation>
+												<xs:documentation>Se indica el número global de localización (GLN) del vendedor.</xs:documentation>
+											</xs:annotation>
+											<xs:simpleType>
+												<xs:restriction base="xs:string">
+													<xs:length value="13"/>
+												</xs:restriction>
+											</xs:simpleType>
+										</xs:element>
+										<xs:element name="alternatePartyIdentification">
+											<xs:annotation>
+												<xs:documentation>Se indica el número de proveedor, se vuelve requerido para Modelo</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:simpleContent>
+													<xs:extension base="xs:string">
+														<xs:attribute name="type" use="required">
+															<xs:simpleType>
+																<xs:restriction base="xs:NMTOKEN">
+																	<xs:minLength value="1"/>
+																	<xs:maxLength value="40"/>
+																	<xs:enumeration value="SELLER_ASSIGNED_IDENTIFIER_FOR_A_PARTY"/>
+																	<xs:enumeration value="IEPS_REFERENCE"/>
+																</xs:restriction>
+															</xs:simpleType>
+														</xs:attribute>
+													</xs:extension>
+												</xs:simpleContent>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="shipTo" minOccurs="0">
+								<xs:annotation>
+									<xs:documentation>Bloque que indica el inicio de ShipTo</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="gln" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Se indica el número global de localización (GLN) de la ubicación a entregar la mercancía</xs:documentation>
+											</xs:annotation>
+											<xs:simpleType>
+												<xs:restriction base="xs:string">
+													<xs:length value="13"/>
+												</xs:restriction>
+											</xs:simpleType>
+										</xs:element>
+										<xs:element name="nameAndAddress" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence maxOccurs="unbounded">
+													<xs:element name="name" minOccurs="0">
+														<xs:simpleType>
+															<xs:restriction base="xs:string">
+																<xs:minLength value="1"/>
+																<xs:maxLength value="35"/>
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+													<xs:element name="streetAddressOne" minOccurs="0">
+														<xs:annotation>
+															<xs:documentation>Domicilio a donde se embarcara la mercancía: Calle, número exterior, número interior y colonias</xs:documentation>
+														</xs:annotation>
+														<xs:simpleType>
+															<xs:restriction base="xs:string">
+																<xs:minLength value="1"/>
+																<xs:maxLength value="35"/>
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+													<xs:element name="city" minOccurs="0">
+														<xs:annotation>
+															<xs:documentation>Ciudad donde se encuentra el domicilio a donde se embarcará en texto claro</xs:documentation>
+														</xs:annotation>
+														<xs:simpleType>
+															<xs:restriction base="xs:string">
+																<xs:minLength value="1"/>
+																<xs:maxLength value="35"/>
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+													<xs:element name="postalCode" minOccurs="0">
+														<xs:annotation>
+															<xs:documentation>Código Postal</xs:documentation>
+														</xs:annotation>
+														<xs:simpleType>
+															<xs:restriction base="xs:string">
+																<xs:minLength value="1"/>
+																<xs:maxLength value="9"/>
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="InvoiceCreator">
+								<xs:annotation>
+									<xs:documentation>Código Postal</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="gln" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Se indica el número global de localización (GLN) de la ubicación a entregar la mercancía</xs:documentation>
+											</xs:annotation>
+											<xs:simpleType>
+												<xs:restriction base="xs:string">
+													<xs:length value="13"/>
+												</xs:restriction>
+											</xs:simpleType>
+										</xs:element>
+										<xs:element name="alternatePartyIdentification">
+											<xs:annotation>
+												<xs:documentation>Se debe de indicar el número de acreedor. Es requerido</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:simpleContent>
+													<xs:extension base="xs:string">
+														<xs:attribute name="type" use="required">
+															<xs:annotation>
+																<xs:documentation>Código para identificar qué tipo de identificación secundaria se le asignó al proveedor VA  =Identificación Tributaria. IA = Numero interno del proveedor</xs:documentation>
+															</xs:annotation>
+															<xs:simpleType>
+																<xs:restriction base="xs:NMTOKEN">
+																	<xs:length value="2"/>
+																	<xs:enumeration value="VA"/>
+																	<xs:enumeration value="IA"/>
+																</xs:restriction>
+															</xs:simpleType>
+														</xs:attribute>
+													</xs:extension>
+												</xs:simpleContent>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="nameAndAddress" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="name" minOccurs="0">
+														<xs:annotation>
+															<xs:documentation>Razón social de la empresa que emite la factura si es distinto del identificador del proveedor</xs:documentation>
+														</xs:annotation>
+														<xs:simpleType>
+															<xs:restriction base="xs:string">
+																<xs:minLength value="1"/>
+																<xs:maxLength value="35"/>
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+													<xs:element name="streetAddressOne" minOccurs="0">
+														<xs:annotation>
+															<xs:documentation>Domicilio de la empresa que mite la factura si es distinto del identificador del proveedor: calle, número exterior, número interior y colonia</xs:documentation>
+														</xs:annotation>
+														<xs:simpleType>
+															<xs:restriction base="xs:string">
+																<xs:minLength value="1"/>
+																<xs:maxLength value="35"/>
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+													<xs:element name="city" minOccurs="0">
+														<xs:annotation>
+															<xs:documentation>Ciudad</xs:documentation>
+														</xs:annotation>
+														<xs:simpleType>
+															<xs:restriction base="xs:string">
+																<xs:minLength value="1"/>
+																<xs:maxLength value="35"/>
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+													<xs:element name="postalCode" minOccurs="0">
+														<xs:annotation>
+															<xs:documentation>Código Postal</xs:documentation>
+														</xs:annotation>
+														<xs:simpleType>
+															<xs:restriction base="xs:string">
+																<xs:minLength value="1"/>
+																<xs:maxLength value="9"/>
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="Customs" minOccurs="0" maxOccurs="999999">
+								<xs:annotation>
+									<xs:documentation>Si todos los items tienen la misma información aduanera se indica</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="gln" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Se indica el número global de localización (GLN) de la aduana</xs:documentation>
+											</xs:annotation>
+											<xs:simpleType>
+												<xs:restriction base="xs:string">
+													<xs:length value="13"/>
+												</xs:restriction>
+											</xs:simpleType>
+										</xs:element>
+										<xs:element name="alternatePartyIdentification">
+											<xs:annotation>
+												<xs:documentation>Identificación secundaria</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:simpleContent>
+													<xs:extension base="xs:string">
+														<xs:attribute name="type" use="required">
+															<xs:annotation>
+																<xs:documentation>Valor Default TN</xs:documentation>
+															</xs:annotation>
+															<xs:simpleType>
+																<xs:restriction base="xs:NMTOKEN">
+																	<xs:length value="2"/>
+																	<xs:enumeration value="TN"/>
+																</xs:restriction>
+															</xs:simpleType>
+														</xs:attribute>
+													</xs:extension>
+												</xs:simpleContent>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="ReferenceDate" type="xs:date">
+											<xs:annotation>
+												<xs:documentation>Fecha pedimento</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="nameAndAddress" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="name">
+														<xs:annotation>
+															<xs:documentation>Nombre de la Aduana</xs:documentation>
+														</xs:annotation>
+														<xs:simpleType>
+															<xs:restriction base="xs:string">
+																<xs:minLength value="1"/>
+																<xs:maxLength value="35"/>
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+													<xs:element name="city">
+														<xs:annotation>
+															<xs:documentation>Ciudad de la aduana</xs:documentation>
+														</xs:annotation>
+														<xs:simpleType>
+															<xs:restriction base="xs:string">
+																<xs:minLength value="1"/>
+																<xs:maxLength value="35"/>
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="currency" minOccurs="0" maxOccurs="3">
+								<xs:annotation>
+									<xs:documentation>Se vuelve requerido para Modelo</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="currencyFunction" maxOccurs="3">
+											<xs:simpleType>
+												<xs:restriction base="xs:NMTOKEN">
+													<xs:maxLength value="16"/>
+													<xs:minLength value="1"/>
+													<xs:enumeration value="BILLING_CURRENCY"/>
+													<xs:enumeration value="PRICE_CURRENCY"/>
+													<xs:enumeration value="PAYMENT_CURRENCY"/>
+												</xs:restriction>
+											</xs:simpleType>
+										</xs:element>
+										<xs:element name="rateOfChange" type="xs:decimal" minOccurs="0"/>
+									</xs:sequence>
+									<xs:attribute name="currencyISOCode" use="required">
+										<xs:annotation>
+											<xs:documentation>Codigo tipo moneda</xs:documentation>
+										</xs:annotation>
+										<xs:simpleType>
+											<xs:restriction base="xs:NMTOKEN">
+												<xs:length value="3"/>
+												<xs:enumeration value="ADP"/>
+												<xs:enumeration value="AED"/>
+												<xs:enumeration value="AFA"/>
+												<xs:enumeration value="AFN"/>
+												<xs:enumeration value="ALL"/>
+												<xs:enumeration value="AMD"/>
+												<xs:enumeration value="ANG"/>
+												<xs:enumeration value="AOA"/>
+												<xs:enumeration value="AON"/>
+												<xs:enumeration value="AOR"/>
+												<xs:enumeration value="ARS"/>
+												<xs:enumeration value="ATS"/>
+												<xs:enumeration value="AUD"/>
+												<xs:enumeration value="AWG"/>
+												<xs:enumeration value="AZM"/>
+												<xs:enumeration value="BAM"/>
+												<xs:enumeration value="BBD"/>
+												<xs:enumeration value="BDT"/>
+												<xs:enumeration value="BEF"/>
+												<xs:enumeration value="BGN"/>
+												<xs:enumeration value="BHD"/>
+												<xs:enumeration value="BIF"/>
+												<xs:enumeration value="BMD"/>
+												<xs:enumeration value="BND"/>
+												<xs:enumeration value="BOB"/>
+												<xs:enumeration value="BRL"/>
+												<xs:enumeration value="BSD"/>
+												<xs:enumeration value="BTN"/>
+												<xs:enumeration value="BWP"/>
+												<xs:enumeration value="BYB"/>
+												<xs:enumeration value="BYR"/>
+												<xs:enumeration value="BZD"/>
+												<xs:enumeration value="CAD"/>
+												<xs:enumeration value="CDF"/>
+												<xs:enumeration value="CFP"/>
+												<xs:enumeration value="CHF"/>
+												<xs:enumeration value="CLP"/>
+												<xs:enumeration value="CNY"/>
+												<xs:enumeration value="COP"/>
+												<xs:enumeration value="CRC"/>
+												<xs:enumeration value="CSD"/>
+												<xs:enumeration value="CUP"/>
+												<xs:enumeration value="CVE"/>
+												<xs:enumeration value="CYP"/>
+												<xs:enumeration value="CZK"/>
+												<xs:enumeration value="DEM"/>
+												<xs:enumeration value="DJF"/>
+												<xs:enumeration value="DKK"/>
+												<xs:enumeration value="DOP"/>
+												<xs:enumeration value="DZD"/>
+												<xs:enumeration value="ECS"/>
+												<xs:enumeration value="EEK"/>
+												<xs:enumeration value="EGP"/>
+												<xs:enumeration value="ERN"/>
+												<xs:enumeration value="ESP"/>
+												<xs:enumeration value="ETB"/>
+												<xs:enumeration value="EUR"/>
+												<xs:enumeration value="FIM"/>
+												<xs:enumeration value="FJD"/>
+												<xs:enumeration value="FKP"/>
+												<xs:enumeration value="FRF"/>
+												<xs:enumeration value="GBP"/>
+												<xs:enumeration value="GEL"/>
+												<xs:enumeration value="GHC"/>
+												<xs:enumeration value="GIP"/>
+												<xs:enumeration value="GMD"/>
+												<xs:enumeration value="GNF"/>
+												<xs:enumeration value="GRD"/>
+												<xs:enumeration value="GTQ"/>
+												<xs:enumeration value="GWP"/>
+												<xs:enumeration value="GYD"/>
+												<xs:enumeration value="HKD"/>
+												<xs:enumeration value="HNL"/>
+												<xs:enumeration value="HRK"/>
+												<xs:enumeration value="HTG"/>
+												<xs:enumeration value="HUF"/>
+												<xs:enumeration value="IDR"/>
+												<xs:enumeration value="IEP"/>
+												<xs:enumeration value="ILS"/>
+												<xs:enumeration value="INR"/>
+												<xs:enumeration value="IQD"/>
+												<xs:enumeration value="IRR"/>
+												<xs:enumeration value="ISK"/>
+												<xs:enumeration value="ITL"/>
+												<xs:enumeration value="JMD"/>
+												<xs:enumeration value="JOD"/>
+												<xs:enumeration value="JPY"/>
+												<xs:enumeration value="KES"/>
+												<xs:enumeration value="KGS"/>
+												<xs:enumeration value="KHR"/>
+												<xs:enumeration value="KMF"/>
+												<xs:enumeration value="KPW"/>
+												<xs:enumeration value="KRW"/>
+												<xs:enumeration value="KWD"/>
+												<xs:enumeration value="KYD"/>
+												<xs:enumeration value="KZT"/>
+												<xs:enumeration value="LAK"/>
+												<xs:enumeration value="LBP"/>
+												<xs:enumeration value="LKR"/>
+												<xs:enumeration value="LRD"/>
+												<xs:enumeration value="LSL"/>
+												<xs:enumeration value="LTL"/>
+												<xs:enumeration value="LUF"/>
+												<xs:enumeration value="LVL"/>
+												<xs:enumeration value="LYD"/>
+												<xs:enumeration value="MAD"/>
+												<xs:enumeration value="MDL"/>
+												<xs:enumeration value="MGA"/>
+												<xs:enumeration value="MGF"/>
+												<xs:enumeration value="MKD"/>
+												<xs:enumeration value="MMK"/>
+												<xs:enumeration value="MNT"/>
+												<xs:enumeration value="MOP"/>
+												<xs:enumeration value="MRO"/>
+												<xs:enumeration value="MTL"/>
+												<xs:enumeration value="MUR"/>
+												<xs:enumeration value="MVR"/>
+												<xs:enumeration value="MWK"/>
+												<xs:enumeration value="MXN"/>
+												<xs:enumeration value="MYR"/>
+												<xs:enumeration value="MZM"/>
+												<xs:enumeration value="NAD"/>
+												<xs:enumeration value="NGN"/>
+												<xs:enumeration value="NIO"/>
+												<xs:enumeration value="NLG"/>
+												<xs:enumeration value="NOK"/>
+												<xs:enumeration value="NPR"/>
+												<xs:enumeration value="NZD"/>
+												<xs:enumeration value="OMR"/>
+												<xs:enumeration value="PAB"/>
+												<xs:enumeration value="PEN"/>
+												<xs:enumeration value="PGK"/>
+												<xs:enumeration value="PHP"/>
+												<xs:enumeration value="PKR"/>
+												<xs:enumeration value="PLN"/>
+												<xs:enumeration value="PTE"/>
+												<xs:enumeration value="PYG"/>
+												<xs:enumeration value="QAR"/>
+												<xs:enumeration value="RMB"/>
+												<xs:enumeration value="ROL"/>
+												<xs:enumeration value="RUB"/>
+												<xs:enumeration value="RWF"/>
+												<xs:enumeration value="SAR"/>
+												<xs:enumeration value="SBD"/>
+												<xs:enumeration value="SCR"/>
+												<xs:enumeration value="SDD"/>
+												<xs:enumeration value="SDP"/>
+												<xs:enumeration value="SEK"/>
+												<xs:enumeration value="SGD"/>
+												<xs:enumeration value="SHP"/>
+												<xs:enumeration value="SIT"/>
+												<xs:enumeration value="SKK"/>
+												<xs:enumeration value="SLL"/>
+												<xs:enumeration value="SOS"/>
+												<xs:enumeration value="SRD"/>
+												<xs:enumeration value="SRG"/>
+												<xs:enumeration value="STD"/>
+												<xs:enumeration value="SVC"/>
+												<xs:enumeration value="SYP"/>
+												<xs:enumeration value="SZL"/>
+												<xs:enumeration value="THB"/>
+												<xs:enumeration value="TJR"/>
+												<xs:enumeration value="TJS"/>
+												<xs:enumeration value="TMM"/>
+												<xs:enumeration value="TND"/>
+												<xs:enumeration value="TOP"/>
+												<xs:enumeration value="TPE"/>
+												<xs:enumeration value="TRL"/>
+												<xs:enumeration value="TRY"/>
+												<xs:enumeration value="TTD"/>
+												<xs:enumeration value="TWD"/>
+												<xs:enumeration value="TZS"/>
+												<xs:enumeration value="UAH"/>
+												<xs:enumeration value="UGX"/>
+												<xs:enumeration value="USD"/>
+												<xs:enumeration value="UYU"/>
+												<xs:enumeration value="UZS"/>
+												<xs:enumeration value="VEB"/>
+												<xs:enumeration value="VEF"/>
+												<xs:enumeration value="VND"/>
+												<xs:enumeration value="VUV"/>
+												<xs:enumeration value="WST"/>
+												<xs:enumeration value="XAF"/>
+												<xs:enumeration value="XCD"/>
+												<xs:enumeration value="XDS"/>
+												<xs:enumeration value="XEU"/>
+												<xs:enumeration value="XOF"/>
+												<xs:enumeration value="XPF"/>
+												<xs:enumeration value="YER"/>
+												<xs:enumeration value="YUM"/>
+												<xs:enumeration value="ZAR"/>
+												<xs:enumeration value="ZMK"/>
+												<xs:enumeration value="ZRN"/>
+												<xs:enumeration value="ZWD"/>
+											</xs:restriction>
+										</xs:simpleType>
+									</xs:attribute>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="paymentTerms" minOccurs="0">
+								<xs:annotation>
+									<xs:documentation>Establece el inicio del bloque Payment Terms</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="netPayment" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence minOccurs="0">
+													<xs:element name="paymentTimePeriod" minOccurs="0">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="timePeriodDue">
+																	<xs:complexType>
+																		<xs:sequence>
+																			<xs:element name="value">
+																				<xs:simpleType>
+																					<xs:restriction base="xs:string">
+																						<xs:minLength value="1"/>
+																						<xs:maxLength value="5"/>
+																					</xs:restriction>
+																				</xs:simpleType>
+																			</xs:element>
+																		</xs:sequence>
+																		<xs:attribute name="timePeriod" use="required">
+																			<xs:annotation>
+																				<xs:documentation>Valor defaul Days</xs:documentation>
+																			</xs:annotation>
+																			<xs:simpleType>
+																				<xs:restriction base="xs:NMTOKEN">
+																					<xs:minLength value="1"/>
+																					<xs:maxLength value="6"/>
+																					<xs:enumeration value="DAYS"/>
+																				</xs:restriction>
+																			</xs:simpleType>
+																		</xs:attribute>
+																	</xs:complexType>
+																</xs:element>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+												<xs:attribute name="netPaymentTermsType" use="required">
+													<xs:annotation>
+														<xs:documentation>Condiciones de pago</xs:documentation>
+													</xs:annotation>
+													<xs:simpleType>
+														<xs:restriction base="xs:NMTOKEN">
+															<xs:maxLength value="22"/>
+															<xs:minLength value="1"/>
+															<xs:enumeration value="BASIC_NET"/>
+															<xs:enumeration value="END_OF_MONTH"/>
+															<xs:enumeration value="BASIC_DISCOUNT_OFFERED"/>
+														</xs:restriction>
+													</xs:simpleType>
+												</xs:attribute>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="discountPayment" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="percentage">
+														<xs:annotation>
+															<xs:documentation>Especifica el valor de los porcentajes que serán descontados o cargados si la factura no se paga dentro del término. El porcentaje será en base al valor de la factura</xs:documentation>
+														</xs:annotation>
+														<xs:simpleType>
+															<xs:restriction base="xs:string">
+																<xs:minLength value="1"/>
+																<xs:maxLength value="5"/>
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+												</xs:sequence>
+												<xs:attribute name="discountType" use="required">
+													<xs:annotation>
+														<xs:documentation>Calificador de porcentajes. Especifica porcentajes que serán descontados o cargados si la factura no se paga dentro del término. En XML se utilizará para descuentos la etiqueta ALLOWANCE_BY_PAYMENT_ON_TIME y para penalización SANCTION ALLOWANCE_BY_PAYMENT_ON_TIME SANCTION</xs:documentation>
+													</xs:annotation>
+													<xs:simpleType>
+														<xs:restriction base="xs:NMTOKEN">
+															<xs:maxLength value="28"/>
+															<xs:minLength value="1"/>
+															<xs:enumeration value="ALLOWANCE_BY_PAYMENT_ON_TIME"/>
+															<xs:enumeration value="SANCTION"/>
+														</xs:restriction>
+													</xs:simpleType>
+												</xs:attribute>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+									<xs:attribute name="paymentTermsEvent" use="optional">
+										<xs:annotation>
+											<xs:documentation>Referencia del tiempo de pago</xs:documentation>
+										</xs:annotation>
+										<xs:simpleType>
+											<xs:restriction base="xs:NMTOKEN">
+												<xs:maxLength value="15"/>
+												<xs:minLength value="1"/>
+												<xs:enumeration value="DATE_OF_INVOICE"/>
+												<xs:enumeration value="EFFECTIVE_DATE"/>
+											</xs:restriction>
+										</xs:simpleType>
+									</xs:attribute>
+									<xs:attribute name="PaymentTermsRelationTime" use="optional">
+										<xs:annotation>
+											<xs:documentation>Valor fijo REFERENCE_AFTER</xs:documentation>
+										</xs:annotation>
+										<xs:simpleType>
+											<xs:restriction base="xs:NMTOKEN">
+												<xs:minLength value="1"/>
+												<xs:maxLength value="15"/>
+												<xs:enumeration value="REFERENCE_AFTER"/>
+											</xs:restriction>
+										</xs:simpleType>
+									</xs:attribute>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="shipmentDetail" minOccurs="0"/>
+							<xs:element name="allowanceCharge" minOccurs="0" maxOccurs="99">
+								<xs:annotation>
+									<xs:documentation>Establece incio de bloque de información de los cargos o descuentos globales por factura</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="specialServicesType" minOccurs="0">
+											<xs:simpleType>
+												<xs:restriction base="xs:NMTOKEN">
+													<xs:minLength value="1"/>
+													<xs:maxLength value="3"/>
+													<xs:enumeration value="SAB"/>
+													<xs:enumeration value="ZZZ"/>
+													<xs:enumeration value="DI"/>
+												</xs:restriction>
+											</xs:simpleType>
+										</xs:element>
+										<xs:element name="monetaryAmountOrPercentage" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="rate" minOccurs="0">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="percentage" type="xs:decimal">
+																	<xs:annotation>
+																		<xs:documentation>Cantidad monetaria o porcentaje</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+															</xs:sequence>
+															<xs:attribute name="base" use="required">
+																<xs:annotation>
+																	<xs:documentation>Valor Fijo INVOICE_VALUE</xs:documentation>
+																</xs:annotation>
+																<xs:simpleType>
+																	<xs:restriction base="xs:NMTOKEN">
+																		<xs:length value="13"/>
+																		<xs:enumeration value="INVOICE_VALUE"/>
+																	</xs:restriction>
+																</xs:simpleType>
+															</xs:attribute>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+									<xs:attribute name="allowanceChargeType" use="required">
+										<xs:annotation>
+											<xs:documentation>Indicador de cargo o descuento</xs:documentation>
+										</xs:annotation>
+										<xs:simpleType>
+											<xs:restriction base="xs:NMTOKEN">
+												<xs:minLength value="1"/>
+												<xs:maxLength value="16"/>
+												<xs:enumeration value="ALLOWANCE_GLOBAL"/>
+												<xs:enumeration value="CHARGE_GLOBAL"/>
+											</xs:restriction>
+										</xs:simpleType>
+									</xs:attribute>
+									<xs:attribute name="settlementType" use="required">
+										<xs:annotation>
+											<xs:documentation>Imputación de descuento o cargo.  Información del por qué se genera el cargo o descuento. BILL_BACK = Reclamación. OFF_INVOICE = Fuera de factura</xs:documentation>
+										</xs:annotation>
+										<xs:simpleType>
+											<xs:restriction base="xs:NMTOKEN">
+												<xs:minLength value="1"/>
+												<xs:maxLength value="11"/>
+												<xs:enumeration value="BILL_BACK"/>
+												<xs:enumeration value="OFF_INVOICE"/>
+											</xs:restriction>
+										</xs:simpleType>
+									</xs:attribute>
+									<xs:attribute name="sequenceNumber" use="optional">
+										<xs:annotation>
+											<xs:documentation>Indicador de secuencia de cálculo. Si el descuento y/o cargo no se aplica a un precio fijo, se debe incluir el indicador de la  secuencia de cálculo</xs:documentation>
+										</xs:annotation>
+										<xs:simpleType>
+											<xs:restriction base="xs:string">
+												<xs:minLength value="1"/>
+												<xs:maxLength value="15"/>
+											</xs:restriction>
+										</xs:simpleType>
+									</xs:attribute>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="lineItem" minOccurs="0" maxOccurs="9999999">
+								<xs:annotation>
+									<xs:documentation>Bloque relacionado a los concepto del CFD. Se deberá crear un bloque por cada concepto amparado por el comprobante, los bloques subsecuentes deben estar precedidos por cada "lineITem" que se especifique</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="tradeItemIdentification">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="gtin">
+														<xs:annotation>
+															<xs:documentation>Código EAN del artículo solicitado</xs:documentation>
+														</xs:annotation>
+														<xs:simpleType>
+															<xs:restriction base="xs:string">
+																<xs:minLength value="1"/>
+																<xs:maxLength value="14"/>
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="alternateTradeItemIdentification" minOccurs="0" maxOccurs="999999">
+											<xs:annotation>
+												<xs:documentation>Numero de identificación adicional para el artículo. Debe ser igual al noIdentificacion especificado en el concepto del comprobante o en su caso al número consecutivo de concepto.</xs:documentation>
+											</xs:annotation>
+											<xs:complexType mixed="true">
+												<xs:simpleContent>
+													<xs:extension base="xs:string">
+														<xs:attribute name="type" use="required">
+															<xs:annotation>
+																<xs:documentation>BUYER_ASSIGNED Número interno del comprador. SUPPLIER_ASSIGNED Número interno del vendedor. GLOBAL_TRADE_ITEM_IDENTIFICATION (SERIAL_NUMBER)</xs:documentation>
+															</xs:annotation>
+															<xs:simpleType>
+																<xs:restriction base="xs:NMTOKEN">
+																	<xs:minLength value="1"/>
+																	<xs:maxLength value="35"/>
+																	<xs:enumeration value="BUYER_ASSIGNED"/>
+																	<xs:enumeration value="SUPPLIER_ASSIGNED"/>
+																	<xs:enumeration value="SERIAL_NUMBER"/>
+																	<xs:enumeration value="GLOBAL_TRADE_ITEM_IDENTIFICATION"/>
+																</xs:restriction>
+															</xs:simpleType>
+														</xs:attribute>
+													</xs:extension>
+												</xs:simpleContent>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="tradeItemDescriptionInformation" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="longText">
+														<xs:annotation>
+															<xs:documentation>Descripción artículo</xs:documentation>
+														</xs:annotation>
+														<xs:simpleType>
+															<xs:restriction base="xs:string">
+																<xs:minLength value="1"/>
+																<xs:maxLength value="40"/>
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+												</xs:sequence>
+												<xs:attribute name="language" use="optional">
+													<xs:annotation>
+														<xs:documentation>Valores: ES=Español. EN=Inglés</xs:documentation>
+													</xs:annotation>
+													<xs:simpleType>
+														<xs:restriction base="xs:NMTOKEN">
+															<xs:length value="2"/>
+															<xs:enumeration value="ES"/>
+															<xs:enumeration value="EN"/>
+														</xs:restriction>
+													</xs:simpleType>
+												</xs:attribute>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="invoicedQuantity">
+											<xs:annotation>
+												<xs:documentation>Cantidad de producto facturada</xs:documentation>
+											</xs:annotation>
+											<xs:complexType mixed="true">
+												<xs:simpleContent>
+													<xs:extension base="xs:decimal">
+														<xs:attribute name="unitOfMeasure" type="xs:NMTOKEN" use="required">
+															<xs:annotation>
+																<xs:documentation>Unidad de medida: EA=Piezas. CA=Cajas</xs:documentation>
+															</xs:annotation>
+														</xs:attribute>
+													</xs:extension>
+												</xs:simpleContent>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="aditionalQuantity" minOccurs="0" maxOccurs="9999">
+											<xs:annotation>
+												<xs:documentation>Especificación de las unidades por empaque</xs:documentation>
+											</xs:annotation>
+											<xs:complexType mixed="true">
+												<xs:simpleContent>
+													<xs:extension base="xs:decimal">
+														<xs:attribute name="QuantityType" use="required">
+															<xs:annotation>
+																<xs:documentation>Tipo de cantidad que se esta declarando como adicional. NUM_CONSUMER_UNITS= Número unidades de consumo en unidad comercializada. FREE_GOODS = Cantidad gratis de mercancía</xs:documentation>
+															</xs:annotation>
+															<xs:simpleType>
+																<xs:restriction base="xs:NMTOKEN">
+																	<xs:minLength value="1"/>
+																	<xs:maxLength value="18"/>
+																	<xs:enumeration value="NUM_CONSUMER_UNITS"/>
+																	<xs:enumeration value="FREE_GOODS"/>
+																</xs:restriction>
+															</xs:simpleType>
+														</xs:attribute>
+													</xs:extension>
+												</xs:simpleContent>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="grossPrice" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Amount" type="xs:decimal">
+														<xs:annotation>
+															<xs:documentation>Precio Bruto del artículo sin incluir descuento ni cargos</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="netPrice" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Amount" type="xs:decimal">
+														<xs:annotation>
+															<xs:documentation>Precio neto de cada artículo</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="AdditionalInformation">
+											<xs:annotation>
+												<xs:documentation>Establece el inicio del bloque de Información adicional de referencia en el detalle de productos</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="referenceIdentification">
+														<xs:annotation>
+															<xs:documentation>Número de referencia adicional</xs:documentation>
+														</xs:annotation>
+														<xs:complexType>
+															<xs:simpleContent>
+																<xs:extension base="xs:string">
+																	<xs:attribute name="type" use="required">
+																		<xs:annotation>
+																			<xs:documentation>Solo se Acepta valor DQ  = Remisión</xs:documentation>
+																		</xs:annotation>
+																		<xs:simpleType>
+																			<xs:restriction base="xs:NMTOKEN">
+																				<xs:length value="2"/>
+																				<xs:enumeration value="DQ"/>
+																			</xs:restriction>
+																		</xs:simpleType>
+																	</xs:attribute>
+																</xs:extension>
+															</xs:simpleContent>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="Customs" minOccurs="0" maxOccurs="999999">
+											<xs:annotation>
+												<xs:documentation>Establece el inicio del bloque Customs, relacionada a la Informacion Aduanera de un concepto</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:all>
+													<xs:element name="gln" minOccurs="0">
+														<xs:annotation>
+															<xs:documentation>Se indica el número global de localización (GLN) de la aduana</xs:documentation>
+														</xs:annotation>
+														<xs:simpleType>
+															<xs:restriction base="xs:string">
+																<xs:length value="14"/>
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+													<xs:element name="alternatePartyIdentification">
+														<xs:annotation>
+															<xs:documentation>Identificación secundaria</xs:documentation>
+														</xs:annotation>
+														<xs:complexType>
+															<xs:simpleContent>
+																<xs:extension base="xs:string">
+																	<xs:attribute name="type" use="required">
+																		<xs:annotation>
+																			<xs:documentation>Valor Default TN</xs:documentation>
+																		</xs:annotation>
+																		<xs:simpleType>
+																			<xs:restriction base="xs:NMTOKEN">
+																				<xs:length value="2"/>
+																				<xs:enumeration value="TN"/>
+																			</xs:restriction>
+																		</xs:simpleType>
+																	</xs:attribute>
+																</xs:extension>
+															</xs:simpleContent>
+														</xs:complexType>
+													</xs:element>
+													<xs:element name="ReferenceDate" type="xs:date">
+														<xs:annotation>
+															<xs:documentation>Fecha pedimento</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="nameAndAddress">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="name">
+																	<xs:annotation>
+																		<xs:documentation>Nombre de la Aduana</xs:documentation>
+																	</xs:annotation>
+																	<xs:simpleType>
+																		<xs:restriction base="xs:string">
+																			<xs:minLength value="1"/>
+																			<xs:maxLength value="35"/>
+																		</xs:restriction>
+																	</xs:simpleType>
+																</xs:element>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:all>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="LogisticUnits" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Inicio de bloque LogisticUnits</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="serialShippingContainerCode">
+														<xs:annotation>
+															<xs:documentation>Rangos de identidificación de productos. información usuada para identificación logistica</xs:documentation>
+														</xs:annotation>
+														<xs:complexType>
+															<xs:simpleContent>
+																<xs:extension base="xs:string">
+																	<xs:attribute name="type" use="required">
+																		<xs:annotation>
+																			<xs:documentation>Requerido si se especifica Additional Quantity. Calificador del numero de identidad. información usada para identificación logistica. BJ Código Seriado de Unidad de Envío. SRV Número global de unidades de comercialización.</xs:documentation>
+																		</xs:annotation>
+																		<xs:simpleType>
+																			<xs:restriction base="xs:NMTOKEN">
+																				<xs:minLength value="1"/>
+																				<xs:maxLength value="3"/>
+																				<xs:enumeration value="BJ"/>
+																				<xs:enumeration value="SRV"/>
+																			</xs:restriction>
+																		</xs:simpleType>
+																	</xs:attribute>
+																</xs:extension>
+															</xs:simpleContent>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="palletInformation" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Establece el inicio del bloque PalletInformation</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:all>
+													<xs:element name="palletQuantity">
+														<xs:annotation>
+															<xs:documentation>Numero de paquetes</xs:documentation>
+														</xs:annotation>
+														<xs:simpleType>
+															<xs:restriction base="xs:string">
+																<xs:minLength value="1"/>
+																<xs:maxLength value="15"/>
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+													<xs:element name="description">
+														<xs:annotation>
+															<xs:documentation>Descripcion del empaquetado</xs:documentation>
+														</xs:annotation>
+														<xs:complexType mixed="true">
+															<xs:simpleContent>
+																<xs:extension base="xs:string">
+																	<xs:attribute name="type" use="required">
+																		<xs:annotation>
+																			<xs:documentation>Tipo de empaquetado: EXCHANGE_PALLETS Palet sin retorno. RETURN_PALLETS Palet retornable. PALLET_80x100 Palet 80 X 100. CASE Cajon. BOX Caja.</xs:documentation>
+																		</xs:annotation>
+																		<xs:simpleType>
+																			<xs:restriction base="xs:NMTOKEN">
+																				<xs:maxLength value="35"/>
+																				<xs:minLength value="1"/>
+																				<xs:enumeration value="EXCHANGE_PALLETS"/>
+																				<xs:enumeration value="RETURN_PALLETS"/>
+																				<xs:enumeration value="PALLET_80x100"/>
+																				<xs:enumeration value="CASE"/>
+																				<xs:enumeration value="BOX"/>
+																			</xs:restriction>
+																		</xs:simpleType>
+																	</xs:attribute>
+																</xs:extension>
+															</xs:simpleContent>
+														</xs:complexType>
+													</xs:element>
+													<xs:element name="transport">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="methodOfPayment">
+																	<xs:annotation>
+																		<xs:documentation>Pago de trasporte de embalaje: PREPAID_BY_SELLER Pagado por el proveedor. PAID_BY_BUYER Pagado por el comprador.</xs:documentation>
+																	</xs:annotation>
+																	<xs:simpleType>
+																		<xs:restriction base="xs:NMTOKEN">
+																			<xs:maxLength value="17"/>
+																			<xs:minLength value="1"/>
+																			<xs:enumeration value="PREPAID_BY_SELLER"/>
+																			<xs:enumeration value="PAID_BY_BUYER"/>
+																		</xs:restriction>
+																	</xs:simpleType>
+																</xs:element>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:all>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="extendedAttributes" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Por cada lote del producto facturado</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="lotNumber" maxOccurs="10">
+														<xs:annotation>
+															<xs:documentation>No. Consecutivo de cada lote de producto facturado</xs:documentation>
+														</xs:annotation>
+														<xs:complexType>
+															<xs:simpleContent>
+																<xs:extension base="xs:string">
+																	<xs:attribute name="productionDate" type="xs:date" use="optional">
+																		<xs:annotation>
+																			<xs:documentation>Fecha de producción del lote Formato YYMMDD</xs:documentation>
+																		</xs:annotation>
+																	</xs:attribute>
+																</xs:extension>
+															</xs:simpleContent>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="allowanceCharge" minOccurs="0" maxOccurs="99">
+											<xs:annotation>
+												<xs:documentation>Deberá crearse un bloque por cada Cargo Subsidiado que deba especificarse para el concepto</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="specialServicesType" minOccurs="0">
+														<xs:annotation>
+															<xs:documentation>Se bede indicar: ZZZ Fondo de Garantía. SAB Anticipo. DI Otro descuento.</xs:documentation>
+														</xs:annotation>
+														<xs:simpleType>
+															<xs:restriction base="xs:NMTOKEN">
+																<xs:maxLength value="3"/>
+																<xs:minLength value="1"/>
+																<xs:enumeration value="SAB"/>
+																<xs:enumeration value="ZZZ"/>
+																<xs:enumeration value="DI"/>
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+													<xs:element name="monetaryAmountOrPercentage">
+														<xs:annotation>
+															<xs:documentation>Cantidad monetaria o porcentaje</xs:documentation>
+														</xs:annotation>
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="percentagePerUnit">
+																	<xs:annotation>
+																		<xs:documentation>Porcentaje del cargo o descuento</xs:documentation>
+																	</xs:annotation>
+																	<xs:simpleType>
+																		<xs:restriction base="xs:string">
+																			<xs:minLength value="1"/>
+																			<xs:maxLength value="5"/>
+																		</xs:restriction>
+																	</xs:simpleType>
+																</xs:element>
+																<xs:element name="ratePerUnit" minOccurs="0">
+																	<xs:complexType>
+																		<xs:sequence>
+																			<xs:element name="amountPerUnit">
+																				<xs:annotation>
+																					<xs:documentation>Importe monetario del cargo o descuento por unidad</xs:documentation>
+																				</xs:annotation>
+																				<xs:simpleType>
+																					<xs:restriction base="xs:string">
+																						<xs:minLength value="1"/>
+																						<xs:maxLength value="5"/>
+																					</xs:restriction>
+																				</xs:simpleType>
+																			</xs:element>
+																		</xs:sequence>
+																	</xs:complexType>
+																</xs:element>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+												<xs:attribute name="allowanceChargeType" use="required">
+													<xs:annotation>
+														<xs:documentation>Indicador de cargo o descuento</xs:documentation>
+													</xs:annotation>
+													<xs:simpleType>
+														<xs:restriction base="xs:NMTOKEN">
+															<xs:minLength value="1"/>
+															<xs:maxLength value="16"/>
+															<xs:enumeration value="ALLOWANCE_GLOBAL"/>
+															<xs:enumeration value="CHARGE_GLOBAL"/>
+														</xs:restriction>
+													</xs:simpleType>
+												</xs:attribute>
+												<xs:attribute name="settlementType" use="optional">
+													<xs:annotation>
+														<xs:documentation>Imputación de descuento o cargo. Información del por qué se genera el cargo o descuento: OFF_INVOICE fuera de factura. CHARGE_TO_BE_PAID_BY_VENDOR Costo a cargo del proveedor. CHARGE_TO_BE_PAID_BY_CUSTOMER Costo a cargo del cliente.</xs:documentation>
+													</xs:annotation>
+													<xs:simpleType>
+														<xs:restriction base="xs:NMTOKEN">
+															<xs:minLength value="1"/>
+															<xs:maxLength value="29"/>
+															<xs:enumeration value="OFF_INVOICE"/>
+															<xs:enumeration value="CHARGE_TO_BE_PAID_BY_VENDOR"/>
+															<xs:enumeration value="CHARGE_TO_BE_PAID_BY_CUSTOMER"/>
+														</xs:restriction>
+													</xs:simpleType>
+												</xs:attribute>
+												<xs:attribute name="sequenceNumber" use="optional">
+													<xs:annotation>
+														<xs:documentation>Indicador de secuencia de cálculo. Si el descuento y/o cargo no se aplica a un precio fijo, se debe incluir el indicador de la secuencia de cálculo</xs:documentation>
+													</xs:annotation>
+													<xs:simpleType>
+														<xs:restriction base="xs:string">
+															<xs:minLength value="1"/>
+															<xs:maxLength value="15"/>
+														</xs:restriction>
+													</xs:simpleType>
+												</xs:attribute>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="tradeItemTaxInformation" minOccurs="0" maxOccurs="99">
+											<xs:annotation>
+												<xs:documentation>Deberá crearse un bloque por cada impuesto que deba especificarse para el concepto</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:all>
+													<xs:element name="taxTypeDescription">
+														<xs:annotation>
+															<xs:documentation>Tipo de arancel, impuesto o cuota. Para efectos prácticos se utilizarán los mismos calificadores de EDIFACT</xs:documentation>
+														</xs:annotation>
+														<xs:simpleType>
+															<xs:restriction base="xs:NMTOKEN">
+																<xs:length value="3"/>
+																<xs:enumeration value="GST"/>
+																<xs:enumeration value="VAT"/>
+																<xs:enumeration value="LAC"/>
+																<xs:enumeration value="AAA"/>
+																<xs:enumeration value="ADD"/>
+																<xs:enumeration value="FRE"/>
+																<xs:enumeration value="LOC"/>
+																<xs:enumeration value="STT"/>
+																<xs:enumeration value="OTH"/>
+																<xs:enumeration value="GSE"/>
+																<xs:enumeration value="VAE"/>
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+													<xs:element name="referenceNumber" minOccurs="0">
+														<xs:annotation>
+															<xs:documentation>Numero de identificación del impuesto. Numero asignado al comprador por una jurisdicción de impuesto</xs:documentation>
+														</xs:annotation>
+														<xs:simpleType>
+															<xs:restriction base="xs:string">
+																<xs:minLength value="1"/>
+																<xs:maxLength value="20"/>
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+													<xs:element name="tradeItemTaxAmount" minOccurs="0">
+														<xs:annotation>
+															<xs:documentation>Monto del impuesto</xs:documentation>
+														</xs:annotation>
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="taxPercentage" type="xs:decimal">
+																	<xs:annotation>
+																		<xs:documentation>Porcentaje del impuesto</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="taxAmount" type="xs:decimal">
+																	<xs:annotation>
+																		<xs:documentation>Monto del impuesto</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+													<xs:element name="taxCategory" minOccurs="0">
+														<xs:annotation>
+															<xs:documentation>Identificador de impuesto retenido o transferido</xs:documentation>
+														</xs:annotation>
+														<xs:simpleType>
+															<xs:restriction base="xs:NMTOKEN">
+																<xs:minLength value="0"/>
+																<xs:maxLength value="11"/>
+																<xs:enumeration value="TRANSFERIDO"/>
+																<xs:enumeration value="RETENIDO"/>
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+												</xs:all>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="totalLineAmount">
+											<xs:annotation>
+												<xs:documentation>Bloque para indicar los precios totales de las líneas de artículos</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="grossAmount" minOccurs="0">
+														<xs:annotation>
+															<xs:documentation>Precio bruto de todos los articulos</xs:documentation>
+														</xs:annotation>
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="Amount" type="xs:decimal"/>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+													<xs:element name="netAmount">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="Amount" type="xs:decimal">
+																	<xs:annotation>
+																		<xs:documentation>Precio neto de todos los artículos</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+									<xs:attribute name="type" use="optional" default="SimpleInvoiceLineItemType">
+										<xs:simpleType>
+											<xs:restriction base="xs:string">
+												<xs:minLength value="1"/>
+												<xs:maxLength value="32"/>
+											</xs:restriction>
+										</xs:simpleType>
+									</xs:attribute>
+									<xs:attribute name="number" use="optional">
+										<xs:simpleType>
+											<xs:restriction base="xs:integer">
+												<xs:totalDigits value="5"/>
+												<xs:fractionDigits value="0"/>
+											</xs:restriction>
+										</xs:simpleType>
+									</xs:attribute>
+									<xs:attribute name="orderLineNumber" use="required">
+										<xs:annotation>
+											<xs:documentation>Se agrega atributo para especificar la posicion del pedido</xs:documentation>
+										</xs:annotation>
+										<xs:simpleType>
+											<xs:restriction base="xs:integer">
+												<xs:totalDigits value="10"/>
+												<xs:fractionDigits value="0"/>
+											</xs:restriction>
+										</xs:simpleType>
+									</xs:attribute>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="totalAmount" minOccurs="0">
+								<xs:annotation>
+									<xs:documentation>Bloque para indicar el total</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="Amount" type="xs:decimal">
+											<xs:annotation>
+												<xs:documentation>Monto total de las lineas de artículos</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="TotalAllowanceCharge" minOccurs="0" maxOccurs="999999">
+								<xs:annotation>
+									<xs:documentation>Bloque para indicar información de descuentos totales</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="specialServicesType" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>
+													Se debe indicar en el valor de este campo: «ZZZ» Si se trata de Fondo de Garantía. «SAB» Si se trata de Anticipo. «DI» Si se trata de otro descuento
+												</xs:documentation>
+											</xs:annotation>
+											<xs:simpleType>
+												<xs:restriction base="xs:NMTOKEN">
+													<xs:minLength value="1"/>
+													<xs:maxLength value="3"/>
+													<xs:enumeration value="SAB"/>
+													<xs:enumeration value="ZZZ"/>
+													<xs:enumeration value="DI"/>
+												</xs:restriction>
+											</xs:simpleType>
+										</xs:element>
+										<xs:element name="Amount" type="xs:decimal" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Monto total de los cargos o descuentos</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+									</xs:sequence>
+									<xs:attribute name="allowanceOrChargeType" use="required">
+										<xs:annotation>
+											<xs:documentation>Indicador de cargo o descuento</xs:documentation>
+										</xs:annotation>
+										<xs:simpleType>
+											<xs:restriction base="xs:NMTOKEN">
+												<xs:minLength value="1"/>
+												<xs:maxLength value="9"/>
+												<xs:enumeration value="ALLOWANCE"/>
+												<xs:enumeration value="CHARGE"/>
+											</xs:restriction>
+										</xs:simpleType>
+									</xs:attribute>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="baseAmount" minOccurs="0">
+								<xs:annotation>
+									<xs:documentation>Indica el bloque Subtotal</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="Amount" type="xs:decimal">
+											<xs:annotation>
+												<xs:documentation>Importe a pagar antes de impuestos</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="tax" minOccurs="0" maxOccurs="99">
+								<xs:annotation>
+									<xs:documentation>Bloque impuestos del documento</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="taxPercentage" type="xs:decimal" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Porcetaje de impuesto</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="taxAmount" type="xs:decimal" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Monto del impuesto</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="taxCategory" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Trasnferido o Retenido</xs:documentation>
+											</xs:annotation>
+											<xs:simpleType>
+												<xs:restriction base="xs:NMTOKEN">
+													<xs:minLength value="0"/>
+													<xs:maxLength value="11"/>
+													<xs:enumeration value="TRANSFERIDO"/>
+													<xs:enumeration value="RETENIDO"/>
+												</xs:restriction>
+											</xs:simpleType>
+										</xs:element>
+									</xs:sequence>
+									<xs:attribute name="type" use="optional">
+										<xs:annotation>
+											<xs:documentation>GST = IEPS. VAT  = Impuesto sobre el valor agregado. LAC= ISR</xs:documentation>
+										</xs:annotation>
+										<xs:simpleType>
+											<xs:restriction base="xs:NMTOKEN">
+												<xs:length value="3"/>
+												<xs:enumeration value="GST"/>
+												<xs:enumeration value="VAT"/>
+												<xs:enumeration value="LAC"/>
+												<xs:enumeration value="OTH"/>
+												<xs:enumeration value="GSE"/>
+												<xs:enumeration value="VAE"/>
+											</xs:restriction>
+										</xs:simpleType>
+									</xs:attribute>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="payableAmount" minOccurs="0">
+								<xs:annotation>
+									<xs:documentation>Indica el total a pagar.</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="Amount" type="xs:decimal">
+											<xs:annotation>
+												<xs:documentation>Monto del total a pagar</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+						<xs:attribute name="type" type="xs:string" use="optional" default="SimpleInvoiceType"/>
+						<xs:attribute name="contentVersion" type="xs:string" use="optional" default="1.3.1"/>
+						<xs:attribute name="documentStructureVersion" type="xs:string" use="required"/>
+						<xs:attribute name="documentStatus" use="required">
+							<xs:simpleType>
+								<xs:restriction base="xs:NMTOKEN">
+									<xs:enumeration value="ORIGINAL"/>
+									<xs:enumeration value="COPY"/>
+									<xs:enumeration value="REEMPLAZA"/>
+									<xs:enumeration value="DELETE"/>
+								</xs:restriction>
+							</xs:simpleType>
+						</xs:attribute>
+						<xs:attribute name="DeliveryDate" type="xs:date" use="optional"/>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>
+

@@ -1,0 +1,1679 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<adapter version="2.1">
+	<class>com.ddtek.xmlconverter.adapter.flat.Flat</class>
+	<rootName>Comprobante</rootName>
+	<pretty>-1</pretty>
+	<viewOpts>47</viewOpts>
+	<region type="lines" ignore="no">
+		<start>0</start>
+		<split>0</split>
+		<nameMode>Manual</nameMode>
+		<skipRows>0</skipRows>
+		<collapse>no</collapse>
+		<twice>yes</twice>
+		<omit>no</omit>
+		<eol>10</eol>
+		<sep>124</sep>
+		<row>
+			<rowName>inicioCFD</rowName>
+			<pattern>^00\|</pattern>
+			<field type="String">
+				<name>registro</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Always</property>
+			</field>
+			<field type="String">
+				<name>idArchivo</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>tipoCFD</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+				<lookup>
+					<key name="FAC">FACTURA</key>
+					<key name="NCR">NOTA DE CRÉDITO</key>
+					<key name="NDD">NOTA DE DÉBITO</key>
+					<key name="NCC">NOTA DE CARGO</key>
+					<key name="CPO">CARTA PORTE</key>
+					<key name="CPI">COMPROBANTE DE INGRESO</key>
+				</lookup>
+			</field>
+		</row>
+		<row>
+			<rowName>encabezadoCFD</rowName>
+			<pattern>^01\|</pattern>
+			<field type="String">
+				<name>registro</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Always</property>
+			</field>
+			<field type="String">
+				<name>idCfd</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>serie</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>folio</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>fecha</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>subTotal</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>total</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>totalTraslados</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>totalRetenidos</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>descuento</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>motivoDescuento</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>totalLetra</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>moneda</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>tipoCambio</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>referencia</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>observaciones</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>observaciones2</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>observaciones3</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+		</row>
+		<row>
+			<rowName>ExtensionEncabezado</rowName>
+			<pattern>^01A\|</pattern>
+			<field type="String">
+				<name>registro</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Always</property>
+			</field>
+			<field type="String">
+				<name>NumCtaPago</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>FolioFiscalOrig</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>SerieFolioFiscalOrig</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>FechaFolioFiscalOrig</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>MontoFolioFiscalOrig</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>LugarExpedicion</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+		</row>
+		<row>
+			<rowName>pagoCFD</rowName>
+			<pattern>^02\|</pattern>
+			<field type="String">
+				<name>registro</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Always</property>
+			</field>
+			<field type="String">
+				<name>formaPago</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>condicionesPago</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>metodoDePago</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>vencimientoPago</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>observacionesPago</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+		</row>
+		<row>
+			<rowName>receptorCFD</rowName>
+			<pattern>^03\|</pattern>
+			<field type="String">
+				<name>registro</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Always</property>
+			</field>
+			<field type="String">
+				<name>idReceptor</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>rfc</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>nombre</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>pais</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>calle</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>noExt</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>noInt</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>colonia</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>localidad</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>referencia</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>municipio</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>estado</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>codigoPostal</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>taxId</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+		</row>
+		<row>
+			<rowName>embarqueCFD</rowName>
+			<pattern>^04\|</pattern>
+			<field type="String">
+				<name>registro</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Always</property>
+			</field>
+			<field type="String">
+				<name>idEmbarque</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>nombre</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>pais</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>calle</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>noExt</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>noInt</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>colonia</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>localidad</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>referencia</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>municipio</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>estado</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>codigoPostal</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+		</row>
+		<row>
+			<rowName>conceptosCFD</rowName>
+			<pattern>^05\|</pattern>
+			<field type="String">
+				<name>registro</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Always</property>
+			</field>
+			<field type="String">
+				<name>idInterno</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>idExterno</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>cantidad</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>descripcion</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>valorUnitario</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>importe</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>unidadMedia</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>categoria</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+		</row>
+		<row>
+			<rowName>impuestosTrasladosCFD</rowName>
+			<pattern>^06\|</pattern>
+			<field type="String">
+				<name>registro</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Always</property>
+			</field>
+			<field type="String">
+				<name>impuesto</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>tasa</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>importe</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+		</row>
+		<row>
+			<rowName>impuestosRetenidosCFD</rowName>
+			<pattern>^07\|</pattern>
+			<field type="String">
+				<name>registro</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Always</property>
+			</field>
+			<field type="String">
+				<name>impuesto</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>importe</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+		</row>
+		<row>
+			<rowName>aduanasCFD</rowName>
+			<pattern>^08</pattern>
+			<field type="String">
+				<name>registro</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Always</property>
+			</field>
+			<field type="String">
+				<name>idProducto</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Never</property>
+			</field>
+			<field type="String">
+				<name>aduana</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+				<lookup>
+					<key name="10">ACAPULCO</key>
+					<key name="1">APTO INTL GRAL JUAN N ALVAREZ</key>
+					<key name="20">AGUA PRIETA</key>
+					<key name="50">SUBTENIENTE LOPEZ</key>
+					<key name="60">CIUDAD DEL CARMEN</key>
+					<key name="63">SEYBAPLAYA</key>
+					<key name="70">CIUDAD JUAREZ</key>
+					<key name="71">PUENTE INTL ZARAGOZA-ISLETA</key>
+					<key name="72">SAN JERONIMO-SANTA TERESA</key>
+					<key name="73">APTO INTL ABRAHAM GONZALEZ</key>
+					<key name="80">COATZACOALCOS</key>
+					<key name="8">ISLA PAJARITOS</key>
+					<key name="110">ENSENADA</key>
+					<key name="11">ISLA DE LOS CEDROS</key>
+					<key name="120">GUAYMAS</key>
+					<key name="121">APTO INTL GRAL IGNACIO P G</key>
+					<key name="140">LA PAZ</key>
+					<key name="142">SAN JOSE DEL CABO</key>
+					<key name="143">CABO SAN LUCAS</key>
+					<key name="144">SANTA ROSALIA</key>
+					<key name="145">LORETO</key>
+					<key name="147">PICHILINGUE</key>
+					<key name="160">MANZANILLO</key>
+					<key name="170">MATAMOROS</key>
+					<key name="171">LUCIO BLANCO-LOS INDIOS</key>
+					<key name="17">PUERTO EL MEZQUITAL</key>
+					<key name="172">APTO INTL GRAL SERVANDO C</key>
+					<key name="180">MAZATLAN</key>
+					<key name="183">TOPOLOBAMPO</key>
+					<key name="184">APTO INTL DE CULIACAN</key>
+					<key name="190">MEXICALI</key>
+					<key name="192">LOS ALGODONES</key>
+					<key name="193">SAN FELIPE</key>
+					<key name="200">MEXICO</key>
+					<key name="202">IMPORT Y EXPORT CONTENEDORES</key>
+					<key name="220">NACO</key>
+					<key name="230">NOGALES</key>
+					<key name="231">SASABE</key>
+					<key name="240">NUEVO LAREDO</key>
+					<key name="24">ESTACION SANCHEZ</key>
+					<key name="250">OJINAGA</key>
+					<key name="260">PUERTO PALOMAS</key>
+					<key name="270">PIEDRAS NEGRAS</key>
+					<key name="271">APTO INTL PLAN DE GUADALUPE</key>
+					<key name="280">PROGRESO</key>
+					<key name="282">APTO INTL LIC MANUEL C R</key>
+					<key name="300">CIUDAD REYNOSA</key>
+					<key name="302">LAS FLORES</key>
+					<key name="304">APTO INTL GRAL LUCIO BLANCO</key>
+					<key name="310">SALINA CRUZ</key>
+					<key name="31">APTO INTL DE OAXACA</key>
+					<key name="330">SAN LUIS RIO COLORADO</key>
+					<key name="340">CIUDAD MIGUEL ALEMAN</key>
+					<key name="342">GUERRERO</key>
+					<key name="370">CIUDAD HIDALGO</key>
+					<key name="372">CIUDAD TALISMAN</key>
+					<key name="376">CIUDAD CUAUHTEMOC</key>
+					<key name="37">PUERTO CHIAPAS</key>
+					<key name="371">APTO INTL DE TAPACHULA</key>
+					<key name="380">TAMPICO</key>
+					<key name="390">TECATE</key>
+					<key name="400">TIJUANA</key>
+					<key name="402">APTO INTL GRAL ABELARDO L R</key>
+					<key name="420">TUXPAN</key>
+					<key name="430">VERACRUZ</key>
+					<key name="432">APTO INTL GRAL HERIBERTO J C</key>
+					<key name="440">CIUDAD ACUÑA</key>
+					<key name="460">TORREON</key>
+					<key name="46">GOMEZ PALACIO</key>
+					<key name="461">APTO INTL GRAL GUADALUPE VICT</key>
+					<key name="470">APTO INTL DE CIUDAD DE MEXICO</key>
+					<key name="471">SATELITE</key>
+					<key name="472">CENTRO POSTAL MECANIZADO</key>
+					<key name="480">GUADALAJARA</key>
+					<key name="481">PUERTO VALLARTA</key>
+					<key name="484">TERM INTERMODAL FERROVIARIA</key>
+					<key name="500">SONOYTA</key>
+					<key name="501">SAN EMETERIO</key>
+					<key name="50">SONORA</key>
+					<key name="510">LAZARO CARDENAS</key>
+					<key name="511">APTO INTL IXTAPA-ZIHUATANEJO</key>
+					<key name="520">MONTERREY</key>
+					<key name="521">APTO INTL GRAL MARIANO ESC</key>
+					<key name="523">TERM FERR TRANS FERR MEXICANO</key>
+					<key name="530">CANCUN</key>
+					<key name="532">APTO INTL DE COZUMEL</key>
+					<key name="533">PUERTO MORELOS</key>
+					<key name="640">QUERETARO</key>
+					<key name="646">APTO INTCTL DE QUERETARO</key>
+					<key name="64">TIZAYUCA</key>
+					<key name="64">MORELIA</key>
+					<key name="650">TOLUCA</key>
+					<key name="670">CHIHUAHUA</key>
+					<key name="671">PARQUE IND LAS AMERICAS</key>
+					<key name="672">APTO INTL GRAL ROBERTO F V</key>
+					<key name="730">AGUASCALIENTES</key>
+					<key name="731">PARQUE MULTIMODAL INTERPUERTO</key>
+					<key name="733">APTO INTL PONCIANO ARRIAGA</key>
+					<key name="732">APTO INTL GRAL LEOBARDO C R</key>
+					<key name="73">LA PILA-VILLA</key>
+					<key name="734">CHICALOTE</key>
+					<key name="735">APTO INTL LIC JESUS T P</key>
+					<key name="750">PUEBLA</key>
+					<key name="751">CUERNAVACA</key>
+					<key name="752">TLAXCALA</key>
+					<key name="754">APTO INTL HERMANOS SERDAN</key>
+					<key name="75">LA CELULA</key>
+					<key name="800">COLOMBIA</key>
+					<key name="810">ALTAMIRA</key>
+					<key name="81">APTO INTL GRAL PEDRO JOSE M</key>
+					<key name="820">CIUDAD CAMARGO</key>
+					<key name="830">DOS BOCAS</key>
+					<key name="831">APTO INTL C P A CARLOS R P</key>
+					<key name="832">FRONTERA</key>
+					<key name="840">GUANAJUATO</key>
+					<key name="841">CELAYA</key>
+					<key name="842">APTO INTL DE GUANAJUATO</key>
+				</lookup>
+			</field>
+			<field type="String">
+				<name>fechaAduana</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>numeroPedimento</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>glnAduana</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>ciudadAduana</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+		</row>
+		<row>
+			<rowName>emailCFD</rowName>
+			<pattern>^09\|</pattern>
+			<field type="String">
+				<name>registro</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Always</property>
+			</field>
+			<field type="String">
+				<name>idReceptor</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>email</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>asunto</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>mensaje</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>adjunto</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+		</row>
+		<row>
+			<rowName>finCFD</rowName>
+			<pattern>^99\|</pattern>
+			<field type="String">
+				<name>registro</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Always</property>
+			</field>
+			<field type="String">
+				<name>numLineas</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+		</row>
+		
+		<row>
+			<rowName>encabezadoCostena</rowName>
+			<pattern>^370\|</pattern>
+			<field type="String">
+				<name>registro</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Always</property>
+			</field>
+			<field type="String">
+				<name>funcionDocumento</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>noOrdenCompra</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>fechaOrdenCompra</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>noNotaEntrega</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>fechaNotaEntrega</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>totalLineasProductos</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+		</row>
+		<row>
+			<rowName>instruccionesEspecialesCostena</rowName>
+			<pattern>^371\|</pattern>
+			<field type="String">
+				<name>registro</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Always</property>
+			</field>
+			<field type="String">
+				<name>codigo</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>texto</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>texto</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>texto</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>texto</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>texto</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>texto</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>texto</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>texto</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>texto</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>texto</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>texto</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>texto</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>texto</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>texto</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>texto</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+		</row>
+		<row>
+			<rowName>referenciaAdicionalCostena</rowName>
+			<pattern>^372\|</pattern>
+			<field type="String">
+				<name>registro</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Always</property>
+			</field>
+			<field type="String">
+				<name>tipo</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>referencia</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+		</row>
+		<row>
+			<rowName>compradorCostena</rowName>
+			<pattern>^373\|</pattern>
+			<field type="String">
+				<name>registro</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Always</property>
+			</field>
+			<field type="String">
+				<name>noGLn</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>contacto</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+		</row>
+		<row>
+			<rowName>vendedorCostena</rowName>
+			<pattern>^374\|</pattern>
+			<field type="String">
+				<name>registro</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Always</property>
+			</field>
+			<field type="String">
+				<name>noGLn</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>idAdicional</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>tipoId</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+		</row>
+		<row>
+			<rowName>lugarEntregaCostena</rowName>
+			<pattern>^375\|</pattern>
+			<field type="String">
+				<name>registro</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Always</property>
+			</field>
+			<field type="String">
+				<name>noGLn</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>nombre</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>domicilio</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>ciudad</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>codigoPostal</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+		</row>
+		<row>
+			<rowName>emisorCostena</rowName>
+			<pattern>^376\|</pattern>
+			<field type="String">
+				<name>registro</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Always</property>
+			</field>
+			<field type="String">
+				<name>noGLn</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>idSecundario</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>tipoIdSecundario</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>nombre</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>domicilio</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>ciudad</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>codigoPostal</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+		</row>
+		<row>
+			<rowName>divisasCostena</rowName>
+			<pattern>^377\|</pattern>
+			<field type="String">
+				<name>registro</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Always</property>
+			</field>
+			<field type="String">
+				<name>codigo</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>funcion</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>tasaCambio</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+		</row>
+		<row>
+			<rowName>informacionPagoCostena</rowName>
+			<pattern>^378\|</pattern>
+			<field type="String">
+				<name>registro</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Always</property>
+			</field>
+			<field type="String">
+				<name>terminos</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>tiempoPago</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>tipoTerminoPago</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>diasPago</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>descuentoPago</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>porcentajeDescuento</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+		</row>
+		<row>
+			<rowName>cargosDescuentosCostena</rowName>
+			<pattern>^379\|</pattern>
+			<field type="String">
+				<name>registro</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Always</property>
+			</field>
+			<field type="String">
+				<name>tipo</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>tipoEstablecido</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>secuenciaCalculo</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>motivoCargoDescuento</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>tipoTasa</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>porcentaje</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+		</row>
+		<row>
+			<rowName>conceptosCostena</rowName>
+			<pattern>^380\|</pattern>
+			<field type="String">
+				<name>registro</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Always</property>
+			</field>
+			<field type="String">
+				<name>idConcepto</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>noGtin</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>lenguajeDescripcion</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>cantidadAdicional</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>tipoCantidadAdicional</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>precioBruto</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>precioNeto</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>ordenCompra</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>codigoLogistica</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>tipoCodigoLogistica</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>noLote</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>fechaProduccionLote</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>importeBruto</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>importeNeto</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+		</row>
+		<row>
+			<rowName>idAlternoConceptosCostena</rowName>
+			<pattern>^381\|</pattern>
+			<field type="String">
+				<name>registro</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Always</property>
+			</field>
+			<field type="String">
+				<name>idConcepto</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>idAlterno</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>tipoIdAlterno</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+		</row>
+		<row>
+			<rowName>empaquetadoConceptosCostena</rowName>
+			<pattern>^382\|</pattern>
+			<field type="String">
+				<name>registro</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Always</property>
+			</field>
+			<field type="String">
+				<name>idConcepto</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>cantidadPaquetes</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>descripcion</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>tipoPaquete</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>pagoTransporte</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+		</row>
+		<row>
+			<rowName>cargosDescuentoConceptosCostena</rowName>
+			<pattern>^383\|</pattern>
+			<field type="String">
+				<name>registro</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Always</property>
+			</field>
+			<field type="String">
+				<name>idConcepto</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>indicadorCargoDescuento</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>imputacion</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>secuenciaCalculo</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>conceptoCargoDescuento</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>porcentaje</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>importe</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+		</row>
+		<row>
+			<rowName>impuestosConceptosCostena</rowName>
+			<pattern>^384\|</pattern>
+			<field type="String">
+				<name>registro</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Always</property>
+			</field>
+			<field type="String">
+				<name>idConcepto</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>impuesto</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>noReferencia</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>tasa</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>importe</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>calificador</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+		</row>
+		<row>
+			<rowName>cargosDescuentosTotalesCostena</rowName>
+			<pattern>^385\|</pattern>
+			<field type="String">
+				<name>registro</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Always</property>
+			</field>
+			<field type="String">
+				<name>indicadorcargoDescuento</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>tipoCargoDescuento</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+			<field type="String">
+				<name>monto</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+		</row>
+	</region>
+</adapter>

@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet xmlns:mad="http://www.tralix.com/metadenda/1"
+	xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+	xmlns:PSV="http://www.vwnovedades.com/volkswagen/kanseilab/shcp/2009/Addenda/PSV"
+	xmlns:tr="http://www.tralix.com/cfd/2" exclude-result-prefixes="#default PSV" version="1.0">
+	<xsl:output method="xml" omit-xml-declaration="yes" encoding="UTF-8"/>
+	<xsl:variable name="prefix" select="string('PSV:')"/>
+	<xsl:template match="/tr:Comprobante/tr:Especiales/tr:metaAddenda">
+
+		<!-- Factura-->
+		<xsl:element name="{concat($prefix,'Factura')}">
+			<xsl:attribute name="version">1.0</xsl:attribute>
+			<xsl:attribute name="tipoDocumentoFiscal">
+				<xsl:value-of select="string('FA')"/>
+			</xsl:attribute>
+			<xsl:attribute name="tipoDocumentoVWM">
+				<xsl:value-of select="string('PSV')"/>
+			</xsl:attribute>
+			<xsl:attribute name="division">
+				<xsl:value-of select="string('VW')"/>
+			</xsl:attribute>
+
+			<!-- Cancelaciones -->
+			<xsl:if test="mad:holder/mad:field[@name = 'cancelaSustituye']/@value != ''">
+				<xsl:element name="{concat($prefix,'Cancelaciones')}">
+					<xsl:attribute name="cancelaSustituye">
+						<xsl:value-of
+							select="substring(mad:holder/mad:field[@name = 'cancelaSustituye']/@value, 1, 16)"
+						/>
+					</xsl:attribute>
+				</xsl:element>
+			</xsl:if>
+			<!-- /Cancelaciones -->
+
+			<!-- Moneda-->
+			<xsl:variable name="tipoMoneda"
+				select="mad:holder/mad:field[@name = 'tipoMoneda']/@value"/>
+			<xsl:element name="{concat($prefix,'Moneda')}">
+				<xsl:attribute name="tipoMoneda">
+					<xsl:value-of select="mad:holder/mad:field[@name = 'tipoMoneda']/@value"/>
+				</xsl:attribute>
+				<xsl:if test="mad:holder/mad:field[@name = 'tipoCambio']/@value != ''">
+					<xsl:attribute name="tipoCambio">
+						<xsl:value-of
+							select="format-number(number(mad:holder/mad:field[@name = 'tipoCambio']/@value),'0.0000')"
+						/>
+					</xsl:attribute>
+				</xsl:if>
+				<xsl:attribute name="codigoImpuesto">
+					<xsl:value-of
+						select="substring(mad:holder/mad:field[@name = 'codigoImpuestoMoneda']/@value, 1, 2)"
+					/>
+				</xsl:attribute>
+			</xsl:element>
+			<!-- /Moneda-->
+
+			<!-- Proveedor-->
+			<xsl:element name="{concat($prefix,'Proveedor')}">
+				<xsl:attribute name="codigo">
+					<xsl:value-of
+						select="substring(mad:holder/mad:field[@name = 'codigoProveedor']/@value, 1, 10)"
+					/>
+				</xsl:attribute>
+				<xsl:if test="mad:holder/mad:field[@name = 'nombreProveedor']/@value != ''">
+					<xsl:attribute name="nombre">
+						<xsl:value-of
+							select="substring(mad:holder/mad:field[@name = 'nombreProveedor']/@value, 1, 35)"
+						/>
+					</xsl:attribute>
+				</xsl:if>
+				<!--xsl:attribute name="correoContacto"><xsl:value-of select="mad:holder/mad:field[@name = 'correoProveedor']/@value"/></xsl:attribute-->
+			</xsl:element>
+			<!-- /Proveedor-->
+
+			<!--NA-->
+			<!-- Origen -->
+			<!--<xsl:variable name="codigoOrigen" select="mad:holder/mad:field[@name = 'codigoOrigen']/@value"/>
+			<xsl:if test="$codigoOrigen != ''">
+				<xsl:element name="{concat($prefix,'Origen')}">
+					<xsl:attribute name="codigo"><xsl:value-of select="$codigoOrigen"/></xsl:attribute>
+					<xsl:variable name="nombreOrigen" select="mad:holder/mad:field[@name = 'nombreOrigen']/@value"/>
+					<xsl:if test="mad:holder/mad:field[@name = 'nombreOrigen']/@value != ''">
+						<xsl:attribute name="nombre"><xsl:value-of select="nombreOrigen"/></xsl:attribute>
+					</xsl:if>
+				</xsl:element>
+			</xsl:if>-->
+			<!-- /Origen -->
+
+			<!-- Solicitante -->
+			<xsl:element name="{concat($prefix,'Solicitante')}">
+				<xsl:variable name="nomSolicitante"
+					select="mad:holder/mad:field[@name = 'nomSolicitante']/@value"/>
+				<xsl:if test="$nomSolicitante != ''">
+					<xsl:attribute name="nombre">
+						<xsl:value-of select="mad:holder/mad:field[@name = 'nomSolicitante']/@value"
+						/>
+					</xsl:attribute>
+				</xsl:if>
+
+				<xsl:attribute name="correoContacto">
+					<xsl:value-of
+						select="substring(mad:holder/mad:field[@name = 'correoSolicitante']/@value, 1, 80)"
+					/>
+				</xsl:attribute>
+
+			</xsl:element>
+			<!-- /Solicitante -->
+
+			<!--  Nota Factura-->
+			<xsl:variable name="notaFactura"
+				select="mad:holder/mad:field[@name = 'notaFactura']/@value"/>
+			<xsl:if test="$notaFactura != ''">
+				<xsl:element name="{concat($prefix,'Nota')}">
+					<xsl:value-of select="$notaFactura"/>
+				</xsl:element>
+			</xsl:if>
+			<!--  /Nota Factura-->
+
+			<!-- Archivo -->
+			<xsl:for-each select="mad:holder/mad:table[@name='adjuntos']/mad:row">
+				<xsl:element name="{concat($prefix,'Archivo')}">
+
+					<xsl:attribute name="datos">
+						<xsl:value-of select="mad:column[@name = 'archivo']/@value"/>
+					</xsl:attribute>
+
+					<xsl:attribute name="tipo">
+						<xsl:value-of select="mad:column[@name = 'tipo']/@value"/>
+					</xsl:attribute>
+
+				</xsl:element>
+			</xsl:for-each>
+			<!-- /Archivo -->
+
+			<!-- Partes-->
+			<xsl:element name="{concat($prefix,'Partes')}">
+				<xsl:for-each select="mad:holder/mad:table[@name='partes']/mad:row">
+					<xsl:variable name="unidadMedida"
+						select="mad:column[@name = 'unidadMedida']/@value"/>
+
+					<!-- Parte-->
+					<xsl:element name="{concat($prefix,'Parte')}">
+						<xsl:attribute name="posicion">
+							<xsl:value-of select="position()"/>
+						</xsl:attribute>
+
+						<xsl:variable name="numeroMaterial"
+							select="mad:column[@name = 'numeroMaterial']/@value"/>
+						<xsl:if test="$numeroMaterial != ''">
+							<xsl:attribute name="numeroMaterial">
+								<xsl:value-of select="substring($numeroMaterial, 1, 18)"/>
+							</xsl:attribute>
+						</xsl:if>
+
+						<xsl:attribute name="descripcionMaterial">
+							<xsl:value-of select="mad:column[@name = 'descripcionMaterial']/@value"
+							/>
+						</xsl:attribute>
+
+						<xsl:attribute name="cantidadMaterial">
+							<xsl:value-of
+								select="format-number(number(mad:column[@name = 'cantidadMaterial']/@value),'0.0000')"
+							/>
+						</xsl:attribute>
+
+						<xsl:attribute name="unidadMedida">
+							<xsl:value-of select="mad:column[@name = 'unidadMedida']/@value"/>
+						</xsl:attribute>
+
+						<xsl:attribute name="precioUnitario">
+							<xsl:value-of
+								select="format-number(number(mad:column[@name = 'precioUnitario']/@value),'0.00000')"
+							/>
+						</xsl:attribute>
+
+						<xsl:attribute name="montoLinea">
+							<xsl:value-of
+								select="format-number(number(mad:column[@name = 'montoLinea']/@value),'0.00')"
+							/>
+						</xsl:attribute>
+
+						<xsl:if test="mad:column[@name = 'pesoBrutoPartes']/@value != ''">
+							<xsl:attribute name="pesoBruto">
+								<xsl:value-of
+									select="format-number(number(mad:column[@name = 'pesoBrutoPartes']/@value),'0.00')"
+								/>
+							</xsl:attribute>
+						</xsl:if>
+
+						<xsl:if test="mad:column[@name = 'pesoNetoPartes']/@value != ''">
+							<xsl:attribute name="pesoNeto">
+								<xsl:value-of
+									select="format-number(number(mad:column[@name = 'pesoNetoPartes']/@value),'0.00')"
+								/>
+							</xsl:attribute>
+						</xsl:if>
+
+
+						<!--xsl:attribute name="codigoImpuesto"><xsl:value-of select="mad:column[@name = 'codigoImpuestoPartes']/@value"/></xsl:attribute-->
+
+						<!-- Referencias-->
+						<xsl:element name="{concat($prefix,'Referencias')}">
+							<xsl:attribute name="ordenCompra">
+								<xsl:value-of
+									select="substring(mad:column[@name = 'ordenCompra']/@value, 1, 12)"
+								/>
+							</xsl:attribute>
+
+							<xsl:variable name="fechaRecibo"
+								select="mad:column[@name = 'fechaRecibo']/@value"/>
+							<xsl:if test="$fechaRecibo != ''">
+								<xsl:attribute name="fechaRecibo">
+									<xsl:value-of select="$fechaRecibo"/>
+								</xsl:attribute>
+							</xsl:if>
+
+							<xsl:variable name="tipoCarga"
+								select="mad:column[@name = 'tipoCarga']/@value"/>
+							<xsl:if test="tipoCarga != ''">
+								<xsl:attribute name="tipoCarga">
+									<xsl:value-of select="mad:column[@name = 'tipoCarga']/@value"/>
+								</xsl:attribute>
+							</xsl:if>
+
+							<xsl:variable name="numeroContenedor"
+								select="mad:column[@name = 'numeroContenedor']/@value"/>
+							<xsl:if test="$numeroContenedor != ''">
+								<xsl:attribute name="numeroContenedor">
+									<xsl:value-of select="$numeroContenedor"/>
+								</xsl:attribute>
+							</xsl:if>
+						</xsl:element>
+						<!-- /Referencias-->
+
+						<!-- Nota partes-->
+						<xsl:if test="mad:column/mad:table[@name='notas']/mad:row">
+
+							<xsl:for-each select="mad:column/mad:table[@name='notas']/mad:row">
+								<xsl:element name="{concat($prefix,'Nota')}">
+									<xsl:value-of select="mad:column[@name='nota']/@value"/>
+								</xsl:element>
+							</xsl:for-each>
+						</xsl:if>
+						<!-- /Nota partes-->
+
+					</xsl:element>
+					<!-- /Parte-->
+
+				</xsl:for-each>
+			</xsl:element>
+			<!-- /Partes-->
+
+		</xsl:element>
+		<!-- /PSV:Factura-->
+	</xsl:template>
+</xsl:stylesheet>

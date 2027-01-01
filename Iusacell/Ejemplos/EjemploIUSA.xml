@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Comprobante
+    xmlns = "http://www.sat.gob.mx/cfd/2"
+    xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation = "http://www.sat.gob.mx/cfd/2 http://www.sat.gob.mx/sitio_internet/cfd/2/cfdv2.xsd"
+    version = "2.0"
+    serie = "IUSA"
+    folio = "28"
+    fecha = "2010-12-07T16:53:49"
+    sello = "ALKJSDFHALKSDJFHALKSJDFHI9QUWERYOIQWUEBNQIWOERQLIEWUUUURYQWIOUEYQWEUIRYQWEIOUQWEHNRUIORHQWUIERIBFIYLWEFVOIYQHWGOIWQYEBGYWAEGFBYOL"
+    noAprobacion = "123456"
+    anoAprobacion = "2010"
+    formaDePago = "Pago en una sola exhibición"
+    noCertificado = "00001000000101911110"
+    subTotal = "4789.00"
+    total = "5555.24"
+    tipoDeComprobante = "Factura"
+    certificado = "MIIEAzCCAuugAwIBAgIUMDAwMDEwMDAwMDAxMDE5MTExMTAwDQYJKoZIhvcNAQEFBQAwggE2MTgwNgYDVQQDDC9BLkMuIGRlbCBTZXJ2aWNpbyBkZSBBZG1pbmlzdHJhY2nDs24gVHJpYnV0YXJpYTEvMC0GA1UECgwmU2VydmljaW8gZGUgQWRtaW5pc3RyYWNpw7NuIFRyaWJ1dGFyaWExHzAdBgkqhkiG9w0BCQEWEGFjb2RzQHNhdC5nb2IubXgxJjAkBgNVBAkMHUF2LiBIaWRhbGdvIDc3LCBDb2wuIEd1ZXJyZXJvMQ4wDAYDVQQRDAUwNjMwMDELMAkGA1UEBhMCTVgxGTAXBgNVBAgMEERpc3RyaXRvIEZlZGVyYWwxEzARBgNVBAcMCkN1YXVodGVtb2MxMzAxBgkqhkiG9w0BCQIMJFJlc3BvbnNhYmxlOiBGZXJuYW5kbyBNYXJ0w61uZXogQ29zczAeFw0xMDA4MTAxOTU2NDRaFw0xMjA4MDkxOTU2NDRaMIGjMRcwFQYDVQQDEw5JIEggUyBTQSBERSBDVjEXMBUGA1UEKRMOSSBIIFMgU0EgREUgQ1YxFzAVBgNVBAoTDkkgSCBTIFNBIERFIENWMSUwIwYDVQQtExxJSFM5MDA3MTlVV0EgLyBESUpNNDkwMjIxMUoxMR4wHAYDVQQFExUgLyBESUpNNDkwMjIxSERGWlJOMDQxDzANBgNVBAsTBlVOSURBRDCBnzANBgkqhkiG9w0BAQEFAAOBjQAwgYkCgYEAyJ54xaLeGSFOEuN1Oq+XvalNBo9OEF1S60SCHHZRoyumkiRv1oBab/igSplZqja6hacDOdIb9JbVjS2TLWU7vjyO/ZtxIzcvXVf1aOEScSym+zxLQahrqolCcFC1TzQYM5evySunBE8N8AT0XaIE/O1aeGCkEcVfXitx4/JjmsMCAwEAAaMdMBswDAYDVR0TAQH/BAIwADALBgNVHQ8EBAMCBsAwDQYJKoZIhvcNAQEFBQADggEBAETgOVqFVY9lDtGM5joc+YgceEvUnqJZ4ZXG2aC04yZvzIRDPq0PUxTV3dJShglN/8JU7+qvAWFaxGK4Tago9pKWEppH0JM/7GKuszyewwA4BQkBpaV7usZ+Wh7EZuHkX2NenfCabKcY2vWWMIVMk7LuWpVrvQzQVVPusfK1k+wSu0Ui2sEOiK+AMao4V2RfTe5876FUgSmkC/RuEMFO5NUji+H0cGaIXqxog3Prkg6yXeiTi3Kn7ZZ6DCiI5xuE3eB72Tfv9Oh6+9BvKNzmgsZsa7W1Lfp/eC+6f6M2EL/gNs5lk0iGRZx1g05wCXWPLdbyEfNV9PynJ2VP9aWilR0=">
+    <Emisor rfc = "Prueba" nombre = "Prueba">
+        <DomicilioFiscal
+            calle = "AV. PRUEBA"
+            noExterior = "123"
+            noInterior = "E-13"
+            colonia = "PRUEBA"
+            municipio = "PRUEBA"
+            estado = "ESTADO DE MEXICO"
+            pais = "MEXICO"
+            codigoPostal = "54321">
+        </DomicilioFiscal>
+    </Emisor>
+    <Receptor rfc = "GEL9112136Z2" nombre = "IUSACELL, S.A. DE C.V.">
+        <Domicilio
+            calle = "PRUEBA"
+            noExterior = "123"
+            colonia = "FRACC PRUEBA"
+            municipio = "MEXICO"
+            estado = "D.F."
+            pais = "MEXICO"
+            codigoPostal = "00000">
+        </Domicilio>
+    </Receptor>
+    <Conceptos>
+        <Concepto
+            cantidad = "1"
+            unidad = "PZ"
+            descripcion = "Prueba"
+            valorUnitario = "4789.00"
+            importe = "4789.00">
+        </Concepto>
+    </Conceptos>
+    <Impuestos totalImpuestosTrasladados = "766.24">
+        <Traslados>
+            <Traslado
+                impuesto = "IEPS"
+                tasa = "0.00"
+                importe = "0.00">
+            </Traslado>
+            <Traslado
+                impuesto = "IVA"
+                tasa = "16.00"
+                importe = "766.24">
+            </Traslado>
+        </Traslados>
+    </Impuestos>
+    <Addenda>
+        <if:FacturaInterfactura xmlns:if = "https://www.interfactura.com/Schemas/Documentos" TipoDocumento = "Factura">
+            <if:Emisor RI = "0000000"/>
+            <if:Receptor RI = "0010"/>
+            <if:Encabezado
+                Fecha = "2010-12-07T16:53:49"
+				MonedaDoc="MXN"
+                IVAPCT = "16"
+                Iva = "766.24"
+                SubTotal = "4789"
+                Total = "5555.24"
+                FechaEntrega = "2010-12-07T16:53:49"
+                LugarEntrega = ""
+				NumProveedor="000"
+				FolioOrdenCompra="0000">
+                <if:Cuerpo
+                    Renglon= "1"
+                    Cantidad = "1"
+                    PUnitario = "4789"
+                    Importe = "4789"
+                    Material = ""/>
+            </if:Encabezado>
+        </if:FacturaInterfactura>
+    </Addenda>
+</Comprobante>

@@ -1,0 +1,1117 @@
+<?xml version='1.0' ?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:a="http://www.tralix.com/cfd/2" xmlns:mad="http://www.tralix.com/metadenda/1">
+	<xsl:template match="/">
+		<a:Comprobante version="2.0">
+			<xsl:attribute name="cantidadLetra">
+				<xsl:value-of select="Comprobante/encabezado/totalLetra"/>
+			</xsl:attribute>
+			<xsl:if test="Comprobante/datosPago/condicionesPago">
+				<xsl:attribute name="condicionesDePago">
+					<xsl:value-of select="Comprobante/datosPago/condicionesPago"/>
+				</xsl:attribute>
+			</xsl:if>
+			<xsl:if test="Comprobante/encabezado/descuento">
+				<xsl:attribute name="descuento">
+					<xsl:value-of select="Comprobante/encabezado/descuento"/>
+				</xsl:attribute>
+			</xsl:if>
+			<xsl:if test="Comprobante/encabezado/fecha">
+				<xsl:attribute name="fecha">
+					<xsl:value-of select="Comprobante/encabezado/fecha"/>
+				</xsl:attribute>
+			</xsl:if>
+			<xsl:if test="Comprobante/datosPago/fechavencimiento">
+				<xsl:attribute name="fechaVencimiento">
+					<xsl:value-of select="Comprobante/datosPago/fechavencimiento"/>
+				</xsl:attribute>
+			</xsl:if>
+			<xsl:attribute name="folio">
+				<xsl:value-of select="Comprobante/encabezado/folio"/>
+			</xsl:attribute>
+			<xsl:choose>
+				<xsl:when test="Comprobante/datosPago/formaPago != ''">
+					<xsl:attribute name="formaDePago">
+						<xsl:value-of select="Comprobante/datosPago/formaPago"/>
+					</xsl:attribute>
+				</xsl:when>
+				<xsl:when test="Comprobante/datosPago/formaPago = ''">
+					<xsl:attribute name="formaDePago"><xsl:text>Pago en una sola Exhibición</xsl:text></xsl:attribute>
+				</xsl:when>
+				<xsl:otherwise>
+					<!--xsl:when test="not(Comprobante/datosPago/formaPago)"-->
+					<xsl:attribute name="formaDePago"><xsl:text>Pago en una sola Exhibición</xsl:text></xsl:attribute>
+				</xsl:otherwise>
+			</xsl:choose>
+			<xsl:if test="Comprobante/datosPago/metodoPago">
+				<xsl:attribute name="metodoDePago">
+					<xsl:value-of select="Comprobante/datosPago/metodoPago"/><xsl:text>  Moneda: </xsl:text>
+					<xsl:value-of select="Comprobante/encabezado/moneda"/><xsl:text>  TC.: </xsl:text>
+					<xsl:value-of select="Comprobante/encabezado/tipoCambio"/>
+				</xsl:attribute>
+			</xsl:if>
+			<xsl:if test="Comprobante/encabezado/motivoDescuento">
+				<xsl:attribute name="motivoDescuento">
+					<xsl:value-of select="Comprobante/encabezado/motivoDescuento"/>
+				</xsl:attribute>
+			</xsl:if>
+			<xsl:if test="Comprobante/encabezado/observaciones1">
+				<xsl:attribute name="observaciones">
+					<xsl:value-of select="Comprobante/encabezado/observaciones1"/>
+				</xsl:attribute>
+			</xsl:if>
+			<xsl:if test="Comprobante/encabezado/observaciones2">
+				<xsl:attribute name="observaciones2">
+					<xsl:value-of select="Comprobante/encabezado/observaciones2"/>
+				</xsl:attribute>
+			</xsl:if>
+			<xsl:if test="Comprobante/datosPago/observacionPago">
+				<xsl:attribute name="observaciones3">
+					<xsl:value-of select="Comprobante/datosPago/observacionPago"/>
+				</xsl:attribute>
+			</xsl:if>
+			<xsl:if test="Comprobante/encabezado/referencia">
+				<xsl:attribute name="referenciaMensaje">
+					<xsl:value-of select="Comprobante/encabezado/referencia"/>
+				</xsl:attribute>
+			</xsl:if>
+			<xsl:attribute name="serie">
+				<xsl:value-of select="Comprobante/encabezado/serie"/>
+			</xsl:attribute>
+			<xsl:attribute name="subTotal">
+				<xsl:value-of select="Comprobante/encabezado/subTotal"/>
+			</xsl:attribute>
+			<xsl:attribute name="total">
+				<xsl:value-of select="Comprobante/encabezado/total"/>
+			</xsl:attribute>
+			<Receptor>
+				<xsl:if test="Comprobante/datosReceptor/idReceptor">
+					<xsl:attribute name="identificador">
+						<xsl:value-of select="Comprobante/datosReceptor/idReceptor"/>
+					</xsl:attribute>
+				</xsl:if>
+				<xsl:attribute name="nombre">
+					<xsl:value-of select="Comprobante/datosReceptor/nombre"/>
+				</xsl:attribute>
+				<xsl:attribute name="rfc">
+					<xsl:value-of select="Comprobante/datosReceptor/rfc"/>
+				</xsl:attribute>
+				<Domicilio>
+					<xsl:if test="Comprobante/datosReceptor/calle">
+						<xsl:attribute name="calle">
+							<xsl:value-of select="Comprobante/datosReceptor/calle"/>
+						</xsl:attribute>
+					</xsl:if>
+					<xsl:if test="Comprobante/datosReceptor/codigoPostal">
+						<xsl:attribute name="codigoPostal">
+							<xsl:value-of select="Comprobante/datosReceptor/codigoPostal"/>
+						</xsl:attribute>
+					</xsl:if>
+					<xsl:if test="Comprobante/datosReceptor/colonia">
+						<xsl:attribute name="colonia">
+							<xsl:value-of select="Comprobante/datosReceptor/colonia"/>
+						</xsl:attribute>
+					</xsl:if>
+					<xsl:if test="Comprobante/datosReceptor/estado">
+						<xsl:attribute name="estado">
+							<xsl:value-of select="Comprobante/datosReceptor/estado"/>
+						</xsl:attribute>
+					</xsl:if>
+					<xsl:if test="Comprobante/datosReceptor/localidad">
+						<xsl:attribute name="localidad">
+							<xsl:value-of select="Comprobante/datosReceptor/localidad"/>
+						</xsl:attribute>
+					</xsl:if>
+					<xsl:if test="Comprobante/datosReceptor/municipio">
+						<xsl:attribute name="municipio">
+							<xsl:value-of select="Comprobante/datosReceptor/municipio"/>
+						</xsl:attribute>
+					</xsl:if>
+					<xsl:if test="Comprobante/datosReceptor/noExt">
+						<xsl:attribute name="noExterior">
+							<xsl:value-of select="Comprobante/datosReceptor/noExt"/>
+						</xsl:attribute>
+					</xsl:if>
+					<xsl:if test="Comprobante/datosReceptor/noInt">
+						<xsl:attribute name="noInterior">
+							<xsl:value-of select="Comprobante/datosReceptor/noInt"/>
+						</xsl:attribute>
+					</xsl:if>
+					<xsl:attribute name="pais">
+						<xsl:value-of select="Comprobante/datosReceptor/pais"/>
+					</xsl:attribute>
+					<xsl:if test="Comprobante/datosReceptor/referencia">
+						<xsl:attribute name="referencia">
+							<xsl:value-of select="Comprobante/datosReceptor/referencia"/>
+						</xsl:attribute>
+					</xsl:if>
+					<xsl:if test="Comprobante/datosReceptor/telefono">
+						<xsl:attribute name="telefono">
+							<xsl:value-of select="Comprobante/datosReceptor/telefono"/>
+						</xsl:attribute>
+					</xsl:if>
+				</Domicilio>
+				<xsl:if test="Comprobante/envioAutomatico/email">
+					<EnvioEmail>
+						<xsl:attribute name="email">
+							<xsl:value-of select="Comprobante/envioAutomatico/email"/>
+						</xsl:attribute>
+						<xsl:if test="Comprobante/envioAutomatico/asunto">
+							<xsl:attribute name="asunto">
+								<xsl:value-of select="Comprobante/envioAutomatico/asunto"/>
+							</xsl:attribute>
+							<xsl:attribute name="mensaje">
+								<xsl:value-of select="Comprobante/envioAutomatico/mensaje"/>
+							</xsl:attribute>
+							<xsl:attribute name="adjuntar">
+								<xsl:value-of select="Comprobante/envioAutomatico/adjunto"/>
+							</xsl:attribute>
+							<xsl:if test="Comprobante/envioAutomatico/tipoEnvio">
+								<xsl:attribute name="tipoEnvio">
+									<xsl:value-of select="Comprobante/envioAutomatico/tipoEnvio"/>
+								</xsl:attribute>
+							</xsl:if>
+							<xsl:if test="Comprobante/envioAutomatico/accion">
+								<xsl:attribute name="accion">
+									<xsl:value-of select="Comprobante/envioAutomatico/accion"/>
+								</xsl:attribute>
+							</xsl:if>
+						</xsl:if>
+					</EnvioEmail>
+				</xsl:if>
+			</Receptor>
+			<xsl:if test="Comprobante/datosEmbarque/pais">
+				<Embarque>
+					<xsl:if test="Comprobante/datosEmbarque/idembarque">
+						<xsl:attribute name="identificador">
+							<xsl:value-of select="Comprobante/datosEmbarque/idembarque"/>
+						</xsl:attribute>
+					</xsl:if>
+					<xsl:if test="Comprobante/datosEmbarque/nombre">
+						<xsl:attribute name="nombre">
+							<xsl:value-of select="Comprobante/datosEmbarque/nombre"/>
+						</xsl:attribute>
+					</xsl:if>
+					<Domicilio>
+						<xsl:if test="Comprobante/datosEmbarque/calle">
+							<xsl:attribute name="calle">
+								<xsl:value-of select="Comprobante/datosEmbarque/calle"/>
+							</xsl:attribute>
+						</xsl:if>
+						<xsl:if test="Comprobante/datosEmbarque/codigoPostal">
+							<xsl:attribute name="codigoPostal">
+								<xsl:value-of select="Comprobante/datosEmbarque/codigoPostal"/>
+							</xsl:attribute>
+						</xsl:if>
+						<xsl:if test="Comprobante/datosEmbarque/colonia">
+							<xsl:attribute name="colonia">
+								<xsl:value-of select="Comprobante/datosEmbarque/colonia"/>
+							</xsl:attribute>
+						</xsl:if>
+						<xsl:if test="Comprobante/datosEmbarque/estado">
+							<xsl:attribute name="estado">
+								<xsl:value-of select="Comprobante/datosEmbarque/estado"/>
+							</xsl:attribute>
+						</xsl:if>
+						<xsl:if test="Comprobante/datosEmbarque/localidad">
+							<xsl:attribute name="localidad">
+								<xsl:value-of select="Comprobante/datosEmbarque/localidad"/>
+							</xsl:attribute>
+						</xsl:if>
+						<xsl:if test="Comprobante/datosEmbarque/municipio">
+							<xsl:attribute name="municipio">
+								<xsl:value-of select="Comprobante/datosEmbarque/municipio"/>
+							</xsl:attribute>
+						</xsl:if>
+						<xsl:if test="Comprobante/datosEmbarque/noExt">
+							<xsl:attribute name="noExterior">
+								<xsl:value-of select="Comprobante/datosEmbarque/noExt"/>
+							</xsl:attribute>
+						</xsl:if>
+						<xsl:if test="Comprobante/datosEmbarque/noInt">
+							<xsl:attribute name="noInterior">
+								<xsl:value-of select="Comprobante/datosEmbarque/noInt"/>
+							</xsl:attribute>
+						</xsl:if>
+						<xsl:attribute name="pais">
+							<xsl:value-of select="Comprobante/datosEmbarque/pais"/>
+						</xsl:attribute>
+						<xsl:if test="Comprobante/datosEmbarque/referencia">
+							<xsl:attribute name="referencia">
+								<xsl:value-of select="Comprobante/datosEmbarque/referencia"/>
+							</xsl:attribute>
+						</xsl:if>
+						<xsl:if test="Comprobante/datosEmbarque/telefono">
+							<xsl:attribute name="telefono">
+								<xsl:value-of select="Comprobante/datosEmbarque/telefono"/>
+							</xsl:attribute>
+						</xsl:if>
+					</Domicilio>
+				</Embarque>
+			</xsl:if>
+			<Conceptos>
+				<xsl:for-each select="/Comprobante/datosConceptos">
+					<Concepto>
+						<xsl:attribute name="cantidad">
+							<xsl:value-of select="cantidad"/>
+						</xsl:attribute>
+						<xsl:if test="categoria">
+							<xsl:attribute name="categoria">
+								<xsl:value-of select="categoria"/>
+							</xsl:attribute>
+						</xsl:if>
+						<xsl:attribute name="descripcion">
+							<xsl:value-of select="descripcion"/>
+						</xsl:attribute>
+						<xsl:choose>
+							<xsl:when test="Comprobante/datosReceptor/rfc = 'XAXX010101000' or Comprobante/datosReceptor/rfc = 'XEXX010101000'">
+								<xsl:attribute name="importeConIVA">
+									<xsl:value-of select="importe"/>
+								</xsl:attribute>
+								<xsl:attribute name="valorUnitarioConIVA">
+									<xsl:value-of select="valorUnitario"/>
+								</xsl:attribute>
+								<xsl:attribute name="importe">
+									<xsl:value-of select="importe"/>
+								</xsl:attribute>
+								<xsl:attribute name="valorUnitario">
+									<xsl:value-of select="valorUnitario"/>
+								</xsl:attribute>
+							</xsl:when>
+							<xsl:otherwise>
+								<xsl:attribute name="importe">
+									<xsl:value-of select="importe"/>
+								</xsl:attribute>
+								<xsl:attribute name="valorUnitario">
+									<xsl:value-of select="valorUnitario"/>
+								</xsl:attribute>
+							</xsl:otherwise>
+						</xsl:choose>
+						<xsl:if test="idInterno">
+							<xsl:attribute name="noIdentificacion">
+								<xsl:value-of select="idInterno"/>
+							</xsl:attribute>
+						</xsl:if>
+						<xsl:variable name="idIN">
+							<xsl:value-of select="idInterno"/>
+						</xsl:variable>
+						<xsl:if test="idExterno">
+							<xsl:attribute name="noIdentificacionExterno">
+								<xsl:value-of select="idExterno"/>
+							</xsl:attribute>
+						</xsl:if>
+						<xsl:if test="unidadMedia">
+							<xsl:attribute name="unidad">
+								<xsl:value-of select="unidadMedia"/>
+							</xsl:attribute>
+						</xsl:if>
+						<xsl:if test="../datosInfoAduanera/aduana and ../datosInfoAduanera/fechaAduana">
+							<xsl:for-each select="/Comprobante/datosInfoAduanera">
+								<xsl:if test="$idIN = idProducto">
+									<InformacionAduanera>
+										<xsl:if test="codigoEANAduana">
+											<xsl:attribute name="gln">
+												<xsl:value-of select="codigoEANAduana"/>
+											</xsl:attribute>
+										</xsl:if>
+										<xsl:attribute name="fecha">
+											<xsl:value-of select="fechaAduana"/>
+											<!-- Formato -->
+										</xsl:attribute>
+										<xsl:if test="aduana">
+											<xsl:attribute name="aduana">
+												<xsl:value-of select="aduana"/>
+												<!-- Hasta 15 digitos -->
+											</xsl:attribute>
+										</xsl:if>
+										<xsl:attribute name="numero">
+											<xsl:value-of select="numeroPedimento"/>
+										</xsl:attribute>
+									</InformacionAduanera>
+								</xsl:if>
+							</xsl:for-each>
+						</xsl:if>
+					</Concepto>
+				</xsl:for-each>
+			</Conceptos>
+			<Impuestos>
+				<xsl:if test="Comprobante/encabezado/totalImpRetenidos">
+					<xsl:attribute name="totalImpuestosRetenidos">
+						<xsl:value-of select="Comprobante/encabezado/totalImpRetenidos"/>
+					</xsl:attribute>
+				</xsl:if>
+				<xsl:if test="Comprobante/encabezado/totalimpTrasladados">
+					<xsl:attribute name="totalImpuestosTrasladados">
+						<xsl:value-of select="Comprobante/encabezado/totalimpTrasladados"/>
+					</xsl:attribute>
+				</xsl:if>
+				<xsl:if test="Comprobante/impuestosRetenidos">
+					<Retenciones>
+						<xsl:for-each select="/Comprobante/impuestosRetenidos">
+							<Retencion>
+								<xsl:attribute name="importe">
+									<xsl:value-of select="importe"/>
+								</xsl:attribute>
+								<xsl:attribute name="impuesto">
+									<xsl:value-of select="impuesto"/>
+								</xsl:attribute>
+							</Retencion>
+						</xsl:for-each>
+					</Retenciones>
+				</xsl:if>
+				<xsl:if test="Comprobante/datosImpuestosTraladados">
+					<Traslados>
+						<xsl:for-each select="/Comprobante/datosImpuestosTraladados">
+							<Traslado>
+								<xsl:attribute name="importe">
+									<xsl:value-of select="importe"/>
+								</xsl:attribute>
+								<xsl:attribute name="impuesto">
+									<xsl:value-of select="impuesto"/>
+								</xsl:attribute>
+								<xsl:attribute name="tasa">
+									<xsl:value-of select="tasa"/>
+								</xsl:attribute>
+							</Traslado>
+						</xsl:for-each>
+					</Traslados>
+				</xsl:if>
+			</Impuestos>
+			<Especiales>
+				<metaAddenda>
+					<mad:holder xmlns:mad="http://www.tralix.com/metadenda/1">
+						<mad:field name="calleLugarEmision">
+							<xsl:if test="Comprobante/EncabezadoAddendaWalmart/calleEmision">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/EncabezadoAddendaWalmart/calleEmision"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="folio">
+							<xsl:attribute name="value">
+								<xsl:value-of select="Comprobante/encabezado/folio"/>
+							</xsl:attribute>
+						</mad:field>
+						<mad:field name="subTotal">
+							<xsl:if test="Comprobante/encabezado/subTotal">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/encabezado/subTotal"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="coloniaLugarEmision">
+							<xsl:if test="Comprobante/EncabezadoAddendaWalmart/coloniaEmision">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/EncabezadoAddendaWalmart/coloniaEmision"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="localidadEmisor">
+							<xsl:if test="Comprobante/DatosEmisor/localidad">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/DatosEmisor/localidad"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="rfcReceptor">
+							<xsl:if test="Comprobante/datosReceptor/rfc">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/datosReceptor/rfc"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="estadoEmisor">
+							<xsl:if test="Comprobante/DatosEmisor/estadoEmisor">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/DatosEmisor/estadoEmisor"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="calleEmisor">
+							<xsl:if test="Comprobante/DatosEmisor/calle">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/DatosEmisor/calle"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="cpLugarEmision">
+							<xsl:if test="Comprobante/EncabezadoAddendaWalmart/codigoPostalEmision">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/EncabezadoAddendaWalmart/codigoPostalEmision"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="estadoLugarEmision">
+							<xsl:if test="Comprobante/EncabezadoAddendaWalmart/estadoEmision">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/EncabezadoAddendaWalmart/estadoEmision"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="codigoEmpresaReceptor">
+							<xsl:if test="Comprobante/EncabezadoAddendaWalmart/codigoEdiEmpresa">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/EncabezadoAddendaWalmart/codigoEdiEmpresa"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="nombreEmisor">
+							<xsl:if test="Comprobante/DatosEmisor/nombreEmisor">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/DatosEmisor/nombreEmisor"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="fecha">
+							<xsl:if test="Comprobante/encabezado/fecha">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/encabezado/fecha"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="serie">
+							<xsl:if test="Comprobante/encabezado/serie">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/encabezado/serie"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="noExtemisor">
+							<xsl:if test="Comprobante/DatosEmisor/noExterior">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/DatosEmisor/noExterior"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="noIntemisor">
+							<xsl:if test="Comprobante/DatosEmisor/noInterior">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/DatosEmisor/noInterior"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="eanLugarEmision">
+							<xsl:if test="Comprobante/EncabezadoAddendaWalmart/codigoEanLugarEmision">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/EncabezadoAddendaWalmart/codigoEanLugarEmision"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="totalPagar">
+							<xsl:attribute name="value">
+								<xsl:value-of select="Comprobante/encabezado/total"/>
+							</xsl:attribute>
+						</mad:field>
+						<mad:field name="calleReceptor">
+							<xsl:if test="Comprobante/datosReceptor/calle">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/datosReceptor/calle"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="noAprobacion">
+							<xsl:if test="Comprobante/EncabezadoAddendaWalmart/noAprobacion">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/EncabezadoAddendaWalmart/noAprobacion"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="localidadReceptor">
+							<xsl:if test="Comprobante/datosReceptor/localidad">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/datosReceptor/localidad"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="estadoReceptor">
+							<xsl:if test="Comprobante/datosReceptor/estado">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/datosReceptor/estado"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="cpReceptor">
+							<xsl:if test="Comprobante/datosReceptor/codigoPostal">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/datosReceptor/codigoPostal"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="coloniaEmisor">
+							<xsl:if test="Comprobante/DatosEmisor/colonia">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/DatosEmisor/colonia"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="codigoMoneda">
+							<xsl:if test="Comprobante/encabezado/moneda">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/encabezado/moneda"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="diasVencimiento">
+							<xsl:if test="Comprobante/EncabezadoAddendaWalmart/diasPago">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/EncabezadoAddendaWalmart/diasPago"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:group name="lugarEntregaGrupo">
+							<mad:holder>
+								<mad:field name="codigoGLNLugarEntrega">
+									<xsl:if test="Comprobante/DatosEnvioAddendaWalmart/codigoGlnLugarEntrega">
+										<xsl:attribute name="value">
+											<xsl:value-of select="Comprobante/DatosEnvioAddendaWalmart/codigoGlnLugarEntrega"/>
+										</xsl:attribute>
+									</xsl:if>
+								</mad:field>
+								<mad:field name="nombreLugarEntrega">
+									<xsl:if test="Comprobante/DatosEnvioAddendaWalmart/nombreTienda">
+										<xsl:attribute name="value">
+											<xsl:value-of select="Comprobante/DatosEnvioAddendaWalmart/nombreTienda"/>
+										</xsl:attribute>
+									</xsl:if>
+								</mad:field>
+								<mad:field name="estadoLugarEntrega">
+									<xsl:if test="Comprobante/DatosEnvioAddendaWalmart/estadoLugarEntrega">
+										<xsl:attribute name="value">
+											<xsl:value-of select="Comprobante/DatosEnvioAddendaWalmart/estadoLugarEntrega"/>
+										</xsl:attribute>
+									</xsl:if>
+								</mad:field>
+								<mad:field name="cpLugarEntrega">
+									<xsl:if test="Comprobante/DatosEnvioAddendaWalmart/cpLugarEntrega">
+										<xsl:attribute name="value">
+											<xsl:value-of select="Comprobante/DatosEnvioAddendaWalmart/cpLugarEntrega"/>
+										</xsl:attribute>
+									</xsl:if>
+								</mad:field>
+								<mad:field name="localidadLugarEntrega">
+									<xsl:if test="Comprobante/DatosEnvioAddendaWalmart/localidadLugarEntrega">
+										<xsl:attribute name="value">
+											<xsl:value-of select="Comprobante/DatosEnvioAddendaWalmart/localidadLugarEntrega"/>
+										</xsl:attribute>
+									</xsl:if>
+								</mad:field>
+								<mad:field name="paisLugarEntrega">
+									<xsl:if test="Comprobante/DatosEnvioAddendaWalmart/pasiLugarEntrega">
+										<xsl:attribute name="value">
+											<xsl:value-of select="Comprobante/DatosEnvioAddendaWalmart/pasiLugarEntrega"/>
+										</xsl:attribute>
+									</xsl:if>
+								</mad:field>
+								<mad:field name="codigoGLNDireccionEmbarque">
+									<xsl:if test="Comprobante/DatosEnvioAddendaWalmart/codigoGLNDireccionEmbarque">
+										<xsl:attribute name="value">
+											<xsl:value-of select="Comprobante/DatosEnvioAddendaWalmart/codigoGLNDireccionEmbarque"/>
+										</xsl:attribute>
+									</xsl:if>
+								</mad:field>
+								<mad:field name="idEmbarque">
+									<xsl:if test="Comprobante/DatosEnvioAddendaWalmart/idEmbarque">
+										<xsl:attribute name="value">
+											<xsl:value-of select="Comprobante/DatosEnvioAddendaWalmart/idEmbarque"/>
+										</xsl:attribute>
+									</xsl:if>
+								</mad:field>
+								<mad:field name="domicilioLugarEntrega">
+									<xsl:attribute name="value">
+										<xsl:if test="Comprobante/DatosEnvioAddendaWalmart/calleLugarEntrega">
+											<xsl:value-of select="Comprobante/DatosEnvioAddendaWalmart/calleLugarEntrega"/>
+										</xsl:if>
+										<xsl:if test="Comprobante/DatosEnvioAddendaWalmart/noExtLugarEntrega">
+											<xsl:value-of select="Comprobante/DatosEnvioAddendaWalmart/noExtLugarEntrega"/>
+										</xsl:if>
+										<xsl:if test="Comprobante/DatosEnvioAddendaWalmart/noInttLugarEntrega">
+											<xsl:value-of select="Comprobante/DatosEnvioAddendaWalmart/noInttLugarEntrega"/>
+										</xsl:if>
+										<xsl:if test="Comprobante/DatosEnvioAddendaWalmart/coloniaLugarEntrega">
+											<xsl:value-of select="Comprobante/DatosEnvioAddendaWalmart/coloniaLugarEntrega"/>
+										</xsl:if>
+									</xsl:attribute>
+								</mad:field>
+							</mad:holder>
+						</mad:group>
+						<mad:group name="ordenCompraGrupo">
+							<mad:holder>
+								<mad:field name="ordenCompra">
+									<xsl:if test="Comprobante/EncabezadoAddendaWalmart/folioOrden">
+										<xsl:attribute name="value">
+											<xsl:value-of select="Comprobante/EncabezadoAddendaWalmart/folioOrden"/>
+										</xsl:attribute>
+									</xsl:if>
+								</mad:field>
+								<mad:field name="fechaOrdenCompra">
+									<xsl:if test="Comprobante/EncabezadoAddendaWalmart/fechaOrdenCompra">
+										<xsl:attribute name="value">
+											<xsl:value-of select="Comprobante/EncabezadoAddendaWalmart/fechaOrdenCompra"/>
+										</xsl:attribute>
+									</xsl:if>
+								</mad:field>
+							</mad:holder>
+						</mad:group>
+						<mad:table name="articulos">
+							<xsl:for-each select="/Comprobante/datosConceptos">
+								<xsl:variable name="idinterno" select="idInterno"/>
+								<mad:row>
+									<mad:column name="numeroArticuloProveedor">
+										<xsl:if test="idExterno">
+											<xsl:attribute name="value">
+												<xsl:value-of select="idExterno"/>
+											</xsl:attribute>
+										</xsl:if>
+									</mad:column>
+									<mad:column name="numeroArticuloComprador">
+										<xsl:if test="idInterno">
+											<xsl:attribute name="value">
+												<xsl:value-of select="idInterno"/>
+											</xsl:attribute>
+										</xsl:if>
+									</mad:column>
+									<xsl:for-each select="/Comprobante/datosArticulo[idInterno=$idinterno]">
+										<mad:column name="ean_upcArticulo">
+											<xsl:if test="codigoEanUpcArticulo">
+												<xsl:attribute name="value">
+													<xsl:value-of select="codigoEanUpcArticulo"/>
+												</xsl:attribute>
+											</xsl:if>
+										</mad:column>
+									</xsl:for-each>
+									<mad:column name="descripcionArticulo">
+										<xsl:if test="descripcion">
+											<xsl:attribute name="value">
+												<xsl:value-of select="descripcion"/>
+											</xsl:attribute>
+										</xsl:if>
+									</mad:column>
+									<mad:column name="cantidadFacturada">
+										<xsl:if test="cantidad">
+											<xsl:attribute name="value">
+												<xsl:value-of select="cantidad"/>
+											</xsl:attribute>
+										</xsl:if>
+									</mad:column>
+									<mad:column name="costoNetoArticulo">
+										<xsl:if test="valorUnitario">
+											<xsl:attribute name="value">
+												<xsl:value-of select="valorUnitario"/>
+											</xsl:attribute>
+										</xsl:if>
+									</mad:column>
+									<mad:column name="importeArticulo">
+										<xsl:attribute name="value">
+											<xsl:value-of select="cantidad*importe"/>
+										</xsl:attribute>
+									</mad:column>
+									<xsl:for-each select="/Comprobante/datosInfoAduanera[idProducto=$idinterno]">
+										<mad:column name="aduanas">
+											<mad:holder>
+												<mad:table name="aduanasGrid">
+													<mad:row>
+														<mad:column name="nombreAduana">
+															<xsl:if test="aduana">
+																<xsl:attribute name="value">
+																	<xsl:value-of select="aduana"/>
+																</xsl:attribute>
+															</xsl:if>
+														</mad:column>
+														<mad:column name="codigoEanAduana">
+															<xsl:if test="codigoEANAduana">
+																<xsl:attribute name="value">
+																	<xsl:value-of select="codigoEANAduana"/>
+																</xsl:attribute>
+															</xsl:if>
+														</mad:column>
+														<mad:column name="numeroAduana">
+															<xsl:if test="numeroPedimento">
+																<xsl:attribute name="value">
+																	<xsl:value-of select="numeroPedimento"/>
+																</xsl:attribute>
+															</xsl:if>
+														</mad:column>
+														<mad:column name="fechaExpedicion">
+															<xsl:if test="fechaAduana">
+																<xsl:attribute name="value">
+																	<xsl:value-of select="fechaAduana"/>
+																</xsl:attribute>
+															</xsl:if>
+														</mad:column>
+														<xsl:for-each select="/Comprobante/datosArticulo[idInterno=$idinterno]">
+															<mad:column name="direccionAduana">
+																<xsl:if test="direccionAduana">
+																	<xsl:attribute name="value">
+																		<xsl:value-of select="direccionAduana"/>
+																	</xsl:attribute>
+																</xsl:if>
+															</mad:column>
+														</xsl:for-each>
+													</mad:row>
+												</mad:table>
+											</mad:holder>
+										</mad:column>
+									</xsl:for-each>
+								</mad:row>
+							</xsl:for-each>
+						</mad:table>
+						<mad:table name="impuestos">
+							<xsl:for-each select="/Comprobante/datosArticulo">
+								<xsl:variable name="idinterno" select="idInterno"/>
+								<xsl:variable name="impuesto" select="tasaImpuesto"/>
+								<mad:row>
+									<mad:column name="nombreImpuesto">
+										<xsl:if test="tipoImpuesto">
+											<xsl:attribute name="value">
+												<xsl:value-of select="tipoImpuesto"/>
+											</xsl:attribute>
+										</xsl:if>
+									</mad:column>
+									<mad:column name="tasaImpuesto">
+										<xsl:if test="tasaImpuesto">
+											<xsl:attribute name="value">
+												<xsl:value-of select="tasaImpuesto"/>
+											</xsl:attribute>
+										</xsl:if>
+									</mad:column>
+									<xsl:for-each select="/Comprobante/datosConceptos[idInterno=$idinterno]">
+										<mad:column name="importeImpuesto">
+											<xsl:attribute name="value">
+												<xsl:value-of select="valorUnitario * cantidad * number($impuesto div 100)"/>
+											</xsl:attribute>
+										</mad:column>
+									</xsl:for-each>
+								</mad:row>
+							</xsl:for-each>
+						</mad:table>
+						<mad:field name="rfcEmisor">
+							<xsl:if test="Comprobante/DatosEmisor/rfc">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/DatosEmisor/rfc"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="codigoEmpresaEmisor">
+							<xsl:if test="Comprobante/DatosEmisor/codigoEmpresaEmisora">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/DatosEmisor/codigoEmpresaEmisora"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="importeLetra">
+							<xsl:if test="Comprobante/encabezado/totalLetra">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/encabezado/totalLetra"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="nombreReceptor">
+							<xsl:if test="Comprobante/datosReceptor/nombre">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/datosReceptor/nombre"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="coloniaReceptor">
+							<xsl:if test="Comprobante/datosReceptor/colonia">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/datosReceptor/colonia"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="cpEmisor">
+							<xsl:if test="Comprobante/DatosEmisor/cp">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/DatosEmisor/cp"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="localidadLugarEmision">
+							<xsl:if test="Comprobante/EncabezadoAddendaWalmart/localidadEmision">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/EncabezadoAddendaWalmart/localidadEmision"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="noProveedorWalmart">
+							<xsl:if test="Comprobante/EncabezadoAddendaWalmart/numeroProveedor">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/EncabezadoAddendaWalmart/numeroProveedor"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="tipoDocumento">
+							<xsl:if test="Comprobante/EncabezadoAddendaWalmart/tipoDocumento">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/EncabezadoAddendaWalmart/tipoDocumento"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="funcionMensaje">
+							<xsl:if test="Comprobante/EncabezadoAddendaWalmart/funcionMensaje">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/EncabezadoAddendaWalmart/funcionMensaje"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="glnEmisor">
+							<xsl:if test="Comprobante/DatosEmisor/glnEmisor">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/DatosEmisor/glnEmisor"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="codigoAddenda">
+							<xsl:if test="Comprobante/EncabezadoAddendaWalmart/codigoAddenda">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/EncabezadoAddendaWalmart/codigoAddenda"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="folioRecibo">
+							<xsl:if test="Comprobante/EncabezadoAddendaWalmart/folioRecibo">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/EncabezadoAddendaWalmart/folioRecibo"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="fechaEntrega">
+							<xsl:if test="Comprobante/EncabezadoAddendaWalmart/fechaEntrega">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/EncabezadoAddendaWalmart/fechaEntrega"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="folioNota">
+							<xsl:if test="Comprobante/EncabezadoAddendaWalmart/folioNota">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/EncabezadoAddendaWalmart/folioNota"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="codigoGlnEmpresa">
+							<xsl:if test="Comprobante/EncabezadoAddendaWalmart/codigoGLN">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/EncabezadoAddendaWalmart/codigoGLN"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="codigoBarras">
+							<xsl:if test="Comprobante/EncabezadoAddendaWalmart/codigoBarras">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/EncabezadoAddendaWalmart/codigoBarras"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="nombreLugarEntrega">
+							<xsl:if test="Comprobante/DatosEnvioAddendaWalmart/nombreLugarEntrega">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/DatosEnvioAddendaWalmart/nombreLugarEntrega"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+						<mad:field name="paisLugarEntrega">
+							<xsl:if test="Comprobante/DatosEnvioAddendaWalmart/paisLugarEntrega">
+								<xsl:attribute name="value">
+									<xsl:value-of select="Comprobante/DatosEnvioAddendaWalmart/paisLugarEntrega"/>
+								</xsl:attribute>
+							</xsl:if>
+						</mad:field>
+					</mad:holder>
+				</metaAddenda>
+			</Especiales>
+			<Moneda>
+				<xsl:choose>
+					<xsl:when test="Comprobante/encabezado/moneda = 'MXN'">
+						<xsl:attribute name="cambio">1.0000</xsl:attribute>
+					</xsl:when>
+					<xsl:otherwise>
+						<xsl:attribute name="cambio">
+							<xsl:value-of select="Comprobante/encabezado/tipoCambio"/>
+						</xsl:attribute>
+					</xsl:otherwise>
+				</xsl:choose>
+				<xsl:attribute name="tipo">
+					<xsl:value-of select="Comprobante/encabezado/moneda"/>
+				</xsl:attribute>
+			</Moneda>
+		</a:Comprobante>
+	</xsl:template>
+</xsl:stylesheet><!-- Stylus Studio meta-information - (c) 2004-2008. Progress Software Corporation. All rights reserved.
+
+<metaInformation>
+	<scenarios>
+		<scenario default="yes" name="Scenario1" userelativepaths="yes" externalpreview="no" url="xmlIntermedio.xml" htmlbaseurl="" outputurl="" processortype="saxon8" useresolver="yes" profilemode="0" profiledepth="" profilelength="" urlprofilexml=""
+		          commandline="" additionalpath="" additionalclasspath="" postprocessortype="none" postprocesscommandline="" postprocessadditionalpath="" postprocessgeneratedext="" validateoutput="no" validator="internal" customvalidator="">
+			<advancedProp name="sInitialMode" value=""/>
+			<advancedProp name="bXsltOneIsOkay" value="true"/>
+			<advancedProp name="bSchemaAware" value="true"/>
+			<advancedProp name="bXml11" value="false"/>
+			<advancedProp name="iValidation" value="0"/>
+			<advancedProp name="bExtensions" value="true"/>
+			<advancedProp name="iWhitespace" value="0"/>
+			<advancedProp name="sInitialTemplate" value=""/>
+			<advancedProp name="bTinyTree" value="true"/>
+			<advancedProp name="bWarnings" value="true"/>
+			<advancedProp name="bUseDTD" value="false"/>
+			<advancedProp name="iErrorHandling" value="fatal"/>
+		</scenario>
+	</scenarios>
+	<MapperMetaTag>
+		<MapperInfo srcSchemaPathIsRelative="yes" srcSchemaInterpretAsXML="no" destSchemaPath="tralix-cfd2.xsd" destSchemaRoot="Comprobante" destSchemaPathIsRelative="yes" destSchemaInterpretAsXML="no">
+			<SourceSchema srcSchemaPath="xmlIntermedio.xml" srcSchemaRoot="Comprobante" AssociatedInstance="" loaderFunction="document" loaderFunctionUsesURI="no"/>
+		</MapperInfo>
+		<MapperBlockPosition>
+			<template match="/">
+				<block path="a:Comprobante/xsl:if" x="224" y="126"/>
+				<block path="a:Comprobante/xsl:if[1]" x="264" y="144"/>
+				<block path="a:Comprobante/xsl:if[2]" x="224" y="198"/>
+				<block path="a:Comprobante/xsl:if[3]" x="224" y="234"/>
+				<block path="a:Comprobante/xsl:choose" x="224" y="270"/>
+				<block path="a:Comprobante/xsl:choose/!=[0]" x="178" y="264"/>
+				<block path="a:Comprobante/xsl:choose/=[1]" x="178" y="292"/>
+				<block path="a:Comprobante/xsl:if[4]" x="264" y="306"/>
+				<block path="a:Comprobante/xsl:if[5]" x="184" y="324"/>
+				<block path="a:Comprobante/xsl:if[5]/xsl:attribute/xsl:value-of" x="224" y="324"/>
+				<block path="a:Comprobante/xsl:if[6]" x="224" y="378"/>
+				<block path="a:Comprobante/xsl:if[7]" x="264" y="396"/>
+				<block path="a:Comprobante/xsl:if[8]" x="224" y="414"/>
+				<block path="a:Comprobante/xsl:if[9]" x="224" y="468"/>
+				<block path="a:Comprobante/Receptor/xsl:if" x="184" y="245"/>
+				<block path="a:Comprobante/Receptor/Domicilio/xsl:if" x="24" y="205"/>
+				<block path="a:Comprobante/Receptor/Domicilio/xsl:if[1]" x="224" y="165"/>
+				<block path="a:Comprobante/Receptor/Domicilio/xsl:if[2]" x="184" y="165"/>
+				<block path="a:Comprobante/Receptor/Domicilio/xsl:if[3]" x="144" y="165"/>
+				<block path="a:Comprobante/Receptor/Domicilio/xsl:if[4]" x="104" y="165"/>
+				<block path="a:Comprobante/Receptor/Domicilio/xsl:if[5]" x="64" y="165"/>
+				<block path="a:Comprobante/Receptor/Domicilio/xsl:if[6]" x="24" y="165"/>
+				<block path="a:Comprobante/Receptor/Domicilio/xsl:if[7]" x="184" y="125"/>
+				<block path="a:Comprobante/Receptor/Domicilio/xsl:if[8]" x="144" y="125"/>
+				<block path="a:Comprobante/Receptor/Domicilio/xsl:if[9]" x="104" y="125"/>
+				<block path="a:Comprobante/Receptor/xsl:if[1]" x="144" y="245"/>
+				<block path="a:Comprobante/Receptor/xsl:if[1]/EnvioEmail/xsl:attribute/xsl:value-of" x="144" y="85"/>
+				<block path="a:Comprobante/Receptor/xsl:if[1]/EnvioEmail/xsl:if" x="274" y="95"/>
+				<block path="a:Comprobante/Receptor/xsl:if[1]/EnvioEmail/xsl:if/xsl:attribute/xsl:value-of" x="184" y="85"/>
+				<block path="a:Comprobante/Receptor/xsl:if[1]/EnvioEmail/xsl:if/xsl:attribute[1]/xsl:value-of" x="104" y="85"/>
+				<block path="a:Comprobante/Receptor/xsl:if[1]/EnvioEmail/xsl:if/xsl:attribute[2]/xsl:value-of" x="224" y="85"/>
+				<block path="a:Comprobante/Receptor/xsl:if[1]/EnvioEmail/xsl:if/xsl:if" x="64" y="85"/>
+				<block path="a:Comprobante/Receptor/xsl:if[1]/EnvioEmail/xsl:if/xsl:if[1]" x="24" y="125"/>
+				<block path="a:Comprobante/Receptor/xsl:if[1]/EnvioEmail/xsl:if/xsl:if[1]/xsl:attribute/xsl:value-of" x="64" y="125"/>
+				<block path="a:Comprobante/xsl:if[10]" x="264" y="245"/>
+				<block path="a:Comprobante/xsl:if[10]/Embarque/xsl:if" x="104" y="245"/>
+				<block path="a:Comprobante/xsl:if[10]/Embarque/xsl:if[1]" x="64" y="245"/>
+				<block path="a:Comprobante/xsl:if[10]/Embarque/Domicilio/xsl:if" x="24" y="85"/>
+				<block path="a:Comprobante/xsl:if[10]/Embarque/Domicilio/xsl:if[1]" x="224" y="45"/>
+				<block path="a:Comprobante/xsl:if[10]/Embarque/Domicilio/xsl:if[2]" x="264" y="45"/>
+				<block path="a:Comprobante/xsl:if[10]/Embarque/Domicilio/xsl:if[3]" x="184" y="45"/>
+				<block path="a:Comprobante/xsl:if[10]/Embarque/Domicilio/xsl:if[4]" x="144" y="45"/>
+				<block path="a:Comprobante/xsl:if[10]/Embarque/Domicilio/xsl:if[5]" x="104" y="45"/>
+				<block path="a:Comprobante/xsl:if[10]/Embarque/Domicilio/xsl:if[6]" x="64" y="45"/>
+				<block path="a:Comprobante/xsl:if[10]/Embarque/Domicilio/xsl:if[7]" x="24" y="45"/>
+				<block path="a:Comprobante/xsl:if[10]/Embarque/Domicilio/xsl:if[8]" x="184" y="285"/>
+				<block path="a:Comprobante/xsl:if[10]/Embarque/Domicilio/xsl:if[9]" x="144" y="285"/>
+				<block path="a:Comprobante/Conceptos/xsl:for-each" x="24" y="245"/>
+				<block path="a:Comprobante/Conceptos/xsl:for-each/Concepto/xsl:if" x="104" y="285"/>
+				<block path="a:Comprobante/Conceptos/xsl:for-each/Concepto/xsl:choose" x="64" y="285"/>
+				<block path="a:Comprobante/Conceptos/xsl:for-each/Concepto/xsl:choose/or[0]" x="18" y="279"/>
+				<block path="a:Comprobante/Conceptos/xsl:for-each/Concepto/xsl:choose/or[0]/=[0]" x="0" y="273"/>
+				<block path="a:Comprobante/Conceptos/xsl:for-each/Concepto/xsl:choose/or[0]/=[1]" x="0" y="301"/>
+				<block path="a:Comprobante/Conceptos/xsl:for-each/Concepto/xsl:if[1]" x="24" y="285"/>
+				<block path="a:Comprobante/Conceptos/xsl:for-each/Concepto/xsl:if[2]" x="144" y="325"/>
+				<block path="a:Comprobante/Conceptos/xsl:for-each/Concepto/xsl:if[3]" x="104" y="325"/>
+				<block path="a:Comprobante/Conceptos/xsl:for-each/Concepto/xsl:if[4]/and[0]" x="238" y="343"/>
+				<block path="a:Comprobante/Conceptos/xsl:for-each/Concepto/xsl:if[4]" x="284" y="345"/>
+				<block path="a:Comprobante/Conceptos/xsl:for-each/Concepto/xsl:if[4]/xsl:for-each" x="154" y="375"/>
+				<block path="a:Comprobante/Conceptos/xsl:for-each/Concepto/xsl:if[4]/xsl:for-each/xsl:if/=[0]" x="18" y="323"/>
+				<block path="a:Comprobante/Conceptos/xsl:for-each/Concepto/xsl:if[4]/xsl:for-each/xsl:if" x="64" y="325"/>
+				<block path="a:Comprobante/Conceptos/xsl:for-each/Concepto/xsl:if[4]/xsl:for-each/xsl:if/InformacionAduanera/xsl:if" x="24" y="405"/>
+				<block path="a:Comprobante/Conceptos/xsl:for-each/Concepto/xsl:if[4]/xsl:for-each/xsl:if/InformacionAduanera/xsl:if[1]" x="24" y="365"/>
+				<block path="a:Comprobante/Impuestos/xsl:if" x="264" y="205"/>
+				<block path="a:Comprobante/Impuestos/xsl:if[1]" x="184" y="205"/>
+				<block path="a:Comprobante/Impuestos/xsl:if[2]" x="144" y="205"/>
+				<block path="a:Comprobante/Impuestos/xsl:if[2]/Retenciones/xsl:for-each" x="24" y="325"/>
+				<block path="a:Comprobante/Impuestos/xsl:if[3]" x="104" y="205"/>
+				<block path="a:Comprobante/Impuestos/xsl:if[3]/Traslados/xsl:for-each" x="104" y="365"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:field/xsl:if" x="139" y="56"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:field[2]/xsl:if" x="150" y="75"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:field[3]/xsl:if" x="134" y="92"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:field[4]/xsl:if" x="71" y="77"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:field[5]/xsl:if" x="138" y="114"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:field[6]/xsl:if" x="164" y="53"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:field[7]/xsl:if" x="90" y="90"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:field[8]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:field[9]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:field[10]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:field[11]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:field[12]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:field[13]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:field[14]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:field[15]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:field[16]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:field[18]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:field[19]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:field[20]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:field[21]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:field[22]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:field[23]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:field[24]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:field[25]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:group/mad:holder/mad:field/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:group/mad:holder/mad:field[1]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:group/mad:holder/mad:field[2]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:group/mad:holder/mad:field[3]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:group/mad:holder/mad:field[4]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:group/mad:holder/mad:field[5]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:group/mad:holder/mad:field[5]/xsl:if/xsl:attribute/xsl:value-of" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:group/mad:holder/mad:field[6]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:group/mad:holder/mad:field[7]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:group/mad:holder/mad:field[8]/xsl:attribute/xsl:if" x="224" y="136"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:group/mad:holder/mad:field[8]/xsl:attribute/xsl:if[1]" x="224" y="136"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:group/mad:holder/mad:field[8]/xsl:attribute/xsl:if[2]" x="224" y="136"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:group/mad:holder/mad:field[8]/xsl:attribute/xsl:if[3]" x="224" y="136"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:group[1]/mad:holder/mad:field/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:group[1]/mad:holder/mad:field[1]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:table/xsl:for-each" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:table/xsl:for-each/mad:row/mad:column/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:table/xsl:for-each/mad:row/mad:column[1]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:table/xsl:for-each/mad:row/xsl:for-each" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:table/xsl:for-each/mad:row/xsl:for-each/mad:column/xsl:if" x="78" y="264"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:table/xsl:for-each/mad:row/mad:column[2]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:table/xsl:for-each/mad:row/mad:column[3]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:table/xsl:for-each/mad:row/mad:column[4]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:table/xsl:for-each/mad:row/mad:column[5]/xsl:attribute/xsl:value-of" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:table/xsl:for-each/mad:row/xsl:for-each[1]" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:table/xsl:for-each/mad:row/xsl:for-each[1]/mad:column/mad:holder/mad:table/mad:row/mad:column/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:table/xsl:for-each/mad:row/xsl:for-each[1]/mad:column/mad:holder/mad:table/mad:row/mad:column[1]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:table/xsl:for-each/mad:row/xsl:for-each[1]/mad:column/mad:holder/mad:table/mad:row/mad:column[2]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:table/xsl:for-each/mad:row/xsl:for-each[1]/mad:column/mad:holder/mad:table/mad:row/mad:column[3]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:table/xsl:for-each/mad:row/xsl:for-each[1]/mad:column/mad:holder/mad:table/mad:row/xsl:for-each" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:table/xsl:for-each/mad:row/xsl:for-each[1]/mad:column/mad:holder/mad:table/mad:row/xsl:for-each/mad:column/xsl:if" x="131" y="336"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:table[1]/xsl:for-each" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:table[1]/xsl:for-each/mad:row/mad:column/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:table[1]/xsl:for-each/mad:row/mad:column[1]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:table[1]/xsl:for-each/mad:row/xsl:for-each" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:table[1]/xsl:for-each/mad:row/xsl:for-each/mad:column/xsl:attribute/xsl:value-of" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:field[26]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:field[27]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:field[28]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:field[29]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:field[30]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:field[31]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:field[32]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:field[33]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:field[34]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:field[35]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:field[36]/xsl:if" x="224" y="245"/>
+				<block path="a:Comprobante/Moneda/xsl:choose" x="64" y="205"/>
+				<block path="a:Comprobante/Moneda/xsl:choose/=[0]" x="18" y="199"/>
+				<block path="a:Comprobante/Especiales/metaAddenda/mad:holder/mad:field[1]/xsl:if" x="135" y="65"/>
+			</template>
+		</MapperBlockPosition>
+		<TemplateContext></TemplateContext>
+		<MapperFilter side="source">
+			<Fragment url="" path="" action="hideAll"/>
+			<Fragment url="file:///c:/Users/USUARIO/Documents/adenda/nuevas addenda/Adendas/Walmart/otros archivos/cone-adap(waltmar)/cone-adap(waltmar)/xmlIntermedio.xml" path="Comprobante/DatosEnvioAddendaWalmart/paisLugarEntrega" action="showFragment"/>
+		</MapperFilter>
+	</MapperMetaTag>
+</metaInformation>
+-->

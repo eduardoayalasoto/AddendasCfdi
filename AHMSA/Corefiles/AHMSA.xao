@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet xmlns:mad="http://www.tralix.com/metadenda/1"
+    xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+    xmlns:tr="http://www.tralix.com/cfd/2"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ahmsa="http://www.ahmsa.com/xsd/AddendaAHM1"
+    version="1.0">
+    <xsl:output omit-xml-declaration="yes" encoding="UTF-8" indent="yes"/>
+    <xsl:template match="/tr:Comprobante">
+
+        <xsl:variable name="location">
+            <xsl:text>http://www.ahmsa.com/xsd/AddendaAHM1 http://www.ahmsa.com/xsd/AddendaAHM1/AddendaAHM.xsd</xsl:text>
+        </xsl:variable>
+        
+        <!-- AddendaAHM -->
+        <xsl:element name="ahmsa:AddendaAHM">
+            
+            <xsl:attribute name="xsi:schemaLocation">
+                <xsl:value-of select="$location"/>
+            </xsl:attribute>
+
+            <xsl:attribute name="Version">
+                <xsl:text>1.0</xsl:text>
+            </xsl:attribute>
+            
+            <!-- Documento -->
+            <xsl:variable name="tipoDocumento"
+                select="tr:Especiales/tr:metaAddenda/mad:holder/mad:group[@name='general']/mad:holder/mad:field[@name='tipoDocumento']/@value"/>
+            <xsl:variable name="claseDocumento"
+                select="tr:Especiales/tr:metaAddenda/mad:holder/mad:group[@name = 'general']/mad:holder/mad:field[@name = 'claseDocumento']/@value"/>
+            <xsl:variable name="numSociedad"
+                select="tr:Especiales/tr:metaAddenda/mad:holder/mad:group[@name = 'general']/mad:holder/mad:field[@name = 'numSociedad']/@value"/>
+            <xsl:element name="ahmsa:Documento">
+                <xsl:attribute name="Tipo">
+                    <xsl:value-of select="$tipoDocumento"/>
+                </xsl:attribute>
+                <xsl:attribute name="Clase">
+                    <xsl:value-of select="$claseDocumento"/>
+                </xsl:attribute>
+
+                <!-- Encabezado -->
+                <xsl:element name="ahmsa:Encabezado">
+                    <xsl:attribute name="NumSociedad">
+                        <xsl:value-of select="$numSociedad"/>
+                    </xsl:attribute>
+                    
+                   
+                        <xsl:attribute name="NumDivision">
+                            <xsl:if test="$numSociedad ='S003'"><!-- ################## -->
+                                <xsl:value-of
+                                    select="tr:Especiales/tr:metaAddenda/mad:holder/mad:group[@name = 'general']/mad:holder/mad:field[@name = 'numDivision']/@value"
+                                />
+                            </xsl:if>
+                        </xsl:attribute>
+                    
+                    
+                    <xsl:attribute name="NumProveedor">
+                        <xsl:value-of
+                            select="tr:Especiales/tr:metaAddenda/mad:holder/mad:group[@name = 'general']/mad:holder/mad:field[@name = 'numProveedor']/@value"
+                        />
+                    </xsl:attribute>
+                    <xsl:attribute name="Correo">
+                        <xsl:value-of
+                            select="tr:Especiales/tr:metaAddenda/mad:holder/mad:group[@name = 'general']/mad:holder/mad:field[@name = 'correo']/@value"
+                        />
+                    </xsl:attribute>
+                    <xsl:attribute name="Moneda">
+                        <xsl:value-of
+                            select="tr:Especiales/tr:metaAddenda/mad:holder/mad:group[@name = 'general']/mad:holder/mad:field[@name = 'tipoMoneda']/@value"
+                        />
+                    </xsl:attribute>
+                </xsl:element>
+                <!-- /Encabezado -->
+
+                <!-- Detalle -->
+                <xsl:element name="ahmsa:Detalle">
+
+                    <!-- Pedido -->
+                    <xsl:element name="ahmsa:Pedido">
+
+                        <xsl:attribute name="Num">
+                            <xsl:choose>
+                                <xsl:when
+                                    test="($tipoDocumento = 1) and ($claseDocumento = 'PE' or 
+                                                                    $claseDocumento = 'PA' or 
+                                                                    $claseDocumento = 'HS' or 
+                                                                    $claseDocumento = 'FC' or 
+                                                                    $claseDocumento = 'AA' or 
+                                                                    $claseDocumento = 'CO')">
+                                    <!--xsl:text>NA</xsl:text-->
+                                    <xsl:value-of
+                                        select="tr:Especiales/tr:metaAddenda/mad:holder/mad:group[@name = 'detalle']/mad:holder/mad:field[@name = 'numPedido']/@value"
+                                    />
+                                </xsl:when>
+                                <xsl:when
+                                    test="($tipoDocumento = 2) and ($claseDocumento = 'PS' or 
+                                                                    $claseDocumento = 'AS' or 
+                                                                    $claseDocumento = 'FC' or 
+                                                                    $claseDocumento = 'FV' or 
+                                                                    $claseDocumento = 'AA' or 
+                                                                    $claseDocumento = 'KT' or 
+                                                                    $claseDocumento = 'PT')">
+                                    <xsl:text>NA</xsl:text>
+                                </xsl:when>
+                                <xsl:when test="$tipoDocumento = 3 and ($claseDocumento = 'NC')">
+                                    <xsl:text>NA</xsl:text>
+                                </xsl:when>
+                                <xsl:when test="$tipoDocumento = 4 and ($claseDocumento = 'AC')">
+                                    <xsl:text>NA</xsl:text>
+                                </xsl:when>
+                                <xsl:otherwise>
+                                    <xsl:value-of
+                                        select="tr:Especiales/tr:metaAddenda/mad:holder/mad:group[@name = 'detalle']/mad:holder/mad:field[@name = 'numPedido']/@value"
+                                    />
+                                </xsl:otherwise>
+                            </xsl:choose>
+                        </xsl:attribute>
+
+                        <!-- Recepcion -->
+                        <xsl:for-each select="tr:Especiales/tr:metaAddenda/mad:holder/mad:table[@name='recepciones']/mad:row">
+                            <xsl:element name="ahmsa:Recepcion">
+                                <xsl:value-of select="mad:column[@name='recepcion']/@value"/>
+                            </xsl:element>
+                        </xsl:for-each>
+                        <!-- /Recepcion -->
+
+                    </xsl:element>
+                    <!-- /Pedido -->
+
+                    <!-- HojaServicio -->
+                    <xsl:element name="ahmsa:HojaServicio">
+                        <!--xsl:if test="($tipoDocumento = 1) and ($claseDocumento = 'HS' or $claseDocumento = 'PA')"-->
+                            <xsl:attribute name="Num">
+                                <xsl:value-of
+                                    select="tr:Especiales/tr:metaAddenda/mad:holder/mad:group[@name = 'detalle']/mad:holder/mad:field[@name = 'numHojaServicio']/@value"
+                                />
+                            </xsl:attribute>
+                        <!--/xsl:if-->
+                    </xsl:element>
+                    <!-- /HojaServicio -->
+
+                    <!-- Transporte -->
+                    <xsl:element name="ahmsa:Transporte">
+                        <!--xsl:if test="($tipoDocumento = 2) and ($claseDocumento = 'FV')"-->
+                            <xsl:attribute name="Num">
+                                <xsl:value-of
+                                    select="tr:Especiales/tr:metaAddenda/mad:holder/mad:group[@name = 'detalle']/mad:holder/mad:field[@name = 'numTransporte']/@value"
+                                />
+                            </xsl:attribute>
+                        <!--/xsl:if-->
+                    </xsl:element>
+                    <!-- /Transporte -->
+
+                    <!-- CtaxPag -->
+                    <xsl:element name="ahmsa:CtaxPag">
+                        <!--xsl:if test="($tipoDocumento = 2) and ($claseDocumento = 'KT') and ($numSociedad = 'S003')"-->
+                            <xsl:attribute name="Num">
+                                <xsl:value-of
+                                    select="tr:Especiales/tr:metaAddenda/mad:holder/mad:group[@name = 'detalle']/mad:holder/mad:field[@name = 'numCtaxPag']/@value"
+                                />
+                            </xsl:attribute>
+                            
+                            <xsl:attribute name="Ejercicio">
+                                <xsl:value-of
+                                    select="tr:Especiales/tr:metaAddenda/mad:holder/mad:group[@name = 'detalle']/mad:holder/mad:field[@name = 'ejercicio']/@value"
+                                />
+                            </xsl:attribute>
+                        <!--/xsl:if-->
+                    </xsl:element>
+                    <!-- /CtaxPag -->
+
+                    <!-- Liquidacion -->
+                    <xsl:element name="ahmsa:Liquidacion">
+                        <!--xsl:if test="($tipoDocumento = 2) and ($claseDocumento = 'CO')"-->
+                            <xsl:attribute name="FechaInicio">
+                                <xsl:value-of
+                                    select="tr:Especiales/tr:metaAddenda/mad:holder/mad:group[@name = 'detalle']/mad:holder/mad:field[@name = 'fechaInicio']/@value"
+                                />
+                            </xsl:attribute>
+                            
+                            <xsl:attribute name="FechaFin">
+                                <xsl:value-of
+                                    select="tr:Especiales/tr:metaAddenda/mad:holder/mad:group[@name = 'detalle']/mad:holder/mad:field[@name = 'fechaFin']/@value"
+                                />
+                            </xsl:attribute>
+                        <!--/xsl:if-->
+                    </xsl:element>
+                    <!-- /Liquidacion -->
+
+                </xsl:element>
+                <!-- /Detalle -->
+
+                <!-- Anexos -->
+                <xsl:variable name="documentosAnexos"
+                    select="tr:Especiales/tr:metaAddenda/mad:holder/mad:group[@name = 'general']/mad:holder/mad:field[@name = 'documentosAnexos']/@value"/>
+                <xsl:if test="$documentosAnexos != ''">
+                    <xsl:element name="ahmsa:Anexos">
+                        <xsl:element name="ahmsa:Anexo">
+                            <xsl:value-of select="$documentosAnexos"/>
+                        </xsl:element>
+                    </xsl:element>
+                </xsl:if>
+                <!-- /Anexos -->
+
+            </xsl:element>
+            <!-- /Documento -->
+
+        </xsl:element>
+        <!-- /AddendaAHM -->
+
+    </xsl:template>
+</xsl:stylesheet>

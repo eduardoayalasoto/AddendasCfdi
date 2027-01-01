@@ -1,0 +1,178 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema targetNamespace="http://www.ahmsa.com/xsd/AddendaAHM1" xmlns:ahmsa="http://www.ahmsa.com/xsd/AddendaAHM1" xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="unqualified">
+ <xs:element name="AddendaAHM">
+  <xs:annotation>
+   <xs:documentation>Estándar para la expresión de datos requeridos por AHMSA.</xs:documentation>
+  </xs:annotation>
+  <xs:complexType>
+   <xs:sequence>
+    <xs:element name="Documento">
+     <xs:annotation>
+      <xs:documentation>Nodo requerido para expresar la información del documento.</xs:documentation>
+     </xs:annotation>
+     <xs:complexType>
+      <xs:sequence>
+       <xs:element name="Encabezado">
+        <xs:annotation>
+         <xs:documentation>Nodo para recibir la información requerida por AHMSA para el correcto
+         registro y trámite de pago del Comprobante Fiscal Digital.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+         <xs:attribute name="NumSociedad" type="xs:string" use="required">
+          <xs:annotation>
+           <xs:documentation>Atributo requerido para expresar la Clave de Sociedad 
+           que ampara el comprobante.</xs:documentation>
+          </xs:annotation>
+         </xs:attribute>
+         <xs:attribute name="NumDivision" type="xs:string" use="required">
+          <xs:annotation>
+           <xs:documentation>Atributo requerido para expresar la división SAP solo cuando se factura 
+           a la sociedad S003, para las demás sociedades dejar en blanco.</xs:documentation>
+          </xs:annotation>
+         </xs:attribute>
+         <xs:attribute name="NumProveedor" type="xs:string" use="required">
+          <xs:annotation>
+           <xs:documentation>Atributo requerido que acepta un valor numérico entero superior a 0 para 
+           expresar el número con el que se identifica al proveedor en el sistema SAP de AHMSA.</xs:documentation>
+          </xs:annotation>
+         </xs:attribute>
+         <xs:attribute name="Correo" type="xs:string" use="required">
+          <xs:annotation>
+           <xs:documentation>Atributo requerido para expresar el correo electrónico del contacto del 
+           área de cobranza por parte del proveedor, a quien se debe de avisar en caso de encontrar 
+           errores en el comprobante.</xs:documentation>
+          </xs:annotation>
+         </xs:attribute>
+         <xs:attribute name="Moneda" type="xs:string" use="required">
+          <xs:annotation>
+           <xs:documentation>Atributo requerido para expresar el tipo de moneda de los importes que 
+           ampara el comprobante. Este tipo de moneda debe ser el mismo que se indica en la orden 
+           de compra/hoja de servicio/transporte. </xs:documentation>
+          </xs:annotation>
+         </xs:attribute>
+        </xs:complexType>
+       </xs:element>
+       <xs:element name="Detalle" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+         <xs:documentation>Nodo requerido para expresar la información detallada del Comprobante 
+         Fiscal Digital (Factura Electrónica), que se va a registrar en SAP. Se debe indicar el 
+         número de documento que dio origen al CFD</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+         <xs:sequence>
+          <xs:element name="Pedido" minOccurs="1" maxOccurs="20">
+           <xs:annotation>
+            <xs:documentation>Nodo requerido para expresar el número de pedido que dio 
+            origen al CFD si se trata de una orden de compra (pedido).</xs:documentation>
+           </xs:annotation>
+           <xs:complexType>
+            <xs:sequence>
+             <xs:element name="Recepcion" nillable="true" minOccurs="0" maxOccurs="20">
+              <xs:annotation>
+               <xs:documentation>Nodo opcional para expresar el/los número(s) de acuse de 
+               recepción con el/los que se entrego la mercancía</xs:documentation>
+              </xs:annotation>
+             </xs:element>
+            </xs:sequence>
+            <xs:attribute name="Num" form="unqualified" type="xs:string">
+             <xs:annotation>
+              <xs:documentation>Atributo requerido que acepta un valor numérico entero superior 
+              a 0 para expresar el número de pedido </xs:documentation>
+             </xs:annotation>
+            </xs:attribute>
+           </xs:complexType>
+          </xs:element>
+          <xs:element name="HojaServicio" minOccurs="0" maxOccurs="1">
+           <xs:complexType>
+            <xs:attribute name="Num" type="xs:string">
+             <xs:annotation>
+              <xs:documentation>Atributo requerido que acepta un valor numérico entero superior 
+              a 0 para indicar el número de hoja de servicio.</xs:documentation>
+             </xs:annotation>
+            </xs:attribute>
+           </xs:complexType>
+          </xs:element>
+          <xs:element name="Transporte" minOccurs="0" maxOccurs="1">
+           <xs:complexType>
+            <xs:attribute name="Num" type="xs:string">
+             <xs:annotation>
+              <xs:documentation>Atributo requerido que acepta un valor numérico entero superior 
+              a 0 para expresar el número de transporte.</xs:documentation>
+             </xs:annotation>
+            </xs:attribute>
+           </xs:complexType>
+          </xs:element>
+          <xs:element name="CtaxPag" minOccurs="0" maxOccurs="1">
+           <xs:complexType>
+            <xs:attribute name="Num" type="xs:string">
+             <xs:annotation>
+              <xs:documentation>Atributo requerido que acepta un valor numérico entero superior 
+              a 0 para los comprobantes de la Sociedad S003 – MINOSA, por concepto de Flete. 
+              Expresa el número de cuenta por pagar como fue registrado en proven.</xs:documentation>
+             </xs:annotation>
+            </xs:attribute>
+            <xs:attribute name="Ejercicio" type="xs:string">
+             <xs:annotation>
+              <xs:documentation>Atributo requerido que acepta un valor numérico entero superior 
+              a 0 para  los comprobantes de la Sociedad S003 – MINOSA, por concepto de Flete. 
+              Expresa el ejercicio fiscal al que pertenece la cuenta por pagar.</xs:documentation>
+             </xs:annotation>
+            </xs:attribute>
+           </xs:complexType>
+          </xs:element>
+          <xs:element name="Liquidacion" minOccurs="0" maxOccurs="1">
+           <xs:complexType>
+            <xs:attribute name="FechaInicio" type="xs:string">
+             <xs:annotation>
+              <xs:documentation>Atributo requerido que acepta una cadena de 10 caracteres alfanuméricos 
+              en el formato DD.MM.AAAA, para expresar la fecha de inicio del período de liquidación que 
+              se factura. .</xs:documentation>
+             </xs:annotation>
+            </xs:attribute>
+            <xs:attribute name="FechaFin" type="xs:string">
+             <xs:annotation>
+              <xs:documentation>Atributo requerido que acepta una cadena de 10 caracteres alfanuméricos 
+              en el formato DD.MM.AAAA, para expresar la fecha final del período de liquidación que 
+              se factura. .</xs:documentation>
+             </xs:annotation>
+            </xs:attribute>
+           </xs:complexType>
+          </xs:element>
+         </xs:sequence>
+        </xs:complexType>
+       </xs:element>
+       <xs:element name="Anexos" minOccurs="0" >
+        <xs:annotation>
+         <xs:documentation>Nodo opcional para expresar el/los nombre(s) de los archivo(s) adicionales 
+         al Comprobante Fiscal Digital</xs:documentation>
+        </xs:annotation>							
+        <xs:complexType>
+         <xs:sequence>
+          <xs:element name="Anexo" type="xs:string" minOccurs="0" maxOccurs="5" />
+         </xs:sequence>
+        </xs:complexType>
+       </xs:element>
+      </xs:sequence>
+      <xs:attribute name="Tipo" type="xs:string">
+       <xs:annotation>
+        <xs:documentation>Atributo requerido que acepta un valor numérico entero superior 
+        a 0 que expresa el tipo de comprobante.</xs:documentation>
+       </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="Clase" type="xs:string">
+       <xs:annotation>
+        <xs:documentation>Atributo requerido para precisar la clase de comprobante.</xs:documentation>
+       </xs:annotation>
+      </xs:attribute>
+     </xs:complexType>
+    </xs:element>
+   </xs:sequence>
+   <xs:attribute name="Version" form="unqualified" type="xs:string">
+    <xs:annotation>
+     <xs:documentation>Atributo requerido con valor prefijado a 1.0 que indica la versión de 
+     la addenda bajo la que se encuentran expresados los datos adicionales requeridos por AHMSA</xs:documentation>
+    </xs:annotation>
+   </xs:attribute>
+  </xs:complexType>
+ </xs:element>
+</xs:schema>

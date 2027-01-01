@@ -1,0 +1,14 @@
+<?xml version='1.0' ?>
+<xsl:stylesheet version="1.0" 
+    xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+    xmlns:tr="http://www.tralix.com/cfd/2"
+    xmlns:mad="http://www.tralix.com/metadenda/1">
+    <xsl:output method="text" version="1.0" encoding="UTF-8" omit-xml-declaration="yes"/>
+    <xsl:template match="/tr:Comprobante">
+        <!-- Cualquier addenda de pemex -->
+        <xsl:if test="tr:Especiales/tr:AddendaPemex/tr:PemexAny">
+            <xsl:variable name="tama"><xsl:value-of select="string-length(tr:Especiales/tr:AddendaPemex/tr:PemexAny/text())-1"></xsl:value-of></xsl:variable>
+            <xsl:value-of select="substring(tr:Especiales/tr:AddendaPemex/tr:PemexAny,1,$tama)"></xsl:value-of>
+        </xsl:if>
+    </xsl:template>
+</xsl:stylesheet>

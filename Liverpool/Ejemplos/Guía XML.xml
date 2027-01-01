@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<Comprobante xmlns="http://www.sat.gob.mx/cfd/2" xmlns:detallista="http://www.sat.gob.mx/detallista" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sat.gob.mx/cfd/2 http://www.sat.gob.mx/sitio_internet/cfd/2/cfdv2.xsd http://www.sat.gob.mx/detallista http://www.sat.gob.mx/sitio_internet/cfd/detallista/detallista.xsd" version="2.0" serie="LIV" folio="1" fecha="2011-01-01T08:13:39" noAprobacion="1234" anoAprobacion="2011" formaDePago="PAGO EN UNA SOLA EXHIBICION" condicionesDePago="NETO A 12 SEMANAS" subTotal="1.00" descuento="1.10" motivoDescuento="POR DISTRIBUCION" total="3204.2216" tipoDeComprobante="ingreso" sello="Er0/Ualz7BzFsjSQmn9o5F7vl5hTxfsUBG89/in/vXO9O5qReTIYrA1+rTGU1vzKmJpJZZ4vmtdKRBi2qdi+tVcz/1wiStCQ9Z1XNuOoz5ct9Qo8MzCtgEmZwfGZykPQb2OXGghjbm5Uvvy7ppSWgFPWKbcS8/I7nIev/Mj72zk=" noCertificado="30001000000100000800" certificado="MIIE/TCCA+WgAwIBAgIUMzAwMDEwMDAwMDAxMDAwMDA4MDAwDQYJKoZIhvcNAQEFBQAwggFvMRgwFgYDVQQDDA9BLkMuIGRlIHBydWViYXMxLzAtBgNVBAoMJlNlcnZpY2lvIGRlIEFkbWluaXN0cmFjacOzbiBUcmlidXRhcmlhMTgwNgYDVQQLDC9BZG1pbmlzdHJhY2nDs24gZGUgU2VndXJpZGFkIGRlIGxhIEluZm9ybWFjacOzbjEpMCcGCSqGSIb3DQEJARYaYXNpc25ldEBwcnVlYmFzLnNhdC5nb2IubXgxJjAkBgNVBAkMHUF2LiBIaWRhbGdvIDc3LCBDb2wuIEd1ZXJyZXJvMQ4wDAYDVQQRDAUwNjMwMDELMAkGA1UEBhMCTVgxGTAXBgNVBAgMEERpc3RyaXRvIEZlZGVyYWwxEjAQBgNVBAcMCUNveW9hY8OhbjEVMBMGA1UELRMMU0FUOTcwNzAxTk4zMTIwMAYJKoZIhvcNAQkCDCNSZXNwb25zYWJsZTogSMOpY3RvciBPcm5lbGFzIEFyY2lnYTAeFw0xMDA3MzAxNjU4NDBaFw0xMjA3MjkxNjU4NDBaMIGWMRIwEAYDVQQDDAlNYXRyaXogU0ExEjAQBgNVBCkMCU1hdHJpeiBTQTESMBAGA1UECgwJTWF0cml6IFNBMSUwIwYDVQQtExxBQUEwMTAxMDFBQUEgLyBBQUFBMDEwMTAxQUFBMR4wHAYDVQQFExUgLyBBQUFBMDEwMTAxSERGUlhYMDExETAPBgNVBAsMCFVuaWRhZCAxMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDD0ltQNthUNUfzq0t1GpIyapjzOn1W5fGM5G/pQyMluCzP9YlVAgBjGgzwYp9Z0J9gadg3y2ZrYDwvv8b72goyRnhnv3bkjVRKlus6LDc00K7Jl23UYzNGlXn5+i0HxxuWonc2GYKFGsN4rFWKVy3Fnpv8Z2D7dNqsVyT5HapEqwIDAQABo4HqMIHnMAwGA1UdEwEB/wQCMAAwCwYDVR0PBAQDAgbAMB0GA1UdDgQWBBSYodSwRczzj5H7mcO3+mAyXz+y0DAuBgNVHR8EJzAlMCOgIaAfhh1odHRwOi8vcGtpLnNhdC5nb2IubXgvc2F0LmNybDAzBggrBgEFBQcBAQQnMCUwIwYIKwYBBQUHMAGGF2h0dHA6Ly9vY3NwLnNhdC5nb2IubXgvMB8GA1UdIwQYMBaAFOtZfQQimlONnnEaoFiWKfU54KDFMBAGA1UdIAQJMAcwBQYDKgMEMBMGA1UdJQQMMAoGCCsGAQUFBwMCMA0GCSqGSIb3DQEBBQUAA4IBAQArHQEorApwqumSn5EqDOAjbezi8fLco1cYES/PD+LQRM1Vb1g7VLE3hR4S5NNBv0bMwwWAr0WfL9lRRj0PMKLorO8y4TJjRU8MiYXfzSuKYL5Z16kW8zlVHw7CtmjhfjoIMwjQo3prifWxFv7VpfIBstKKShU0qB6KzUUNwg2Ola4t4gg2JJcBmyIAIInHSGoeinR2V1tQ10aRqJdXkGin4WZ75yMbQH4L0NfotqY6bpF2CqIY3aogQyJGhUJji4gYnS2DvHcyoICwgawshjSaX8Y0Xlwnuh6EusqhqlhTgwPNAPrKIXCmOWtqjlDhho/lhkHJMzuTn8AoVapbBUnj">
+    <Emisor rfc="LSM660818M98" nombre="PRUEBA F.E. SERVICIOS">
+        <DomicilioFiscal calle="AV. AÑO DE JUAREZ" noExterior="No. 176 E1 L4" colonia="GRANJAS SAN ANTONIO" localidad="MEXICO D.F." referencia="MÉXICO" municipio="IZTAPALAPA" estado="D.F." pais="MEXICO" codigoPostal="09070" />
+    </Emisor>
+    <Receptor rfc="DLI931201MI9" nombre="Distribuidora Liverpool SA de CV">
+        <Domicilio calle="MARIO PANI" noExterior="200" colonia="SANTA FÉ" localidad="MÉXICO" municipio="CUAJIMALPA DE MORELOS" estado="DF" pais="MÉXICO" codigoPostal="05109" />
+    </Receptor>
+    <Conceptos>
+        <Concepto cantidad="4" unidad="PZ" descripcion="PRUEBA" valorUnitario="194.00" importe="776.00" />
+        <Concepto cantidad="2" unidad="PZ" descripcion="PRUEBA" valorUnitario="194.00" importe="388.00" />
+    </Conceptos>
+    <Impuestos totalImpuestosRetenidos="0.00" totalImpuestosTrasladados="8999.17">
+    <Retenciones>
+	<Retencion importe="0.00" impuesto="ISR"/>
+	<Retencion importe="0.00" impuesto="IVA"/>
+	</Retenciones>
+        <Traslados>
+            <Traslado impuesto="IEPS" tasa="00.00" importe="0.00" />
+            <Traslado impuesto="IVA" tasa="16.00" importe="8999.17" />
+        </Traslados>
+    </Impuestos>
+    <Complemento>
+        <detallista:detallista type="SimpleInvoiceType" documentStructureVersion="AMC8.1" documentStatus="ORIGINAL" contentVersion="1.3.1">
+            <detallista:requestForPaymentIdentification>
+                <detallista:entityType>INVOICE</detallista:entityType>
+            </detallista:requestForPaymentIdentification>
+            <detallista:specialInstruction code="ZZZ">
+                <detallista:text>IMPORTE CON LETRA</detallista:text>
+            </detallista:specialInstruction>
+            <detallista:orderIdentification>
+                <detallista:referenceIdentification type="ON">No. de pedido</detallista:referenceIdentification>
+                <detallista:ReferenceDate>Fecha de pedido</detallista:ReferenceDate>
+            </detallista:orderIdentification>
+            <detallista:AdditionalInformation>
+                <detallista:referenceIdentification type="ATZ">2</detallista:referenceIdentification>
+            </detallista:AdditionalInformation>
+            <detallista:DeliveryNote>
+                <detallista:referenceIdentification>No.contra-recibo u hoja de entrada</detallista:referenceIdentification>
+                <detallista:ReferenceDate>fecha de CR u hoja</detallista:ReferenceDate>
+            </detallista:DeliveryNote>
+            <detallista:buyer>
+                <detallista:gln>7504000107903 (GLN Liverpool)</detallista:gln>
+                <detallista:contactInformation>
+                    <detallista:personOrDepartmentName>
+                        <detallista:text>Nombre de departamento</detallista:text>
+                    </detallista:personOrDepartmentName>
+                </detallista:contactInformation>
+            </detallista:buyer>
+            <detallista:seller>
+                <detallista:gln>GLN de Proveedor</detallista:gln>
+                <detallista:alternatePartyIdentification type="SELLER_ASSIGNED_IDENTIFIER_FOR_A_PARTY">No. de Proveedor</detallista:alternatePartyIdentification>
+            </detallista:seller>
+            <detallista:allowanceCharge settlementType="OFF_INVOICE" allowanceChargeType="ALLOWANCE_GLOBAL">
+                <detallista:specialServicesType>AJ</detallista:specialServicesType>
+                <detallista:monetaryAmountOrPercentage>
+                    <detallista:rate base="INVOICE_VALUE">
+                        <detallista:percentage>Porcentaje de descuento</detallista:percentage>
+                    </detallista:rate>
+                </detallista:monetaryAmountOrPercentage>
+            </detallista:allowanceCharge>
+            <detallista:lineItem type="SimpleInvoiceLineItemType" number="1">
+                <detallista:tradeItemIdentification>
+                    <detallista:gtin>Código de barras o No.de control interno (max.13 dig.)</detallista:gtin>
+                </detallista:tradeItemIdentification>
+                <detallista:alternateTradeItemIdentification type="BUYER_ASSIGNED">SKU Liverpool o repetir el mismo dato de la etiqueta GTIN</detallista:alternateTradeItemIdentification>
+                <detallista:tradeItemDescriptionInformation language="ES">
+                    <detallista:longText>Descripción del artículo y del servicio</detallista:longText>
+                </detallista:tradeItemDescriptionInformation>
+                <detallista:invoicedQuantity unitOfMeasure="PZ">4</detallista:invoicedQuantity>
+                <detallista:grossPrice>
+                    <detallista:Amount>194.00</detallista:Amount>
+                </detallista:grossPrice>
+                <detallista:netPrice>
+                    <detallista:Amount>194.00</detallista:Amount>
+                </detallista:netPrice>
+                <detallista:totalLineAmount>
+                    <detallista:grossAmount>
+                        <detallista:Amount>776.00</detallista:Amount>
+                    </detallista:grossAmount>
+                    <detallista:netAmount>
+                        <detallista:Amount>776.00</detallista:Amount>
+                    </detallista:netAmount>
+                </detallista:totalLineAmount>
+            </detallista:lineItem>
+            <detallista:lineItem type="SimpleInvoiceLineItemType" number="2">
+                <detallista:tradeItemIdentification>
+                    <detallista:gtin>82268952</detallista:gtin>
+                </detallista:tradeItemIdentification>
+                <detallista:alternateTradeItemIdentification type="BUYER_ASSIGNED">82268952</detallista:alternateTradeItemIdentification>
+                <detallista:tradeItemDescriptionInformation language="ES">
+                    <detallista:longText>SERVICIO</detallista:longText>
+                </detallista:tradeItemDescriptionInformation>
+                <detallista:invoicedQuantity unitOfMeasure="PZ">2</detallista:invoicedQuantity>
+                <detallista:grossPrice>
+                    <detallista:Amount>194.00</detallista:Amount>
+                </detallista:grossPrice>
+                <detallista:netPrice>
+                    <detallista:Amount>194.00</detallista:Amount>
+                </detallista:netPrice>
+                <detallista:totalLineAmount>
+                    <detallista:grossAmount>
+                        <detallista:Amount>388.00</detallista:Amount>
+                    </detallista:grossAmount>
+                    <detallista:netAmount>
+                        <detallista:Amount>388.00</detallista:Amount>
+                    </detallista:netAmount>
+                </detallista:totalLineAmount>
+            </detallista:lineItem>
+            <detallista:totalAmount>
+                <detallista:Amount>57687.00</detallista:Amount>
+            </detallista:totalAmount>
+            <detallista:TotalAllowanceCharge allowanceOrChargeType="ALLOWANCE">
+                <detallista:specialServicesType>AJ</detallista:specialServicesType>
+                <detallista:Amount>1.00</detallista:Amount>
+            </detallista:TotalAllowanceCharge>
+        </detallista:detallista>
+    </Complemento>
+</Comprobante>

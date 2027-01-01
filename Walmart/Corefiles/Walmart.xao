@@ -1,0 +1,772 @@
+<?xml version='1.0' ?>
+<xsl:stylesheet version="2.0" 
+	xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+	xmlns:tr="http://www.tralix.com/cfd/2"
+	xmlns:mad="http://www.tralix.com/metadenda/1">
+	<xsl:output method="text" version="1.0" encoding="UTF-8" omit-xml-declaration="yes"/>
+
+	<!-- 
+	XSLT para generar el formato  . 
+	Version: 2001 Revision B (01B)	
+	Realizado para: Tralix México  
+	Fecha: 16/08/2010		 		
+	Requiere: B2B
+	Autores: Heber Lazcano, heber@tralix.com 
+		  Ismael Escamilla ismael@tralix.com
+		 Camargo M., Alejandro acamargon@tralix.com
+		 Celso Perez,celso@tralix.com
+	-->
+
+	<!--Referencia única que identifica el intercambio. 
+		Creada por el emisor del intercambio. -->
+	<!-- Unico valor  serie y folio-->
+	<xsl:variable name="uniqueId">
+		<xsl:text>CFD</xsl:text>
+		<xsl:value-of select="/tr:Comprobante/tr:Especiales/tr:metaAddenda/mad:holder/mad:field[@name = 'serie']/@value"/>
+		<xsl:value-of select="/tr:Comprobante/tr:Especiales/tr:metaAddenda/ mad:holder/mad:field[@name = 'folio']/@value"/>
+	</xsl:variable>
+
+
+
+	<!-- **********   Seccion principal  ******** -->
+	<xsl:template match="/tr:Comprobante/tr:Especiales/tr:metaAddenda">
+		
+		<!-- Creacion de seccion de Encabezado -->
+		<xsl:variable name="contenidoEncabezado">
+			<xsl:call-template name="HeadingSection"/>
+		</xsl:variable>
+		<xsl:value-of select="$contenidoEncabezado"/>
+		
+		
+		<!-- Creacion de seccion de Detalle -->
+		<xsl:variable name="contenidoDetalle">
+			<xsl:call-template name="DetailSection"/>
+		</xsl:variable>
+		<xsl:value-of select="$contenidoDetalle"/>
+		
+		
+		<!-- Creacion de seccion de Control -->
+		<xsl:text>UNS+S'</xsl:text>
+		
+		<!-- Creacion de seccion de Sumario -->
+		<xsl:variable name="contenidoSummary">
+			<xsl:call-template name="SummarySection"/>			
+		</xsl:variable>
+		<xsl:value-of select="$contenidoSummary"/>
+		
+		<!-- Contador de segmentos -->
+		<xsl:variable name="numeroSegmentos">
+			<xsl:call-template name="ContarNumeroSegmentos">
+				<xsl:with-param name="encabezado"	select="$contenidoEncabezado"/>
+				<xsl:with-param name="detalle"	select="$contenidoDetalle"/>
+				<xsl:with-param name="summary"	select="$contenidoSummary"/>
+			</xsl:call-template>	
+		</xsl:variable>
+		
+		<!-- Termino del mensaje , numero de Segmentos en el mensaje  -->
+		<xsl:text>UNT+</xsl:text>
+		<xsl:value-of select="$numeroSegmentos"/>
+		<xsl:text>+</xsl:text>
+		<xsl:value-of select="$uniqueId"/>
+		<xsl:text>'</xsl:text>
+		
+		<!-- Fin del documento-->
+		<xsl:text>UNZ+1+</xsl:text>
+		<xsl:value-of select="$uniqueId"/>
+		<xsl:text>'</xsl:text>
+		
+	</xsl:template>
+	<!-- **************************************** -->
+
+
+
+
+	<!-- **********   Seccion de Encabezado  ******** -->
+	<xsl:template name="HeadingSection">
+		<xsl:text>UNB+UNOB:4+</xsl:text>
+		<!--Número de localización EAN (n13) -->
+		<xsl:value-of select="mad:holder/mad:field[@name = 'rfcEmisor']/@value"/>
+		<xsl:text>:ZZ+</xsl:text>
+		<!--Calificador del código de identificación-->
+		<xsl:value-of select="mad:holder/mad:field[@name = 'codigoEmpresaEmisor']/@value"/> 
+		<xsl:text>:8+</xsl:text>
+		<!-- fecha hora de preparacion
+	 	  2007-01-08T17:42:03
+	 	  fecha = 20070108T17:42:03
+	 	  hora = 20070108T174203
+ 	    -->
+		<xsl:variable name="fechaAUX">
+			<xsl:value-of select="translate(mad:holder/mad:field[@name = 'fecha']/@value,'-','')"/>
+		</xsl:variable>
+		<xsl:variable name="horaAUX">
+			<xsl:value-of select="translate($fechaAUX,':','')"/>
+		</xsl:variable>
+		<xsl:variable name="fecha">
+			<xsl:value-of select="substring-before($fechaAUX,'T')"/>
+		</xsl:variable>
+		<xsl:variable name="hora">
+			<xsl:value-of select="substring($horaAUX,10,4)"/>
+		</xsl:variable>
+		<xsl:value-of select="substring($fecha,3)"/>
+		<xsl:text>:</xsl:text>
+		<xsl:value-of select="$hora"/>
+		<xsl:text>+</xsl:text>
+		<xsl:value-of select="$uniqueId"/>
+		<xsl:text>'</xsl:text>
+
+
+		<!-- Define el tipo de documento (Mandatory) -->
+		<xsl:text>UNH+</xsl:text>
+		<xsl:value-of select="$uniqueId"/>		
+		<xsl:text>+INVOIC:D:01B:UN:AMC006'</xsl:text>
+		
+		<!--Tipo de documento 326 = Factura parcial. (Comprobante de pago a plazos).
+			380 = Factura comercial.
+			381  = Nota de Crédito.
+			383  = Nota de Débito. 
+			389 = Auto factura.
+			701 = Carta Porte -->
+		<!-- Folio del cfd (Mandatory)-->
+		<!-- <xsl:text>BGM+380</xsl:text> -->
+		<!-- Se hizo una modificacion para que el valor del tipo de documento pudiera varias
+			si no se incluye se tomara el valor 380 por default -->
+		<xsl:text>BGM+</xsl:text>
+		<xsl:if test="mad:holder/mad:field[@name='tipoDocumento']/@value!=''">
+			<xsl:value-of select="mad:holder/mad:field[@name='tipoDocumento']/@value" />
+		</xsl:if>
+		<xsl:if test="boolean(mad:holder/mad:field[@name='tipoDocumento']/@value)=false">
+			<xsl:text>380</xsl:text>
+		</xsl:if>
+			<xsl:text>+</xsl:text>
+		<xsl:value-of select="mad:holder/mad:field[@name = 'folio']/@value"/>
+		<!-- Se hizo una modificacion para que el valor de la funcion del mensaje pueda cambiar, si no se incluye
+			se toma el valor 9 por default -->
+		<!--<xsl:text>+9</xsl:text>  Cambiar -->
+		<!-- funcion del mensaje 
+	  		1 = Cancelación 
+	  		9 = Original 
+	  		5 = Reemplaza Mensaje
+	  		<xsl:value-of select="//Mensaje/funcion"/>
+		-->
+		<xsl:text>+</xsl:text>
+		<xsl:if test="mad:holder/mad:field[@name='funcionMensaje']/@value!=''">
+			<xsl:value-of select="mad:holder/mad:field[@name='funcionMensaje']/@value" />
+			
+		</xsl:if>
+		<xsl:if test="boolean(mad:holder/mad:field[@name='funcionMensaje']/@value)=false">
+			<xsl:text>9</xsl:text>
+		</xsl:if>
+		<xsl:text>'</xsl:text>
+		
+		
+		<!-- Fecha de generacion del documento (Mandatory)-->
+		<xsl:text>DTM+137:</xsl:text>
+		<xsl:value-of select="$fecha"/>
+		<xsl:text>:102'</xsl:text>
+
+
+		<!-- Importe con letra (Condional)-->
+		<xsl:if  test="mad:holder/mad:field[@name = 'importeLetra']/@value != ''">
+			<xsl:text>FTX+ZZZ+++</xsl:text>
+			<xsl:value-of select="translate(mad:holder/mad:field[@name = 'importeLetra']/@value,'áÁéÉíÍóÓúÚñÑ','aAeEiIoOuUnN')"/> 
+			<xsl:text>'</xsl:text>
+		</xsl:if>
+
+		<!-- Datos de la orden de compra (Condional)-->
+		<xsl:if  test="mad:holder/mad:group[@name = 'ordenCompraGrupo']/mad:holder/mad:field[@name = 'ordenCompra']/@value != ''"> <!-- checar -->
+			<xsl:text>RFF+ON:</xsl:text>
+			<xsl:value-of select="mad:holder/mad:group[@name = 'ordenCompraGrupo']/mad:holder/mad:field[@name = 'ordenCompra']/@value"/>
+			<xsl:text>'</xsl:text>
+			
+			<!--Fecha orden de compra (Condional)-->
+			<xsl:if test="mad:holder/mad:group[@name = 'ordenCompraGrupo']/mad:holder/mad:field[@name = 'fechaOrdenCompra']/@value!=''">
+				<xsl:text>DTM+137:</xsl:text>
+				<xsl:variable name="fechaExpedicionOrden" select="translate(mad:holder/mad:group[@name = 'ordenCompraGrupo']/mad:holder/mad:field[@name = 'fechaOrdenCompra']/@value,'/','')"/>
+				<xsl:value-of select="translate($fechaExpedicionOrden,'-','')"/>
+				<xsl:text>:102'</xsl:text>
+			</xsl:if>
+			
+			<xsl:text>RFF+DQ:</xsl:text>
+			<xsl:value-of select="mad:holder/mad:group[@name = 'ordenCompraGrupo']/mad:holder/mad:field[@name = 'ordenCompra']/@value"/>			
+			<xsl:text>'</xsl:text>
+		</xsl:if>
+
+		<!--Numero de serie del CFD (Mandatory)-->
+		<xsl:text>RFF+BT:</xsl:text>
+		<xsl:value-of select="mad:holder/mad:field[@name = 'serie']/@value"/>
+		<xsl:text>'</xsl:text>
+
+
+		<!--Numero de aprobacion del CFD (Mandatory)-->
+		<xsl:text>RFF+ATZ:</xsl:text>
+		<xsl:value-of select="mad:holder/mad:field[@name = 'noAprobacion']/@value"/>
+		<xsl:text>'</xsl:text>
+
+
+		<!-- Datos de Envio a WalMart -->
+		<!-- Datos del receptor (Mandatory)-->
+		<xsl:text>NAD+BY+</xsl:text>
+		<xsl:if test="mad:holder/mad:field[@name = 'codigoEmpresaReceptor']/@value != ''">
+			<xsl:value-of select="mad:holder/mad:field[@name = 'codigoEmpresaReceptor']/@value"/>
+			<xsl:text>::9</xsl:text>
+		</xsl:if>
+		<xsl:text>++</xsl:text>	
+		<xsl:variable name="tam_nombre"	select="string-length(mad:holder/mad:field[@name = 'nombreReceptor']/@value)"/>
+		<xsl:variable name="nombre" select="mad:holder/mad:field[@name = 'nombreReceptor']/@value"/>
+		<xsl:value-of select="translate(substring($nombre,1,35),'áÁéÉíÍóÓúÚñÑ','aAeEiIoOuUnN')"/> <!-- falta  -->
+		<xsl:if test="$tam_nombre &gt; 35">
+			<xsl:text>:</xsl:text>
+			<xsl:value-of select="translate(substring($nombre,36,$tam_nombre),'áÁéÉíÍóÓúÚñÑ','aAeEiIoOuUnN')"/>
+		</xsl:if>
+		<xsl:text>+</xsl:text>
+		<xsl:value-of
+			select="translate(mad:holder/mad:field[@name = 'calleReceptor']/@value,'áÁéÉíÍóÓúÚñÑ','aAeEiIoOuUnN')"/>
+		<xsl:text>:</xsl:text>
+		<xsl:value-of
+			select="translate(mad:holder/mad:field[@name = 'coloniaReceptor']/@value,'áÁéÉíÍóÓúÚñÑ','aAeEiIoOuUnN')"/>       
+		<xsl:text>+</xsl:text>																								
+		<xsl:value-of																										
+			select="translate(mad:holder/mad:field[@name = 'localidadReceptor']/@value,'áÁéÉíÍóÓúÚñÑ','aAeEiIoOuUnN')"/>
+		<xsl:text>+</xsl:text>
+		<!-- Buscar el codigo ISO-3166-2 del estado-->	
+		<xsl:call-template name="BuscarCodigoEstado">
+			<xsl:with-param name="estado" select="mad:holder/mad:field[@name = 'estadoReceptor']/@value"/>
+		</xsl:call-template>
+		<xsl:text>+</xsl:text>
+		<xsl:value-of select="mad:holder/mad:field[@name = 'cpReceptor']/@value"/>
+		<xsl:text>'</xsl:text>
+		
+		
+		<!-- RFC del receptor (Mandatory)-->
+		<xsl:text>RFF+GN:</xsl:text>
+		<xsl:value-of select="mad:holder/mad:field[@name = 'rfcReceptor']/@value"/>
+		<xsl:text>'</xsl:text>
+		
+		<!-- Codigo de IEPS (Mandatory)-->
+		<xsl:if test="mad:holder/mad:field[@name = 'codigoIEPS']/@value !=''">			
+			<xsl:text>RFF+ZZZ:</xsl:text>
+			<xsl:value-of select="mad:holder/mad:field[@name = 'codigoIEPS']/@value"/>
+			<xsl:text>'</xsl:text>
+		</xsl:if>
+
+
+		<!-- Datos del emisor (Mandatory)-->
+		<xsl:text>NAD+SU+</xsl:text>
+		<xsl:if test="mad:holder/mad:field[@name = 'codigoEmpresaEmisor']/@value != ''">
+			<xsl:value-of select="mad:holder/mad:field[@name = 'codigoEmpresaEmisor']/@value"/>
+			<xsl:text>::9</xsl:text>
+		</xsl:if>
+		<xsl:text>++</xsl:text>
+		<xsl:value-of
+			select="translate(mad:holder/mad:field[@name = 'nombreEmisor']/@value,'áÁéÉíÍóÓúÚñÑ','aAeEiIoOuUnN')"/>
+		<xsl:text>+</xsl:text>
+		<xsl:value-of
+			select="translate(mad:holder/mad:field[@name = 'calleEmisor']/@value,'áÁéÉíÍóÓúÚñÑ','aAeEiIoOuUnN')"/>
+		<xsl:text>:</xsl:text>
+		<xsl:value-of
+			select="translate(mad:holder/mad:field[@name = 'coloniaEmisor']/@value,'áÁéÉíÍóÓúÚñÑ','aAeEiIoOuUnN')"/>
+		<xsl:text>+</xsl:text>
+		<xsl:value-of
+			select="translate(mad:holder/mad:field[@name = 'localidadEmisor']/@value,'áÁéÉíÍóÓúÚñÑ','aAeEiIoOuUnN')"/>
+		<xsl:text>+</xsl:text>
+		
+		<!-- Buscar el codigo ISO-3166-2 del estado-->
+		<xsl:call-template name="BuscarCodigoEstado">  <!-- Hasta aqui revisado  ##########################################################################-->
+			<xsl:with-param name="estado" select="mad:holder/mad:field[@name = 'estadoEmisor']/@value"/>
+		</xsl:call-template>
+		<xsl:text>+</xsl:text>
+		<xsl:value-of select="mad:holder/mad:field[@name = 'cpEmisor']/@value"/>
+		<xsl:text>'</xsl:text>
+		
+		<!-- RFC del emisor (Mandatory)-->
+		<xsl:text>RFF+GN:</xsl:text>
+		<xsl:value-of select="mad:holder/mad:field[@name = 'rfcEmisor']/@value"/>
+		<xsl:text>'</xsl:text>
+
+		<!-- Numero de Proveedor en Walmart (Mandatory)-->
+		<xsl:text>RFF+IA:</xsl:text>
+		<xsl:value-of select="mad:holder/mad:field[@name = 'noProveedorWalmart']/@value"/>
+		<xsl:text>'</xsl:text>
+
+		<!-- Datos de direccion de expedicion (Mandatory)-->
+		<xsl:if test="mad:holder/mad:field[@name = 'eanLugarEmision']/@value != ''">
+			<xsl:text>NAD+II+</xsl:text>
+			<xsl:value-of select="mad:holder/mad:field[@name = 'eanLugarEmision']/@value"/>
+			<xsl:text>::9++</xsl:text>
+			<xsl:variable name="tam_nombre_emisor"	select="string-length(/mad:holder/mad:field[@name = 'nombreEmisor']/@value)"/>
+			<xsl:variable name="nombre_emisor" select="mad:holder/mad:field[@name = 'nombreEmisor']/@value"/>
+			<xsl:value-of select="translate(substring($nombre_emisor,1,35),'áÁéÉíÍóÓúÚñÑ','aAeEiIoOuUnN')"/>
+			<xsl:if test="$tam_nombre_emisor &gt; 35">
+				<xsl:text>:</xsl:text>
+				<xsl:value-of select="translate(substring($nombre,36,$tam_nombre),'áÁéÉíÍóÓúÚñÑ','aAeEiIoOuUnN')"/>
+			</xsl:if>
+			<xsl:text>+</xsl:text>
+			<xsl:value-of
+				select="translate(mad:holder/mad:field[@name = 'calleLugarEmision']/@value,'áÁéÉíÍóÓúÚñÑ','aAeEiIoOuUnN')"/>
+			<xsl:text>:</xsl:text>
+			<xsl:value-of
+				select="translate(mad:holder/mad:field[@name = 'coloniaLugarEmision']/@value,'áÁéÉíÍóÓúÚñÑ','aAeEiIoOuUnN')"/>
+			<xsl:text>+</xsl:text>
+			<xsl:value-of
+				select="translate(mad:holder/mad:field[@name = 'localidadLugarEmision']/@value,'áÁéÉíÍóÓúÚñÑ','aAeEiIoOuUnN')"/>
+			<xsl:text>+</xsl:text>
+			<!-- Buscar el codigo ISO-3166-2 del estado-->
+			<xsl:call-template name="BuscarCodigoEstado">
+				<xsl:with-param name="estado" select="mad:holder/mad:field[@name = 'estadoLugarEmision']/@value"/>
+			</xsl:call-template>
+			<xsl:text>+</xsl:text>
+			<xsl:value-of select="mad:holder/mad:field[@name = 'cpLugarEmision']/@value"/>
+			<xsl:text>'</xsl:text>
+		</xsl:if>
+
+		<!--Si no se especifica el lugar de emision entonces poner los datos del  vendedor como lugar de emision-->
+		<xsl:if test="mad:holder/mad:field[@name = 'eanLugarEmision']/@value = ''">
+			<xsl:text>NAD+II+</xsl:text>
+			<xsl:value-of select="mad:holder/mad:field[@name = 'codigoEmpresaEmisor']/@value"/>
+			<xsl:text>::9++</xsl:text>
+			<xsl:variable name="tam_nombre_em"	select="string-length(/mad:holder/mad:field[@name = 'nombreEmisor']/@value)"/>
+			<xsl:variable name="nombre_em" select="mad:holder/mad:field[@name = 'nombreEmisor']/@value"/>
+			<xsl:value-of select="translate(substring($nombre_em,1,35),'áÁéÉíÍóÓúÚñÑ','aAeEiIoOuUnN')"/>
+			<xsl:if test="$tam_nombre_em &gt; 35">
+				<xsl:text>:</xsl:text>
+				<xsl:value-of select="translate(substring($nombre,36,$tam_nombre),'áÁéÉíÍóÓúÚñÑ','aAeEiIoOuUnN')"/>
+			</xsl:if>
+			<xsl:text>+</xsl:text>
+			<xsl:value-of
+				select="translate(mad:holder/mad:field[@name = 'calleEmisor']/@value,'áÁéÉíÍóÓúÚñÑ','aAeEiIoOuUnN')"/>
+			<xsl:text>:</xsl:text>
+			<xsl:value-of
+				select="translate(mad:holder/mad:field[@name = 'coloniaEmisor']/@value,'áÁéÉíÍóÓúÚñÑ','aAeEiIoOuUnN')"/>
+			<xsl:text>+</xsl:text>
+			<xsl:value-of
+				select="translate(mad:holder/mad:field[@name = 'localidadEmisor']/@value,'áÁéÉíÍóÓúÚñÑ','aAeEiIoOuUnN')"/>
+			<xsl:text>+</xsl:text>
+			<xsl:call-template name="BuscarCodigoEstado">
+				<xsl:with-param name="estado" select="mad:holder/mad:field[@name = 'estadoEmisor']/@value"/>
+			</xsl:call-template>
+			<xsl:text>+</xsl:text>
+			<xsl:value-of select="mad:holder/mad:field[@name = 'cpEmisor']/@value"/>
+			<xsl:text>'</xsl:text>
+		</xsl:if>
+		
+
+		<!-- Datos de direccion de embarque (Mandatory)-->		
+		<xsl:text>NAD+ST+</xsl:text>
+		<!-- GLN del lugar de entrega-->			
+		<xsl:if test="mad:holder/mad:group[@name = 'lugarEntregaGrupo']/mad:holder/mad:field[@name = 'codigoGLNLugarEntrega']/@value != ''">
+			<xsl:value-of select="mad:holder/mad:group[@name = 'lugarEntregaGrupo']/mad:holder/mad:field[@name = 'codigoGLNLugarEntrega']/@value"/>
+			<xsl:text>::9</xsl:text>
+		</xsl:if>
+		<xsl:text>++</xsl:text>
+		<!--Nombre de la tienda-->
+		<xsl:value-of select="mad:holder/mad:group[@name = 'lugarEntregaGrupo']/mad:holder/mad:field[@name = 'nombreLugarEntrega']/@value"/>
+		<xsl:text>+</xsl:text>
+		<xsl:value-of select="mad:holder/mad:group[@name = 'lugarEntregaGrupo']/mad:holder/mad:field[@name = 'domicilioLugarEntrega']/@value"/> <!-- falta -->
+		<xsl:text>+</xsl:text>
+		<!--ciudad de ubicacion subentidad y codigo postal de la tienda la tienda de la tienda-->
+		<xsl:text>++</xsl:text>
+		<!-- Codigo ISO-3166-2 del estado-->
+		<xsl:if test="mad:holder/mad:group[@name = 'lugarEntregaGrupo']/mad:holder/mad:field[@name = 'estadoLugarEntrega']/@value!=''">
+			<xsl:value-of select="mad:holder/mad:group[@name = 'lugarEntregaGrupo']/mad:holder/mad:field[@name = 'estadoLugarEntrega']/@value"/>
+		</xsl:if>			
+		<xsl:text>+</xsl:text>
+		<xsl:value-of select="mad:holder/mad:group[@name = 'lugarEntregaGrupo']/mad:holder/mad:field[@name = 'cpLugarEntrega']/@value"/>
+		<xsl:text>'</xsl:text>
+		
+		<!--Informacion de la moneda usada (Mandatory)-->
+		<xsl:if test="mad:holder/mad:field[@name = 'codigoMoneda']/@value!=''">
+			<xsl:text>CUX+2:</xsl:text>
+			<xsl:value-of select="mad:holder/mad:field[@name = 'codigoMoneda']/@value"/>
+			<xsl:text>:4'</xsl:text>
+		</xsl:if>
+
+		<!-- Metodo de pago en dias (Mandatory) -->
+		<xsl:if test="mad:holder/mad:field[@name = 'diasVencimiento']/@value!='None'">
+			<xsl:if test="mad:holder/mad:field[@name = 'diasVencimiento']/@value!='Ninguno'">
+				<xsl:text>PAT+1++5:3:D:</xsl:text>
+				<xsl:value-of select="mad:holder/mad:field[@name = 'diasVencimiento']/@value"/>	
+				<xsl:text>'</xsl:text>
+			</xsl:if>
+		</xsl:if>
+	</xsl:template>
+	<!-- **************************************** -->
+
+
+
+
+
+	<!-- **********   Seccion de Detalle  ******** -->
+	<xsl:template name="DetailSection">
+		<!-- Sample Section Walmart
+ 		LIN+1++7501026045063:SRV::9'
+		IMD+F++:::PATO DE HULE'
+		QTY+47:768:EA'OUTBOX
+		MOA+203:7680.00'
+		PRI+AAA:10.00::::EA'
+		TAX+7+VAT+++:::15.0'
+		MOA+124:1152.00'
+		-->
+		
+		
+		<!-- Informacion de los artidulos-->
+		<xsl:for-each select="mad:holder/mad:table[@name = 'articulos']/mad:row">
+			
+			<!-- Nueva linea de articulo (Mandatory)-->
+			<xsl:text>LIN+</xsl:text>
+			<xsl:value-of select="position()"/>
+			<xsl:text>++</xsl:text>
+			<xsl:value-of select="mad:column[@name = 'ean_upcArticulo']/@value"/>
+			<xsl:text>:SRV::9'</xsl:text>
+			
+			<!-- Numero del articulo del comprador (Conditional)-->
+			<xsl:if test="mad:column[@name = 'numeroArticuloComprador']/@value!=''">
+				<xsl:text>PIA+1+</xsl:text>
+					<xsl:value-of select="mad:column[@name = 'numeroArticuloComprador']/@value"/>
+				<xsl:text>:IN'</xsl:text>
+			</xsl:if>
+			
+			<!-- Descripcion del articulo (Conditional)-->
+			<xsl:if test="mad:column[@name = 'descripcionArticulo']/@value!=''">
+				<xsl:text>IMD+F++:::</xsl:text>
+				<xsl:variable name="descripcion" select="translate(mad:column[@name = 'descripcionArticulo']/@value,'#%#','')"/>
+				<xsl:variable name="tam_desc" select="string-length($descripcion)"/>
+				<xsl:value-of select="substring($descripcion,1,35)"/>
+				<xsl:if test="$tam_desc &gt; 35">
+					<xsl:text>:</xsl:text>
+					<xsl:if test="$tam_desc &lt; 70">
+						<xsl:value-of select="substring(translate($descripcion,'áÁéÉíÍóÓúÚñÑ','aAeEiIoOuUnN'),36,$tam_desc)"/>
+					</xsl:if>
+					<xsl:if test="$tam_desc &gt; 70">
+						<xsl:value-of select="substring(translate($descripcion,'áÁéÉíÍóÓúÚñÑ','aAeEiIoOuUnN'),36,70)"/>
+					</xsl:if>
+				</xsl:if>
+				<xsl:text>'</xsl:text>
+			</xsl:if>
+
+
+			<!-- Cantidad facturada (Conditional)-->
+			<xsl:if test="mad:column[@name = 'cantidadFacturada']/@value!=''">
+				<xsl:text>QTY+47:</xsl:text>
+				<xsl:value-of select="mad:column[@name = 'cantidadFacturada']/@value"/>
+				<xsl:text>:EA'</xsl:text>
+			</xsl:if>
+
+
+			<!-- Importe Monetario 203 (Importe neto de la linea del articulo) (Mandatory)-->
+			<xsl:if test="mad:column[@name = 'importeArticulo']/@value!=''">
+				<xsl:text>MOA+203:</xsl:text>
+				<xsl:value-of select="mad:column[@name = 'importeArticulo']/@value"/>
+				<xsl:text>'</xsl:text>
+			</xsl:if>
+
+
+			<!-- AAA Precio del producto neto (sin impuestos)
+				EA indica que por cada producto se cobra este valor.
+			-->		
+			<!--Costo por unidad (Conditional)-->
+			<xsl:text>PRI+AAA:</xsl:text>
+				<xsl:if test="mad:column[@name = 'costoNetoArticulo']/@value!=''">
+				<xsl:value-of select="mad:column[@name = 'costoNetoArticulo']/@value"/>
+				<xsl:text>::::EA'</xsl:text>
+			</xsl:if>
+
+			<!-- Impuestos aplicados a cada articulo  (Mandatory)-->
+			<xsl:variable name="concepImp" select="mad:column[@name = 'importeArticulo']/@value"/>
+			<xsl:variable name="posicion" select="position()" />
+			<xsl:for-each select="../../mad:table[@name = 'impuestos']/mad:row">				
+			
+			<xsl:if test="position() = $posicion">			<!-- ver -->
+				<!-- Tipo de impuesto para el producto (Mandatory)-->
+				<xsl:text>TAX+7+</xsl:text>
+				<xsl:if test="mad:column[@name = 'nombreImpuesto']/@value='IVA'">VAT</xsl:if>
+				<xsl:if test="mad:column[@name = 'nombreImpuesto']/@value='IEPS'">GST</xsl:if>
+				<xsl:if test="mad:column[@name = 'nombreImpuesto']/@value='ISR'">LAC</xsl:if>
+				<xsl:text>+++:::</xsl:text>
+				<xsl:if test="mad:column[@name = 'tasaImpuesto']/@value = number(0) or mad:column[@name = 'tasaImpuesto']/@value =number(0.00)">
+					<xsl:text>0.00</xsl:text>
+				</xsl:if>
+				<xsl:if test="mad:column[@name = 'tasaImpuesto']/@value!=number(0) and mad:column[@name = 'tasaImpuesto']/@value!=number(0.00)">
+					<xsl:value-of select="format-number(mad:column[@name = 'tasaImpuesto']/@value,'###.##')"/>
+				</xsl:if>
+				<xsl:text>+B'</xsl:text>
+				
+				
+				<!-- Impuesto del producto (Conditional)-->
+				<xsl:if test="mad:column[@name = 'tasaImpuesto']/@value!=''">
+					<xsl:text>MOA+124:</xsl:text>
+					<xsl:if test="mad:column[@name = 'tasaImpuesto']/@value=number(0) or mad:column[@name = 'tasaImpuesto']/@value=number(0.00)">
+						<xsl:text>0.00</xsl:text>
+					</xsl:if>
+					<xsl:if test="mad:column[@name = 'tasaImpuesto']/@value!=number(0) and mad:column[@name = 'tasaImpuesto']/@value!=number(0.00)">
+						<xsl:variable name="impu" select="number(mad:column[@name = 'tasaImpuesto']/@value div 100)"/>				
+						<xsl:value-of select="format-number(number($concepImp) * $impu ,'###.##')"/>
+					</xsl:if>
+					<xsl:text>'</xsl:text>
+				</xsl:if>
+				</xsl:if>   <!-- ver  -->
+			</xsl:for-each>
+			
+			
+			<!-- Informacion aduanera  (Conditional)-->
+			<xsl:variable name="lineaDeConcepto" select="position()"/>
+			<xsl:for-each select="mad:column[@name = 'aduanas']/mad:holder/mad:table[@name = 'aduanasGrid']/mad:row">			
+					<xsl:text>NAD+CM+</xsl:text>
+					<!-- GLN de la aduana-->
+					<xsl:if test="mad:column[@name = 'codigoEanAduana']/@value !=''">
+						<xsl:value-of select="mad:column[@name = 'codigoEanAduana']/@value"/>
+						<xsl:text>::9</xsl:text>
+					</xsl:if>
+					<xsl:text>++</xsl:text>
+					<!--Nombre de la aduana-->
+					<xsl:value-of select="mad:column[@name = 'nombreAduana']/@value"/>
+					<xsl:text>+</xsl:text>
+					<xsl:value-of select="mad:column[@name = 'direccionAduana']/@value"/>
+					<xsl:text>+</xsl:text>
+					<!--ciudad de ubicacion subentidad omitida son opcionales-->		
+					<xsl:text>+++'</xsl:text>
+					
+					<!-- Numero de pedimento (Conditional)-->
+					<xsl:if test="mad:column[@name = 'numeroAduana']/@value !=''">
+						<xsl:text>RFF+TN:</xsl:text>
+						<xsl:value-of select="mad:column[@name = 'numeroAduana']/@value"/>
+						<xsl:text>'</xsl:text>
+					</xsl:if>
+	
+					<!-- Fecha de pedimento (Conditional)-->
+					<xsl:if test="mad:column[@name = 'fechaExpedicion']/@value !=''">
+						<xsl:text>DTM+137:</xsl:text>						
+						<xsl:variable name="fechaExpedicionAduana" select="translate(mad:column[@name = 'fechaExpedicion']/@value,'/','')"/>
+						<xsl:value-of select="translate($fechaExpedicionAduana,'-','')"/>
+						<xsl:text>:102'</xsl:text>
+					</xsl:if>
+			</xsl:for-each>
+		</xsl:for-each>		
+	</xsl:template>
+	<!-- ******************************************************************* -->
+
+
+
+	<!-- **********   Seccion de Summary  ******** -->
+	<xsl:template name="SummarySection">
+		<xsl:param name="contenidoEncabezado"/>
+		<xsl:param name="contenidoDetalle"/>
+		<!--  Sample Section
+		Walmart Version 2
+		UNS+S'CNT+2:1'
+		MOA+9:8832.00'
+		MOA+79:7680.00'
+		MOA+125:7680.00'
+		TAX+7+VAT+++:::15.00'
+		MOA+124:1152.00'
+		UNT+31+3945'
+		UNZ+1+3945'	
+		-->
+		
+		
+		<!-- Total de articulos (Conditional)-->
+		<xsl:if test="count(mad:holder/mad:table[@name = 'articulos']/mad:row) &gt; 0">
+			<xsl:text>CNT+2:</xsl:text>
+			<xsl:value-of select="count(mad:holder/mad:table[@name = 'articulos']/mad:row)"/>
+			<xsl:text>'</xsl:text>
+		</xsl:if>
+		
+		<!-- Total a Pagar  -->
+		<xsl:text>MOA+9:</xsl:text>
+		<xsl:value-of select="mad:holder/mad:field[@name = 'totalPagar']/@value"/>
+		<xsl:text>'</xsl:text>
+		
+		
+		<!-- Monto total de las lineas de los articulos  -->
+		<xsl:text>MOA+79:</xsl:text>
+		<xsl:value-of select="mad:holder/mad:field[@name = 'subTotal']/@value"/>
+		<xsl:text>'</xsl:text>
+		
+		
+		<!-- Importe gravable -->
+		<xsl:text>MOA+125:</xsl:text>
+		<xsl:value-of select="mad:holder/mad:field[@name = 'subTotal']/@value"/>
+		<xsl:text>'</xsl:text>
+		
+		
+		<!-- Impuesto de traslados  -->
+		<xsl:for-each select="mad:holder/mad:table[@name = 'impuestos']/mad:row">
+			
+			<!--Nombre del Impuesto-->
+			<xsl:if test="mad:column[@name = 'nombreImpuesto']/@value != ''">
+				<xsl:text>TAX+7+</xsl:text>
+				<xsl:if test="mad:column[@name = 'nombreImpuesto']/@value='IVA'">VAT</xsl:if>
+				<xsl:if test="mad:column[@name = 'nombreImpuesto']/@value='IEPS'">GST</xsl:if>
+				<xsl:if test="mad:column[@name = 'nombreImpuesto']/@value='ISR'">LAC</xsl:if>
+				<xsl:text>+++:::</xsl:text>
+				<xsl:if test="mad:column[@name = 'tasaImpuesto']/@value='0' or mad:column[@name = 'tasaImpuesto']/@value = '0.00'">
+					<xsl:text>0.00</xsl:text>
+				</xsl:if>
+				<xsl:if test="mad:column[@name = 'tasaImpuesto']/@value!= '0' and mad:column[@name = 'tasaImpuesto']/@value!='0.00'">
+					<xsl:value-of select="format-number(mad:column[@name = 'tasaImpuesto']/@value,'##.##')"/>
+				</xsl:if>
+				<xsl:text>+B'</xsl:text>
+			</xsl:if>
+			
+			<!-- Valor del impuesto-->
+			<xsl:if test="mad:column[@name = 'importeImpuesto']/@value != ''">				 
+				<xsl:text>MOA+124:</xsl:text>
+				<xsl:if test="mad:column[@name='importeImpuesto']/@value=0">
+					<xsl:text>0.00</xsl:text>
+				</xsl:if>
+				<xsl:if test="mad:column[@name='importeImpuesto']/@value!=0">
+					<xsl:value-of select="format-number(mad:column[@name = 'importeImpuesto']/@value, '#.##')"/>
+				</xsl:if>					
+				<xsl:text>'</xsl:text>
+			</xsl:if>
+		</xsl:for-each>
+	</xsl:template>
+	<!-- **************************************** -->
+
+
+
+
+	<!-- **********   Formatear Estado  ******** -->
+	<xsl:template name="BuscarCodigoEstado">
+		<xsl:param name="estado"/>
+		<xsl:choose>
+			<xsl:when test="string-length($estado) &lt;= 3">
+				<xsl:value-of select="$estado"></xsl:value-of>
+			</xsl:when>
+		</xsl:choose>
+		<xsl:choose>
+			<xsl:when test="$estado = 'Aguascalientes'">AGU</xsl:when>
+		</xsl:choose>
+		<xsl:choose>
+			<xsl:when test="$estado = 'Baja California'">BCN</xsl:when>
+		</xsl:choose>
+		<xsl:choose>
+			<xsl:when test="$estado = 'Baja California Sur'">BCS</xsl:when>
+		</xsl:choose>
+		<xsl:choose>
+			<xsl:when test="$estado = 'Campeche'">CAM</xsl:when>
+		</xsl:choose>
+		<xsl:choose>
+			<xsl:when test="$estado = 'Chiapas'">CHP</xsl:when>
+		</xsl:choose>
+		<xsl:choose>
+			<xsl:when test="$estado = 'Chihuahua'">CHH</xsl:when>
+		</xsl:choose>
+		<xsl:choose>
+			<xsl:when test="$estado = 'Coahuila'">COA</xsl:when>
+		</xsl:choose>
+		<xsl:choose>
+			<xsl:when test="$estado = 'Colima'">COL</xsl:when>
+		</xsl:choose>
+		<xsl:choose>
+			<xsl:when test="$estado = 'Distrito Federal'">DF</xsl:when>
+		</xsl:choose>
+		<xsl:choose>
+			<xsl:when test="$estado = 'Durango'">DUR</xsl:when>
+		</xsl:choose>
+		<xsl:choose>
+			<xsl:when test="$estado = 'Guanajuato'">GUA</xsl:when>
+		</xsl:choose>
+		<xsl:choose>
+			<xsl:when test="$estado = 'Guerrero'">GRO</xsl:when>
+		</xsl:choose>
+		<xsl:choose>
+			<xsl:when test="$estado = 'Hidalgo'">HID</xsl:when>
+		</xsl:choose>
+		<xsl:choose>
+			<xsl:when test="$estado = 'Jalisco'">JAL</xsl:when>
+		</xsl:choose>
+		<xsl:choose>
+			<xsl:when test="substring($estado,1,11) = 'Estado de M'">MEX</xsl:when>
+		</xsl:choose>
+		<xsl:choose>
+			<xsl:when test="substring($estado,1,7) = 'Michoac'">MIC</xsl:when>
+		</xsl:choose>
+		<xsl:choose>
+			<xsl:when test="$estado = 'Morelos'">MOR</xsl:when>
+		</xsl:choose>
+		<xsl:choose>
+			<xsl:when test="$estado = 'Nayarit'">NAY</xsl:when>
+		</xsl:choose>
+		<xsl:choose>
+			<xsl:when test="substring($estado,1,8) = 'Nuevo Le'">NLE</xsl:when>
+		</xsl:choose>
+		<xsl:choose>
+			<xsl:when test="$estado = 'Oaxaca'">OAX</xsl:when>
+		</xsl:choose>
+		<xsl:choose>
+			<xsl:when test="$estado = 'Puebla'">PUE</xsl:when>
+		</xsl:choose>
+		<xsl:choose>
+			<xsl:when test="substring($estado,1,4) = 'Quer'">QUE</xsl:when>
+		</xsl:choose>
+		<xsl:choose>
+			<xsl:when test="$estado = 'Quintana Roo'">ROO</xsl:when>
+		</xsl:choose>
+		<xsl:choose>
+			<xsl:when test="substring($estado,1,14) = 'San Luis Potos'">SLP</xsl:when>
+		</xsl:choose>
+		<xsl:choose>
+			<xsl:when test="$estado = 'Sinaloa'">SIN</xsl:when>
+		</xsl:choose>
+		<xsl:choose>
+			<xsl:when test="$estado = 'Sonora'">SON</xsl:when>
+		</xsl:choose>
+		<xsl:choose>
+			<xsl:when test="$estado = 'Tabasco'">TAB</xsl:when>
+		</xsl:choose>
+		<xsl:choose>
+			<xsl:when test="$estado = 'Tamaulipas'">TAM</xsl:when>
+		</xsl:choose>
+		<xsl:choose>
+			<xsl:when test="$estado = 'Tlaxcala'">TLA</xsl:when>
+		</xsl:choose>
+		<xsl:choose>
+			<xsl:when test="$estado = 'Veracruz'">VER</xsl:when>
+		</xsl:choose>
+		<xsl:choose>
+			<xsl:when test="substring($estado,1,5) = 'Yucat'">YUC</xsl:when>
+		</xsl:choose>
+		<xsl:choose>
+			<xsl:when test="$estado = 'Zacatecas'">ZAC</xsl:when>
+		</xsl:choose>
+	</xsl:template>
+	<!-- **************************************** -->
+	
+	
+	<!-- **********   Contar el numero de segmentos  ******** -->
+	<xsl:template name="ContarNumeroSegmentos" xmlns:st="java.util.StringTokenizer">
+		<xsl:param name="encabezado"/>
+		<xsl:param name="detalle"/>
+		<xsl:param name="summary"/>
+	
+		<xsl:variable name="apostrofe">'</xsl:variable>	
+		<!-- 
+			En la primera seccion hay un segmento de  mas: restar tambien ese segmento
+			En la tercera seccion aun  no se cuentan dos secciones mandatory:  Contar esos dos segmentos
+			variable=-1+2=1
+		-->		
+		
+		 <!--Descomentar estas lineas cuando no corra sobre una JVM-->
+<!--        <xsl:variable name="tokensEncabezado" select="tokenize($encabezado,$apostrofe)"/>
+			<xsl:variable name="tokensDetalle" select="tokenize($detalle,$apostrofe)"/>
+			<xsl:variable name="tokensSummary" select="tokenize($summary,$apostrofe)"/>
+			<xsl:value-of select="sum(((count($tokensEncabezado)-1)-1)+(count($tokensDetalle)-1)+((count($tokensSummary)-1)+2))"/> 
+--> 
+		
+		<!-- Estas lineas solo funcionan corriendo dobre una JVM-->
+		<xsl:variable name="lineasExtra" select="number('1')"/>		
+		<xsl:variable name="tokensEncabezado" st:as="integer" select="st:countTokens(st:new(string($encabezado),string($apostrofe)))"/>
+		<xsl:variable name="tokensDetalle" st:as="integer" select="st:countTokens(st:new(string($detalle),string($apostrofe))) + $tokensEncabezado"/>
+		<xsl:variable name="tokensSummary" st:as="integer" select="st:countTokens(st:new(string($summary),string($apostrofe))) + $tokensDetalle"/>
+		<xsl:value-of select="$tokensSummary + $lineasExtra"/>
+		<!-- ***************************** -->
+		
+	</xsl:template>
+	<!-- **************************************** -->
+	
+</xsl:stylesheet>
+<!-- Stylus Studio mad-information - (c) 2004-2006. Progress Software Corporation. All rights reserved.
+<madInformation>
+<scenarios ><scenario default="yes" name="ww" userelativepaths="yes" externalpreview="no" url="tralix.xml" htmlbaseurl="" outputurl="" processortype="internal" useresolver="yes" profilemode="0" profiledepth="" profilelength="" urlprofilexml="" commandline="" additionalpath="" additionalclasspath="" postprocessortype="none" postprocesscommandline="" postprocessadditionalpath="" postprocessgeneratedext="" validateoutput="no" validator="internal" customvalidator=""/></scenarios><MappermadTag><MapperInfo srcSchemaPathIsRelative="yes" srcSchemaInterpretAsXML="no" destSchemaPath="" destSchemaRoot="" destSchemaPathIsRelative="yes" destSchemaInterpretAsXML="no"/><MapperBlockPosition></MapperBlockPosition><TemplateContext></TemplateContext><MapperFilter side="source"></MapperFilter></MappermadTag>
+</madInformation>
+-->

@@ -1,0 +1,1883 @@
+<?xml version="1.0"?>
+<adapter version="2">
+	<class>com.ddtek.xmlconverter.adapter.flat.Flat</class>
+	<input encoding="UTF-8">prueba.txt</input>
+	<rootName>comprobante</rootName>
+	<pretty>-1</pretty>
+	<viewOpts>47</viewOpts>
+	<region type="lines" ignore="no">
+		<regionName></regionName>
+		<start>0</start>
+		<split>0</split>
+		<nameMode>Manual</nameMode>
+		<skipRows>0</skipRows>
+		<collapse>no</collapse>
+		<twice>yes</twice>
+		<omit>no</omit>
+		<comment/>
+		<component/>
+		<delim/>
+		<eol>10</eol>
+		<escape/>
+		<keyvalue/>
+		<regionEnd/>
+		<sep>124</sep>
+		<subcomponent/>
+		<toss/>
+		<row>
+			<rowName>inicioCFD</rowName>
+			<pattern>^00\|</pattern>
+			<field type="String">
+				<name>registro</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Always</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>idArchivo</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>tipoCFD</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+		</row>
+		<row>
+			<rowName>encabezado</rowName>
+			<pattern>^01\|</pattern>
+			<field type="String">
+				<name>registro</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Always</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>idCfd</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>serie</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>folio</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="DateTime">
+				<name>fecha</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="century">1950</property>
+				<property name="clang">true</property>
+				<property name="date-order">YMD</property>
+				<property name="date-sep">'/'</property>
+				<property name="decimal">','</property>
+				<property name="dts">'T'</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="time-sep">':'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>subTotal</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>total</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>totalimpTrasladados</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>totalImpRetenidos</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>descuento</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>motivoDescuento</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>totalLetra</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>moneda</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>tipoCambio</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>referencia</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>observaciones1</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>observaciones2</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>observaciones3</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+		</row>
+		<row>
+			<rowName>datosPago</rowName>
+			<pattern>^02\|</pattern>
+			<field type="String">
+				<name>registro</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Always</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>formaPago</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>condicionesPago</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>metodoPago</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="Date">
+				<name>fechavencimiento</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="century">1950</property>
+				<property name="clang">true</property>
+				<property name="date-order">YMD</property>
+				<property name="date-sep">'/'</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>observacionPago</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>field</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+		</row>
+		<row>
+			<rowName>datosReceptor</rowName>
+			<pattern>^03\|</pattern>
+			<field type="String">
+				<name>registro</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Always</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>idReceptor</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>rfc</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>nombre</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>pais</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>calle</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>noExt</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>noInt</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>colonia</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>localidad</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>referencia</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>municipio</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>estado</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>codigoPostal</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>telefono</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>email</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+		</row>
+		<row>
+			<rowName>datosEmbarque</rowName>
+			<pattern>^04\|</pattern>
+			<field type="String">
+				<name>field</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Always</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>idembarque</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>nombre</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>pais</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>calle</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>noExt</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>noInt</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>colonia</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>localidad</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>referencia</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>municipio</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>estado</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>codigoPostal</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>field</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="omit">Only When Empty</property>
+			</field>
+		</row>
+		<row>
+			<rowName>datosConceptos</rowName>
+			<pattern>^05\|</pattern>
+			<field type="String">
+				<name>field</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Always</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>idInterno</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>idExterno</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>cantidad</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>descripcion</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>valorUnitario</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>importe</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>unidadMedia</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>categoria</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+		</row>
+		<row>
+			<rowName>datosImpuestosTraladados</rowName>
+			<pattern>^06\|</pattern>
+			<field type="String">
+				<name>field</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Always</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>impuesto</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>tasa</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>importe</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+		</row>
+		<row>
+			<rowName>impuestosRetenidos</rowName>
+			<pattern>^07\|</pattern>
+			<field type="String">
+				<name>registro</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Always</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+		</row>
+		<row>
+			<rowName>datosInfoAduanera</rowName>
+			<pattern>^08</pattern>
+			<field type="String">
+				<name>registro</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Always</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+		</row>
+		<row>
+			<rowName>envioAutomatico</rowName>
+			<pattern>^09\|</pattern>
+			<field type="String">
+				<name>registro</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Always</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+		</row>
+		<row>
+			<rowName>PemexAny</rowName>
+			<pattern>^26</pattern>
+			<field type="String">
+				<name>registro</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">'.'</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">','</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>field</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">'.'</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">','</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>field</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">'.'</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">','</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>field</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">'.'</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">','</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>field</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">'.'</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">','</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>field</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">'.'</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">','</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>field</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">'.'</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">','</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>field</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">'.'</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">','</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>field</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">'.'</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">','</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>field</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">'.'</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">','</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>field</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">'.'</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">','</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>field</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">'.'</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">','</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>field</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">'.'</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">','</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>field</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">'.'</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">','</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>field</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">'.'</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">','</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>field</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">'.'</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">','</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>field</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">'.'</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">','</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>field</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">'.'</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">','</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>field</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">'.'</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">','</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>field</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">'.'</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">','</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>field</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">'.'</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">','</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>field</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">'.'</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">','</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>field</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">'.'</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">','</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>field</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">'.'</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">','</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>field</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">'.'</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">','</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>field</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">'.'</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">','</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>field</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">'.'</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">','</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>field</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">'.'</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">','</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>field</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">'.'</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">','</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>field</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">'.'</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">','</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>field</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">'.'</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">','</property>
+				<property name="white">true</property>
+			</field>
+		</row>
+		<row>
+			<rowName>finCFD</rowName>
+			<pattern>^99\|</pattern>
+			<field type="String">
+				<name>registro</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Always</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+			<field type="String">
+				<name>numLineas</name>
+				<subName>component</subName>
+				<subSubName>subcomponent</subSubName>
+				<property name="attr">element</property>
+				<property name="base">10</property>
+				<property name="clang">true</property>
+				<property name="decimal">','</property>
+				<property name="endian">Little</property>
+				<property name="lpad">TAB,' '</property>
+				<property name="money">true</property>
+				<property name="omit">Only When Empty</property>
+				<property name="rpad">TAB,' '</property>
+				<property name="signed">true</property>
+				<property name="thousands">'.'</property>
+				<property name="white">true</property>
+			</field>
+		</row>
+	</region>
+</adapter>

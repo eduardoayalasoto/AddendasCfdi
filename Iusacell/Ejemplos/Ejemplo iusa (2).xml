@@ -1,0 +1,28 @@
+    <cfdi:Addenda>
+        <if:FacturaInterfactura xmlns:if = "https://www.interfactura.com/Schemas/Documentos" TipoDocumento = "Factura">
+            <if:Emisor RI = "XXXXXXXX"></if:Emisor>
+            <if:Receptor RI = "0010"></if:Receptor>
+            <if:Encabezado
+                FechaEntrega = "2013-10-16T00:00:00"
+                Fecha = "2013-10-16T17:26:38"
+                MonedaDoc = "MXN"
+                SubTotal = "1.000000"
+                IVAPCT = "16.000000"
+                Iva = "0.160000"
+                Total = "1.160000"
+                LugarEntrega = "MEXICO DF, DF"
+                NumProveedor = "80008143"
+                FolioOrdenCompra = "1234567901">
+                <if:Cuerpo
+                    Renglon = "1"
+                    Material = "HCHTA.P0079.LIPAH"
+                    Cantidad = "1.000000"
+                    Concepto = "LIJA P/ACHAFLANAR MCA. FANDELI"
+                    U_x0020_de_x0020_M = "PIEZA"
+                    PUnitario = "1.000000"
+                    Importe = "1.000000">
+                </if:Cuerpo>
+            </if:Encabezado>
+        </if:FacturaInterfactura>
+    </cfdi:Addenda>
+</cfdi:Comprobante>

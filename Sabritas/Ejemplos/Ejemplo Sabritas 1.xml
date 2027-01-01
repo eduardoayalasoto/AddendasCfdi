@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/3" xmlns:psgcfdsp="http://www.sat.gob.mx/psgcfdsp" xmlns:donat="http://www.sat.gob.mx/donat" xmlns:psgecfd="http://www.sat.gob.mx/psgecfd" xmlns:implocal="http://www.sat.gob.mx/implocal" xmlns:iedu="http://www.sat.gob.mx/iedu" xmlns:terceros="http://www.sat.gob.mx/terceros" xmlns:detallista="http://www.sat.gob.mx/detallista" xmlns:ecc="http://www.sat.gob.mx/ecc" xmlns:ecb="http://www.sat.gob.mx/ecb" xmlns:divisas="http://www.sat.gob.mx/divisas" xmlns:ventavehiculos="http://www.sat.gob.mx/ventavehiculos" xmlns:tpe="http://www.sat.gob.mx/TuristaPasajeroExtranjero" xmlns:pfic="http://www.sat.gob.mx/pfic" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:leyendasFisc="http://www.sat.gob.mx/leyendasFiscales" total="3205.08" noCertificado="20001000000100005867" version="3.2" subTotal="2763.00" LugarExpedicion="DISTRITO FEDERAL" fecha="2013-06-19T15:01:31" sello="gon8KMUpociAhVrWleA/lnOUm7O2B0L5Ny2VM35pugCdRerJk3ql4TXifhnhyW+leSmdR2uCmoBTeJXymG81r8c7gJyBrtwqIdgOXCJO+taMBZgA+rl/575fD8n+wM0lV2ISrMsgzvqeJzCu6DMeIuUv8myiUOpP/U/jKw05/PQ=" metodoDePago="efectivo" xsi:schemaLocation="http://www.sat.gob.mx/cfd/3 http://www.sat.gob.mx/sitio_internet/cfd/3/cfdv32.xsd  http://www.sat.gob.mx/ecc http://www.sat.gob.mx/sitio_internet/cfd/ecc/ecc.xsd http://www.sat.gob.mx/detallista http://www.sat.gob.mx/sitio_internet/cfd/detallista/detallista.xsd http://www.sat.gob.mx/psgecfd http://www.sat.gob.mx/sitio_internet/cfd/psgecfd/psgecfd.xsd http://www.sat.gob.mx/donat http://www.sat.gob.mx/sitio_internet/cfd/donat/donat11.xsd http://www.sat.gob.mx/divisas http://www.sat.gob.mx/sitio_internet/cfd/divisas/divisas.xsd http://www.sat.gob.mx/ecb http://www.sat.gob.mx/sitio_internet/cfd/ecb/ecb.xsd http://www.sat.gob.mx/implocal http://www.sat.gob.mx/sitio_internet/cfd/implocal/implocal.xsd http://www.sat.gob.mx/terceros http://www.sat.gob.mx/sitio_internet/cfd/terceros/terceros11.xsd http://www.sat.gob.mx/TuristaPasajeroExtranjero http://www.sat.gob.mx/sitio_internet/cfd/TuristaPasajeroExtranjero/TuristaPasajeroExtranjero.xsd http://www.sat.gob.mx/iedu http://www.sat.gob.mx/sitio_internet/cfd/iedu/iedu.xsd http://www.sat.gob.mx/ventavehiculos http://www.sat.gob.mx/sitio_internet/cfd/ventavehiculos/ventavehiculos.xsd http://www.sat.gob.mx/pfic http://www.sat.gob.mx/sitio_internet/cfd/pfic/pfic.xsd http://www.sat.gob.mx/leyendasFiscales http://www.sat.gob.mx/sitio_internet/cfd/leyendasFiscales/leyendasFisc.xsd http://www.sat.gob.mx/psgcfdsp http://www.sat.gob.mx/sitio_internet/cfd/psgcfdsp/psgcfdsp.xsd" certificado="MIIEdDCCA1ygAwIBAgIUMjAwMDEwMDAwMDAxMDAwMDU4NjcwDQYJKoZIhvcNAQEFBQAwggFvMRgwFgYDVQQDDA9BLkMuIGRlIHBydWViYXMxLzAtBgNVBAoMJlNlcnZpY2lvIGRlIEFkbWluaXN0cmFjacOzbiBUcmlidXRhcmlhMTgwNgYDVQQLDC9BZG1pbmlzdHJhY2nDs24gZGUgU2VndXJpZGFkIGRlIGxhIEluZm9ybWFjacOzbjEpMCcGCSqGSIb3DQEJARYaYXNpc25ldEBwcnVlYmFzLnNhdC5nb2IubXgxJjAkBgNVBAkMHUF2LiBIaWRhbGdvIDc3LCBDb2wuIEd1ZXJyZXJvMQ4wDAYDVQQRDAUwNjMwMDELMAkGA1UEBhMCTVgxGTAXBgNVBAgMEERpc3RyaXRvIEZlZGVyYWwxEjAQBgNVBAcMCUNveW9hY8OhbjEVMBMGA1UELRMMU0FUOTcwNzAxTk4zMTIwMAYJKoZIhvcNAQkCDCNSZXNwb25zYWJsZTogSMOpY3RvciBPcm5lbGFzIEFyY2lnYTAeFw0xMjA3MjcxNzAyMDBaFw0xNjA3MjcxNzAyMDBaMIHbMSkwJwYDVQQDEyBBQ0NFTSBTRVJWSUNJT1MgRU1QUkVTQVJJQUxFUyBTQzEpMCcGA1UEKRMgQUNDRU0gU0VSVklDSU9TIEVNUFJFU0FSSUFMRVMgU0MxKTAnBgNVBAoTIEFDQ0VNIFNFUlZJQ0lPUyBFTVBSRVNBUklBTEVTIFNDMSUwIwYDVQQtExxBQUEwMTAxMDFBQUEgLyBIRUdUNzYxMDAzNFMyMR4wHAYDVQQFExUgLyBIRUdUNzYxMDAzTURGUk5OMDkxETAPBgNVBAsTCFVuaWRhZCAxMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQC2TTQSPONBOVxpXv9wLYo8jezBrb34i/tLx8jGdtyy27BcesOav2c1NS/Gdv10u9SkWtwdy34uRAVe7H0a3VMRLHAkvp2qMCHaZc4T8k47Jtb9wrOEh/XFS8LgT4y5OQYo6civfXXdlvxWU/gdM/e6I2lg6FGorP8H4GPAJ/qCNwIDAQABox0wGzAMBgNVHRMBAf8EAjAAMAsGA1UdDwQEAwIGwDANBgkqhkiG9w0BAQUFAAOCAQEATxMecTpMbdhSHo6KVUg4QVF4Op2IBhiMaOrtrXBdJgzGotUFcJgdBCMjtTZXSlq1S4DG1jr8p4NzQlzxsdTxaB8nSKJ4KEMgIT7E62xRUj15jI49qFz7f2uMttZLNThipunsN/NF1XtvESMTDwQFvas/Ugig6qwEfSZc0MDxMpKLEkEePmQwtZD+zXFSMVa6hmOu4M+FzGiRXbj4YJXn9Myjd8xbL/c+9UIcrYoZskxDvMxc6/6M3rNNDY3OFhBK+V/sPMzWWGt8S1yjmtPfXgFs1t65AZ2hcTwTAuHrKwDatJ1ZPfa482ZBROAAX1waz7WwXp0gso7sDCm2/yUVww==" serie="F" folio="900189" tipoDeComprobante="ingreso" formaDePago="Pago en una sola exhibición">
+	<cfdi:Emisor nombre="EMPRESA DE PRUEBAS S.A DE C.V" rfc="AAA010101AAA">
+		<cfdi:DomicilioFiscal codigoPostal="01020" noExterior="99" estado="DISTRITO FEDERAL" municipio="ALVARO OBREGON" pais="MÉXICO" calle="ALFONSO ESPARZA OTEO" colonia="GUADALUPE INN"/>
+		<cfdi:RegimenFiscal Regimen="REGIMEN GENERAL"/>
+	</cfdi:Emisor>
+	<cfdi:Receptor nombre="CPM110719SG3" rfc="CPM110719SG3">
+		<cfdi:Domicilio codigoPostal="02630" localidad="DF" noExterior="73" estado="Distrito Federal" municipio="Ciudad de México" pais="México" calle="Calzada Vallejo" colonia="Coltongo"/>
+	</cfdi:Receptor>
+	<cfdi:Conceptos>
+		<cfdi:Concepto importe="1620.00" valorUnitario="162.00" cantidad="10.00" descripcion="concepto 1" unidad="C/U"/>
+		<cfdi:Concepto importe="1143.00" valorUnitario="381.00" cantidad="3.00" descripcion="concepto 2" unidad="C/U"/>
+	</cfdi:Conceptos>
+	<cfdi:Impuestos totalImpuestosTrasladados="442.08">
+		<cfdi:Traslados>
+			<cfdi:Traslado importe="442.08" tasa="16.00" impuesto="IVA"/>
+		</cfdi:Traslados>
+	</cfdi:Impuestos>
+	<cfdi:Complemento>
+		<tfd:TimbreFiscalDigital xmlns:tfd="http://www.sat.gob.mx/TimbreFiscalDigital" xsi:schemaLocation="http://www.sat.gob.mx/TimbreFiscalDigital http://www.sat.gob.mx/TimbreFiscalDigital/TimbreFiscalDigital.xsd" selloCFD="gon8KMUpociAhVrWleA/lnOUm7O2B0L5Ny2VM35pugCdRerJk3ql4TXifhnhyW+leSmdR2uCmoBTeJXymG81r8c7gJyBrtwqIdgOXCJO+taMBZgA+rl/575fD8n+wM0lV2ISrMsgzvqeJzCu6DMeIuUv8myiUOpP/U/jKw05/PQ=" FechaTimbrado="2013-06-19T15:02:46" UUID="a36c9d0b-78fe-4b30-beaa-de16c27c3c50" version="1.0" noCertificadoSAT="30001000000100000801" selloSAT="VOuw8JsATgCwwIX37JzLDyE4xk9NwMOquktC42XEKDjpcKkSNFGSK6JsFzswLRVsyWiMlHftLM3ewQjqWYyuPSQWE5D94Cea4uqy2Je0ZQnACA4xvmemwIJZEkk/48ze+U99ALkwsQJIZ1zdLcoLXgeJxBMOhRhr7vk1ULSawl8="/>
+	</cfdi:Complemento>
+	<cfdi:Addenda>
+		<RequestCFD tipo="AddendaPCO" version="2.0" idPedido="1234567890">
+			<Documento folioUUID="a36c9d0b-78fe-4b30-beaa-de16c27c3c50" tipoDoc="1"/>
+			<Proveedor idProveedor="1000000123"/>
+			<Recepciones>
+				<Recepcion idRecepcion="50000123">
+					<Concepto importe="1620.00" valorUnitario="162.00" cantidad="10.00" descripcion="concepto 1" unidad="C/U"/>
+					<Concepto importe="1143.00" valorUnitario="381.00" cantidad="3.00" descripcion="concepto 2" unidad="C/U"/>
+				</Recepcion>
+			</Recepciones>
+		</RequestCFD>
+	</cfdi:Addenda>
+</cfdi:Comprobante>

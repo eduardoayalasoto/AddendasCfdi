@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Addenda>
+	<amazon:ElementosAmazon xsi:schemaLocation="http://www.amazon.com.mx/AmazonAddenda http://repository.edicomnet.com/schemas/mx/cfd/addenda/AmazonAddenda.xsd"
+	                        xmlns:amazon="http://www.amazon.com.mx/AmazonAddenda">
+		<amazon:TextoLibre>value goes here</amazon:TextoLibre>
+		<amazon:LosAtributos identificacionUnica="1"
+		                     nombreDelAtributo="AmazonPO"
+		                     valorDelAtributo="value goes here"/>
+		<amazon:LosAtributos identificacionUnica="2"
+		                     nombreDelAtributo=" OriginalInvoiceID"
+		                     valorDelAtributo="value goes here"/>
+	</amazon:ElementosAmazon>
+</Addenda>

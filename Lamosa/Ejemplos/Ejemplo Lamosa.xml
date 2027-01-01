@@ -1,0 +1,26 @@
+﻿ <Addenda>
+        <if:FacturaInterfactura xmlns:if = "https://www.interfactura.com/Schemas/Documentos" TipoDocumento = "Factura">
+            <if:Emisor RI = "0000000" NumProveedor = "000000"/>
+            <if:Receptor RI = "0108918"/>
+            <if:Encabezado
+                formaDePago = "PAGO EN UNA SOLA EXHIBICIÃ“N"
+                SubTotal = "5870.00"
+                IVAPCT = "16"
+                Iva = "939.20"
+                Total = "6809.20"
+                Moneda = "MXN"
+                TipoDocumento = "Factura"
+                FolioOrdenCompra = "567"
+                NumProveedor = "000000"
+                Sociedad = "751"
+                ProcesoId = "1"
+                PlantaEmite = "780">
+                <if:Cuerpo
+                    Cantidad = "1.00"
+                    Concepto = "PRUEBA"
+                    PUnitario = "5870.00"
+                    Importe = "5870.00"
+                    LineaOC = "1"/>
+            </if:Encabezado>
+        </if:FacturaInterfactura>
+    </Addenda>

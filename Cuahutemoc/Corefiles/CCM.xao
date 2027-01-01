@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet xmlns:mad="http://www.tralix.com/metadenda/1"
+    xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:tr="http://www.tralix.com/cfd/2"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ahmsa="http://www.ahmsa.com/xsd/AddendaAHM1" version="1.0">
+    <xsl:output omit-xml-declaration="yes" encoding="UTF-8" indent="yes"/>
+    <xsl:template match="/tr:Comprobante">
+
+        <!-- AddendaAHM -->
+        <xsl:element name="Documento">
+            <xsl:element name="FacturaFemsa">
+                <xsl:if test="tr:Especiales/tr:metaAddenda/tr:FacturaFemsa/@noVersAdd">
+                    <xsl:element name="noVersAdd">
+                        <xsl:value-of
+                            select="tr:Especiales/tr:metaAddenda/tr:FacturaFemsa/@noVersAdd"/>
+                    </xsl:element>
+                </xsl:if>
+                <xsl:if test="tr:Especiales/tr:metaAddenda/tr:FacturaFemsa/@claseDoc">
+                    <xsl:element name="claseDoc">
+                        <xsl:value-of
+                            select="tr:Especiales/tr:metaAddenda/tr:FacturaFemsa/@claseDoc"/>
+                    </xsl:element>
+                </xsl:if>
+                <xsl:if test="tr:Especiales/tr:metaAddenda/tr:FacturaFemsa/@noSociedad">
+                    <xsl:element name="noSociedad">
+                        <xsl:value-of
+                            select="tr:Especiales/tr:metaAddenda/tr:FacturaFemsa/@noSociedad"/>
+                    </xsl:element>
+                </xsl:if>
+                <xsl:if test="tr:Especiales/tr:metaAddenda/tr:FacturaFemsa/@noProveedor">
+                    <xsl:element name="noProveedor">
+                        <xsl:value-of
+                            select="tr:Especiales/tr:metaAddenda/tr:FacturaFemsa/@noProveedor"/>
+                    </xsl:element>
+                </xsl:if>
+                <xsl:if test="tr:Especiales/tr:metaAddenda/tr:FacturaFemsa/@noPedido">
+                    <xsl:element name="noPedido">
+                        <xsl:value-of
+                            select="tr:Especiales/tr:metaAddenda/tr:FacturaFemsa/@noPedido"/>
+                    </xsl:element>
+                </xsl:if>
+                <xsl:if test="tr:Especiales/tr:metaAddenda/tr:FacturaFemsa/@moneda">
+                    <xsl:element name="moneda">
+                        <xsl:value-of select="tr:Especiales/tr:metaAddenda/tr:FacturaFemsa/@moneda"
+                        />
+                    </xsl:element>
+                </xsl:if>
+                <xsl:if test="tr:Especiales/tr:metaAddenda/tr:FacturaFemsa/@noEntrada">
+                    <xsl:element name="noEntrada">
+                        <xsl:value-of
+                            select="tr:Especiales/tr:metaAddenda/tr:FacturaFemsa/@noEntrada"/>
+                    </xsl:element>
+                </xsl:if>
+                <xsl:if test="tr:Especiales/tr:metaAddenda/tr:FacturaFemsa/@noRemision">
+                    <xsl:element name="noRemision">
+                        <xsl:value-of
+                            select="tr:Especiales/tr:metaAddenda/tr:FacturaFemsa/@noRemision"/>
+                    </xsl:element>
+                </xsl:if>
+                <xsl:if test="tr:Especiales/tr:metaAddenda/tr:FacturaFemsa/@noSocio">
+                    <xsl:element name="noSocio">
+                        <xsl:value-of select="tr:Especiales/tr:metaAddenda/tr:FacturaFemsa/@noSocio"
+                        />
+                    </xsl:element>
+                </xsl:if>
+                <xsl:if test="tr:Especiales/tr:metaAddenda/tr:FacturaFemsa/@centroCostos">
+                    <xsl:element name="centroCostos">
+                        <xsl:value-of
+                            select="tr:Especiales/tr:metaAddenda/tr:FacturaFemsa/@centroCostos"/>
+                    </xsl:element>
+                </xsl:if>
+                <xsl:if test="tr:Especiales/tr:metaAddenda/tr:FacturaFemsa/@iniPerLiq">
+                    <xsl:element name="iniPerLiq">
+                        <xsl:value-of
+                            select="tr:Especiales/tr:metaAddenda/tr:FacturaFemsa/@iniPerLiq"/>
+                    </xsl:element>
+                </xsl:if>
+                <xsl:if test="tr:Especiales/tr:metaAddenda/tr:FacturaFemsa/@finPerLiq">
+                    <xsl:element name="finPerLiq">
+                        <xsl:value-of
+                            select="tr:Especiales/tr:metaAddenda/tr:FacturaFemsa/@finPerLiq"/>
+                    </xsl:element>
+                </xsl:if>
+                <xsl:if test="tr:Especiales/tr:metaAddenda/tr:FacturaFemsa/@retencion1">
+                    <xsl:element name="retencion1">
+                        <xsl:value-of
+                            select="tr:Especiales/tr:metaAddenda/tr:FacturaFemsa/@retencion1"/>
+                    </xsl:element>
+                </xsl:if>
+                <xsl:if test="tr:Especiales/tr:metaAddenda/tr:FacturaFemsa/@retencion2">
+                    <xsl:element name="retencion2">
+                        <xsl:value-of
+                            select="tr:Especiales/tr:metaAddenda/tr:FacturaFemsa/@retencion2"/>
+                    </xsl:element>
+                </xsl:if>
+                <xsl:if test="tr:Especiales/tr:metaAddenda/tr:FacturaFemsa/@email">
+                    <xsl:element name="email">
+                        <xsl:value-of select="tr:Especiales/tr:metaAddenda/tr:FacturaFemsa/@email"/>
+                    </xsl:element>
+                </xsl:if>
+            </xsl:element>
+        </xsl:element>
+        <!-- /AddendaAHM -->
+
+    </xsl:template>
+</xsl:stylesheet>

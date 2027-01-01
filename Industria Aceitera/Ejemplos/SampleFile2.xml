@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Addenda xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="file:///C:/Temp/ADDENDA%20IA.xsd">
+    <IA>
+        <Proveedor>1526</Proveedor>
+        <Partida Pedido="123291332" Posicion="889">
+            <Entrada>177178001</Entrada>
+            <Entrada>863654999</Entrada>
+        </Partida>
+        <Partida Pedido="349118565" Posicion="579">
+            <Entrada>339858000</Entrada>
+            <Entrada>222339001</Entrada>
+            <Entrada>608327000</Entrada>
+            <Entrada>533888000</Entrada>
+        </Partida>
+        <Partida Pedido="962648200" Posicion="590"/>
+        <Partida Pedido="1017804170" Posicion="480"/>
+        <Partida Pedido="1617684399" Posicion="441">
+            <Entrada>272146000</Entrada>
+            <Entrada>756359999</Entrada>
+            <Entrada>582924000</Entrada>
+        </Partida>
+    </IA>
+</Addenda>

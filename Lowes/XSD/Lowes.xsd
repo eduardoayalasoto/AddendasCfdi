@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    xmlns:lowes="http://www.konesh.com.mx/addenda/lowes"
+    targetNamespace="http://www.konesh.com.mx/addenda/lowes" elementFormDefault="qualified">
+    <xs:element name="Lowes">
+        <xs:annotation>
+            <xs:documentation>Descripción de la addenda de Lowe's 2.0</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Proveedor">
+                    <xs:complexType>
+                        <xs:attribute name="Id" use="required">
+                            <xs:annotation>
+                                <xs:documentation>Atributo que sirve para expresar el identificador
+                                    asignado por Lowe’s al proveedor que genera la
+                                    factura</xs:documentation>
+                            </xs:annotation>
+                            <xs:simpleType>
+                                <xs:restriction base="xs:integer">
+                                    <xs:whiteSpace value="collapse"/>
+                                    <xs:pattern value="[0-9]{5,10}"/>
+                                </xs:restriction>
+                            </xs:simpleType>
+                        </xs:attribute>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="OrdenCompra">
+                    <xs:complexType>
+                        <xs:attribute name="Id" use="required">
+                            <xs:annotation>
+                                <xs:documentation>Atributo que sirve para expresar el identificador
+                                    correspondiente al número de Orden de Compra</xs:documentation>
+                            </xs:annotation>
+                            <xs:simpleType>
+                                <xs:restriction base="xs:integer">
+                                    <xs:whiteSpace value="collapse"/>
+                                    <xs:pattern value="[0-9]{5,10}"/>
+                                </xs:restriction>
+                            </xs:simpleType>
+                        </xs:attribute>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="Recepciones"  maxOccurs="1" minOccurs="0">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element maxOccurs="unbounded" name="Recepcion">
+                                <xs:complexType>
+                                    <xs:attribute name="Id" use="required">
+                                        <xs:annotation>
+                                            <xs:documentation>Atributo que sirve para expresar el
+                                                identificador correspondiente al número de la
+                                                Recepción de Mercancía</xs:documentation>
+                                        </xs:annotation>
+                                        <xs:simpleType>
+                                            <xs:restriction base="xs:integer">
+                                                <xs:whiteSpace value="collapse"/>
+                                                <xs:pattern value="[0-9]{5,10}"/>
+                                            </xs:restriction>
+                                        </xs:simpleType>
+                                    </xs:attribute>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="Anticipo" maxOccurs="1" minOccurs="0">
+                    <xs:complexType>
+                        <xs:attribute name="Id" use="required">
+                            <xs:annotation>
+                                <xs:documentation>Atributo que sirve para expresar el número
+                                    identificador asignado por Lowe’s al pago del
+                                    Anticipo</xs:documentation>
+                            </xs:annotation>
+                            <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                    <xs:whiteSpace value="collapse"/>
+                                    <xs:minLength value="1"/>
+                                    <xs:maxLength value="50"/>
+                                    <xs:pattern value="[0-9]{1,50}"/>
+                                </xs:restriction>
+                            </xs:simpleType>
+                        </xs:attribute>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+            <xs:attribute fixed="2.0" name="Version" use="required"/>
+            <xs:attribute name="TotalArticulos" use="required">
+                <xs:simpleType>
+                    <xs:restriction base="xs:decimal">
+                        <xs:fractionDigits value="6"/>
+                        <xs:minInclusive value="0.000000"/>
+                        <xs:pattern value="[0-9]{1,18}(.[0-9]{1,6})?"/>
+                        <xs:whiteSpace value="collapse"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:attribute>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

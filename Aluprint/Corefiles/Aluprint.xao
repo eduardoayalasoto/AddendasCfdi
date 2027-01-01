@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet xmlns:mad="http://www.tralix.com/metadenda/1"
+    xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:tr="http://www.tralix.com/cfd/2"
+    version="1.0">
+    <xsl:output omit-xml-declaration="yes" encoding="UTF-8"/>
+    <xsl:template match="/tr:Comprobante/tr:Especiales/tr:metaAddenda/mad:holder">
+        <!-- REQUESTFORPAYMENT -->
+        <xsl:element name="requestForPayment">
+            
+            
+        </xsl:element>
+    </xsl:template>
+</xsl:stylesheet>

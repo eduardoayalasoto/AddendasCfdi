@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cfdi:Comprobante xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd"
+                  Version="4.0"
+                  Serie="FAC-"
+                  Folio="41881"
+                  Fecha="2022-12-22T08:17:56"
+                  FormaPago="99"
+                  NoCertificado="00001000000503836780"
+                  Certificado="MIIF+DCCA+CgAwIBAgIUMDAwMDEwMDAwMDA1MDM4MzY3ODAwDQYJKoZIhvcNAQELBQAwggGEMSAwHgYDVQQDDBdBVVRPUklEQUQgQ0VSVElGSUNBRE9SQTEuMCwGA1UECgwlU0VSVklDSU8gREUgQ"
+                  CondicionesDePago="9100009855"
+                  SubTotal="227.80"
+                  Moneda="USD"
+                  TipoCambio="19.975200"
+                  Exportacion="01"
+                  Total="264.25"
+                  TipoDeComprobante="I"
+                  MetodoPago="PPD"
+                  LugarExpedicion="78395"
+                  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+                  xmlns:cfdi="http://www.sat.gob.mx/cfd/4"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  Sello="OJJmCEpR9vS2zmwM8UzbApx0iJMY6stiaXtzRPHUpODerDTbZxY0GGNjW/txOrzPWirFyNHeHZIwjwln8L4fTtp+SQBgW3aRUBYmO1O1WtfcTizzxYhTG4O7iFxZ2T5DhZHuyng1JQRlWDjPY9bvJIoOC0YPyawzs3y9nI/nQ5yFsnLTXn6mSM8CFXA7AikK23B6NRjARRO4qbrtrleKk3KJQXC2iW3VLT9L0QPPhWbnByfMye86KT/pK02seSoBO/pOWpgxzKhQAHA9jMpfk2On0c3uIVVxtRDTPaxSer0T7uscaIPju3PBB5Mu0hhGnYqV6CmYUSmyDCeL4FrgPQ==">
+	<cfdi:Emisor Rfc="XXXX101010X"
+	             Nombre="PROVEEDOR DIRECTO DE PRUEBA 4.0"
+	             RegimenFiscal="601"/>
+	<cfdi:Receptor Rfc="CMA811126AW9"
+	               Nombre="CONTROLADORA MABE"
+	               DomicilioFiscalReceptor="11000"
+	               RegimenFiscalReceptor="601"
+	               UsoCFDI="G01"/>
+	<cfdi:Conceptos>
+		<cfdi:Concepto ObjetoImp="02"
+		               ClaveProdServ="31281500"
+		               Cantidad="100"
+		               ClaveUnidad="H87"
+		               Unidad="pz"
+		               Descripcion="PIEZA DE PRUEBA"
+		               ValorUnitario="1.58"
+		               Importe="158.00">
+			<cfdi:Impuestos>
+				<cfdi:Traslados>
+					<cfdi:Traslado Base="158.00"
+					               Impuesto="002"
+					               TipoFactor="Tasa"
+					               TasaOCuota="0.160000"
+					               Importe="25.28"/>
+				</cfdi:Traslados>
+			</cfdi:Impuestos>
+		</cfdi:Concepto>
+		<cfdi:Concepto ObjetoImp="02"
+		               ClaveProdServ="31281500"
+		               Cantidad="200"
+		               ClaveUnidad="H87"
+		               Unidad="pz"
+		               Descripcion="PIEZA DE PRUEBA"
+		               ValorUnitario="0.349"
+		               Importe="69.80">
+			<cfdi:Impuestos>
+				<cfdi:Traslados>
+					<cfdi:Traslado Base="69.80"
+					               Impuesto="002"
+					               TipoFactor="Tasa"
+					               TasaOCuota="0.160000"
+					               Importe="11.168"/>
+				</cfdi:Traslados>
+			</cfdi:Impuestos>
+		</cfdi:Concepto>
+	</cfdi:Conceptos>
+	<cfdi:Impuestos TotalImpuestosTrasladados="36.45">
+		<cfdi:Traslados>
+			<cfdi:Traslado Base="227.80"
+			               Impuesto="002"
+			               TipoFactor="Tasa"
+			               TasaOCuota="0.160000"
+			               Importe="36.45"/>
+		</cfdi:Traslados>
+	</cfdi:Impuestos>
+	<cfdi:Complemento>
+		<tfd:TimbreFiscalDigital RfcProvCertif="TSP080724QW6"
+		                         Version="1.1"
+		                         UUID="00003430-AAAA-1111-0000-PRUEBA"
+		                         FechaTimbrado="2022-12-22T08:18:05"
+		                         SelloCFD="OJJmCEpR9vS2zmwM8UzbApx0iJMY6stiaXtzRPHUpODerDTbZxY0GGNjW/txOrzPWirFyNHeHZIwjwln8L4fTtp+SQBgW3aRUBYmO1O1WtfcTizzxYhTG4O7iFxZ2T5DhZHuyng1JQRlWDjPY9bvJ"
+		                         NoCertificadoSAT="00001000000501960426"
+		                         SelloSAT="A9KWhuRaq50nGF7TtqdX2oBrA8y8lnC045OcXfw2xzmP8G8/FbmaceA6HX0kpoqLkxyceHRNIhxHy02WU7uzh2cdZfujrhEI1f9EsjRzuwJdUEgC2nyCsjLfJmT/79mevWvrm0TEUDFmorpsiYdrk"
+		                         xsi:schemaLocation="http://www.sat.gob.mx/TimbreFiscalDigital http://www.sat.gob.mx/sitio_internet/cfd/TimbreFiscalDigital/TimbreFiscalDigitalv11.xsd"
+		                         xmlns:tfd="http://www.sat.gob.mx/TimbreFiscalDigital"
+		                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+	</cfdi:Complemento>
+	<cfdi:Addenda>
+		<mabe:Factura xmlns:mabe="http://recepcionfe.mabempresa.com/cfd/addenda/v1"
+		              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		              xsi:schemaLocation="http://recepcionfe.mabempresa.com/cfd/addenda/v1 http://recepcionfe.mabempresa.com/cfd/addenda/v1/mabev1.xsd"
+		              version="1.0"
+		              tipoDocumento="FACTURA"
+		              folio="FAC-0000041881"
+		              fecha="2022-12-22"
+		              ordenCompra="9100000000"
+		              referencia1="0120790099">
+			<mabe:Moneda tipoMoneda="USD"
+			             tipoCambio="19.975200"
+			             importeConLetra="TWO HUNDRED SIXTY FOUR Dólares 25/100 USD"/>
+			<mabe:Proveedor codigo="1000000"/>
+			<mabe:Entrega plantaEntrega="S001"
+			              calle="MANZANA 10 EJE 128  SN ZONA INDUSTRIAL SAN LUIS POTOSI"
+			              codigoPostal="78395"/>
+			<mabe:Detalles>
+				<mabe:Detalle noLineaArticulo="1"
+				              codigoArticulo="164D141"
+				              descripcion="PIEZA DE PRUEBA"
+				              unidad="PZA"
+				              cantidad="100"
+				              precioSinIva="1.5800"
+				              precioConIva="1.8328"
+				              importeSinIva="158.00"
+				              importeConIva="183.28"/>
+				<mabe:Detalle noLineaArticulo="2"
+				              codigoArticulo="183D613"
+				              descripcion="PIEZA DE PRUEBA"
+				              unidad="PZA"
+				              cantidad="200"
+				              precioSinIva="0.3490"
+				              precioConIva="0.4048"
+				              importeSinIva="69.80"
+				              importeConIva="80.97"/>
+			</mabe:Detalles>
+			<mabe:Subtotal importe="227.80"/>
+			<mabe:Traslados>
+				<mabe:Traslado tipo="IVA"
+				               tasa="16.00"
+				               importe="36.45"/>
+			</mabe:Traslados>
+			<mabe:Total importe="264.25"/>
+		</mabe:Factura>
+	</cfdi:Addenda>
+</cfdi:Comprobante>

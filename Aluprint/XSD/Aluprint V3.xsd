@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <xs:element name="Addenda">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="1" maxOccurs="1" ref="requestForPayment"/>
+        <xs:element minOccurs="1" maxOccurs="1" ref="specialInstruction"/>
+        <xs:element minOccurs="0" maxOccurs="1" ref="orderIdentification"/>
+        <xs:element minOccurs="0" maxOccurs="1" ref="customs"/>
+        <xs:element minOccurs="1" maxOccurs="1" ref="currency"/>
+        <xs:element minOccurs="0" maxOccurs="1" ref="baseTaxes"/>
+        <xs:element minOccurs="1" maxOccurs="1" ref="specialServices"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="requestForPayment">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="1" maxOccurs="1" ref="entityType"/>
+      </xs:sequence>
+      <xs:attribute name="deliveryDate" use="optional" type="xs:date"/>
+      <xs:attribute name="documentStructureVersion" use="required" type="xs:string"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="entityType">
+    <xs:simpleType>
+      <xs:restriction base="xs:NMTOKEN">
+        <xs:minLength value="3"/>
+        <xs:maxLength value="12"/>
+        <xs:enumeration value="Factura"/>
+        <xs:enumeration value="Nota_Debito"/>
+        <xs:enumeration value="Nota_Credito"/>
+        <xs:enumeration value="Honorarios"/>
+      </xs:restriction>
+    </xs:simpleType>
+  </xs:element>
+  <xs:element name="specialInstruction">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="1" maxOccurs="1" ref="code"/>
+        <xs:element minOccurs="1" maxOccurs="1" ref="referenceNumber"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="code">
+    <xs:simpleType>
+      <xs:restriction base="xs:NMTOKEN">
+        <xs:minLength value="3"/>
+        <xs:maxLength value="3"/>
+        <xs:enumeration value="ROC"/>
+        <xs:enumeration value="FIN"/>
+        <xs:enumeration value="IMP"/>
+        <xs:enumeration value="EXP"/>
+        <xs:enumeration value="CON"/>
+        <xs:enumeration value="GTR"/>
+        <xs:enumeration value="CSG"/>
+        <xs:enumeration value="GRL"/>
+      </xs:restriction>
+    </xs:simpleType>
+  </xs:element>
+  <xs:element name="referenceNumber">
+    <xs:simpleType>
+      <xs:restriction base="xs:string">
+        <xs:minLength value="1"/>
+        <xs:maxLength value="30"/>
+      </xs:restriction>
+    </xs:simpleType>
+  </xs:element>
+  <xs:element name="orderIdentification">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="1" maxOccurs="100" ref="secuence"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="secuence">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" maxOccurs="1" ref="referenceIdentification"/>
+        <xs:element minOccurs="1" maxOccurs="1" ref="deliveryNote"/>
+      </xs:sequence>
+      <xs:attribute name="consec" use="required" type="xs:string"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="referenceIdentification">
+    <xs:simpleType>
+      <xs:restriction base="xs:string">
+        <xs:minLength value="10"/>
+        <xs:maxLength value="10"/>
+      </xs:restriction>
+    </xs:simpleType>
+  </xs:element>
+  <xs:element name="deliveryNote">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="1" maxOccurs="100" ref="deliveryIdentification"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="deliveryIdentification">
+    <xs:simpleType>
+      <xs:restriction base="xs:string">
+        <xs:minLength value="10"/>
+        <xs:maxLength value="10"/>
+      </xs:restriction>
+    </xs:simpleType>
+  </xs:element>
+  <xs:element name="customs">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="1" maxOccurs="1" ref="alternatePartyIdentification"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="alternatePartyIdentification">
+    <xs:simpleType>
+      <xs:restriction base="xs:string">
+        <xs:minLength value="1"/>
+        <xs:maxLength value="35"/>
+      </xs:restriction>
+    </xs:simpleType>
+  </xs:element>
+  <xs:element name="currency">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="1" maxOccurs="1" ref="currencyISOCode"/>
+        <xs:element minOccurs="0" maxOccurs="1" ref="rateOfChange"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="currencyISOCode">
+    <xs:simpleType>
+      <xs:restriction base="xs:NMTOKEN">
+        <xs:length value="3"/>
+        <xs:enumeration value="MXN"/>
+        <xs:enumeration value="USD"/>
+        <xs:enumeration value="EUR"/>
+        <xs:enumeration value="CHF"/>
+      </xs:restriction>
+    </xs:simpleType>
+  </xs:element>
+  <xs:element name="rateOfChange" type="xs:decimal"/>
+  <xs:element name="baseTaxes">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" maxOccurs="1" ref="baseISR"/>
+        <xs:element minOccurs="0" maxOccurs="1" ref="baseRet"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="baseISR" type="xs:decimal"/>
+  <xs:element name="baseRet" type="xs:decimal"/>
+  <xs:element name="specialServices">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" maxOccurs="10" ref="sequenceNumber"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="sequenceNumber">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="1" ref="specialServicesType"/>
+        <xs:element ref="monetaryAmountOrPercentage"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="specialServicesType">
+    <xs:simpleType>
+      <xs:restriction base="xs:NMTOKEN">
+        <xs:minLength value="3"/>
+        <xs:maxLength value="6"/>
+        <xs:enumeration value="IMPCCI"/>
+        <xs:enumeration value="IMPCSI"/>
+        <xs:enumeration value="FLT"/>
+        <xs:enumeration value="SEG"/>
+        <xs:enumeration value="DTO"/>
+        <xs:enumeration value="ADIC"/>
+      </xs:restriction>
+    </xs:simpleType>
+  </xs:element>
+  <xs:element name="monetaryAmountOrPercentage" type="xs:decimal"/>
+</xs:schema>

@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet xmlns:mad="https://www.interfactura.com/Schemas/Documentos"
+    xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:if="https://www.interfactura.com/Schemas/Documentos"
+    xmlns:tr="http://www.tralix.com/cfd/2"
+    xsi:schemaLocation="http://www.recepcionfe.mabempresa.com/cfd/addenda/v1 http://www.recepcionfe.mabempresa.com/cfd/addenda/v1/mabev1.xsd"
+    exclude-result-prefixes="#default if" version="1.0">
+
+    <xsl:output omit-xml-declaration="yes" encoding="UTF-8"/>
+    <xsl:variable name="prefix" select="string('if:')"/>
+
+    <!-- TEMPLATE -->
+    <xsl:template match="/tr:Comprobante/tr:Especiales/tr:metaAddenda">
+
+        <!-- FacturaInterfactura -->
+        <xsl:element name="{concat($prefix,'FacturaInterfactura')}">
+
+            <xsl:attribute name="TipoDocumento">
+                <xsl:value-of select="tr:TipoFactura/@TipoDocumento"/>
+            </xsl:attribute>
+            <xsl:attribute name="xmlns:if"
+                >https://www.interfactura.com/Schemas/Documentos</xsl:attribute>
+
+            <!-- EMISOR -->
+            <xsl:element name="{concat($prefix,'Emisor')}">
+                <xsl:attribute name="RI">
+                    <xsl:value-of select="tr:Encabezado/tr:CEMEXEmisor/@RI"/>
+                </xsl:attribute>
+                <xsl:attribute name="NumProveedor">
+                    <xsl:value-of select="tr:Encabezado/tr:CEMEXEmisor/@NumProveedor"/>
+                </xsl:attribute>
+            </xsl:element>
+            <!-- /EMISOR -->
+
+            <!-- PROVEEDOR -->
+            <xsl:element name="{concat($prefix,'Receptor')}">
+                <xsl:attribute name="RI">
+                    <xsl:value-of select="tr:Encabezado/tr:CEMEXReceptor/@RI"/>
+                </xsl:attribute>
+            </xsl:element>
+            <!-- /PROVEEDOR -->
+
+            <!-- ENCABEZADO -->
+            <xsl:element name="{concat($prefix,'Encabezado')}">
+                <xsl:if test="tr:Encabezado/tr:CEMEXEncabezado/@moneda">
+                    <xsl:attribute name="Moneda">
+                        <xsl:value-of select="tr:Encabezado/tr:CEMEXEncabezado/@moneda"/>
+                    </xsl:attribute>
+                </xsl:if>
+                <xsl:if test="tr:Encabezado/tr:CEMEXEncabezado/@subtotal">
+                    <xsl:attribute name="SubTotal">
+                        <xsl:value-of select="tr:Encabezado/tr:CEMEXEncabezado/@subtotal"/>
+                    </xsl:attribute>
+                </xsl:if>
+                <xsl:if test="tr:Encabezado/tr:CEMEXEncabezado/@iva">
+                    <xsl:attribute name="Iva">
+                        <xsl:value-of select="tr:Encabezado/tr:CEMEXEncabezado/@iva"/>
+                    </xsl:attribute>
+                </xsl:if>
+                <xsl:if test="tr:Encabezado/tr:CEMEXEncabezado/@total">
+                    <xsl:attribute name="Total">
+                        <xsl:value-of select="tr:Encabezado/tr:CEMEXEncabezado/@total"/>
+                    </xsl:attribute>
+                </xsl:if>
+                <xsl:if test="tr:Encabezado/tr:CEMEXEncabezado/@observaciones">
+                    <xsl:attribute name="Observaciones">
+                        <xsl:value-of select="tr:Encabezado/tr:CEMEXEncabezado/@observaciones"/>
+                    </xsl:attribute>
+                </xsl:if>
+                <xsl:if test="tr:Encabezado/tr:CEMEXEncabezado/@ivapct">
+                    <xsl:attribute name="IVAPCT">
+                        <xsl:value-of select="tr:Encabezado/tr:CEMEXEncabezado/@ivapct"/>
+                    </xsl:attribute>
+                </xsl:if>
+                <xsl:if test="tr:Encabezado/tr:CEMEXEncabezado/@numproveedor">
+                    <xsl:attribute name="NumProveedor">
+                        <xsl:value-of select="tr:Encabezado/tr:CEMEXEncabezado/@numproveedor"/>
+                    </xsl:attribute>
+                </xsl:if>
+                <xsl:if test="tr:Encabezado/tr:CEMEXEncabezado/@compania">
+                    <xsl:attribute name="Compañia">
+                        <xsl:value-of select="tr:Encabezado/tr:CEMEXEncabezado/@compania"/>
+                    </xsl:attribute>
+                </xsl:if>
+                <xsl:if test="tr:Encabezado/tr:CEMEXEncabezado/@correoelectronicocemex">
+                    <xsl:attribute name="CorreoElectronicoCemex">
+                        <xsl:value-of
+                            select="tr:Encabezado/tr:CEMEXEncabezado/@correoelectronicocemex"/>
+                    </xsl:attribute>
+                </xsl:if>
+                <xsl:if test="tr:Encabezado/tr:CEMEXEncabezado/@tiporeferencia">
+                    <xsl:attribute name="TipoReferencia">
+                        <xsl:value-of select="tr:Encabezado/tr:CEMEXEncabezado/@tiporeferencia"/>
+                    </xsl:attribute>
+                </xsl:if>
+                <xsl:if test="tr:Encabezado/tr:CEMEXEncabezado/@tipoimpuesto">
+                    <xsl:attribute name="TipoImpuesto">
+                        <xsl:value-of select="tr:Encabezado/tr:CEMEXEncabezado/@tipoimpuesto"/>
+                    </xsl:attribute>
+                </xsl:if>
+                <xsl:if test="tr:Encabezado/tr:CEMEXEncabezado/@tasafiscal">
+                    <xsl:attribute name="TasaFiscal">
+                        <xsl:value-of select="tr:Encabezado/tr:CEMEXEncabezado/@tasafiscal"/>
+                    </xsl:attribute>
+                </xsl:if>
+                <xsl:if test="tr:Encabezado/tr:CEMEXEncabezado/@tipoorden">
+                    <xsl:attribute name="TipoOrden">
+                        <xsl:value-of select="tr:Encabezado/tr:CEMEXEncabezado/@tipoorden"/>
+                    </xsl:attribute>
+                </xsl:if>
+                <xsl:if test="tr:Encabezado/tr:CEMEXEncabezado/@ivaret">
+                    <xsl:attribute name="IvaRet">
+                        <xsl:value-of select="tr:Encabezado/tr:CEMEXEncabezado/@ivaret"/>
+                    </xsl:attribute>
+                </xsl:if>
+                <xsl:if test="tr:Encabezado/tr:CEMEXEncabezado/@tipocambio">
+                    <xsl:attribute name="TipoCambio">
+                        <xsl:value-of select="tr:Encabezado/tr:CEMEXEncabezado/@tipocambio"/>
+                    </xsl:attribute>
+                </xsl:if>
+                <xsl:if test="tr:Encabezado/tr:CEMEXEncabezado/@subtotaliva">
+                    <xsl:attribute name="SubTotalIva">
+                        <xsl:value-of select="tr:Encabezado/tr:CEMEXEncabezado/@subtotaliva"/>
+                    </xsl:attribute>
+                </xsl:if>
+                <xsl:if test="tr:Encabezado/tr:CEMEXEncabezado/@FolioPasivoNoDocumentadoOC">
+                    <xsl:attribute name="FolioPND">
+                        <xsl:value-of
+                            select="tr:Encabezado/tr:CEMEXEncabezado/@FolioPasivoNoDocumentadoOC"/>
+                    </xsl:attribute>
+                </xsl:if>
+
+
+                <!-- CUERPO -->
+                <xsl:for-each select="tr:Encabezado/tr:CEMEXCuerpo">
+                    <xsl:element name="{concat($prefix,'Cuerpo')}">
+                        <xsl:if test="@cantidad">
+                            <xsl:attribute name="Cantidad">
+                                <xsl:value-of select="@cantidad"/>
+                            </xsl:attribute>
+                        </xsl:if>
+                        <xsl:if test="@renglon">
+                            <xsl:attribute name="Renglon">
+                                <xsl:value-of select="@renglon"/>
+                            </xsl:attribute>
+                        </xsl:if>
+                        <xsl:if test="@IndicadorImpuesto">
+                            <xsl:attribute name="IndicadorImpuesto">
+                                <xsl:value-of select="@IndicadorImpuesto"/>
+                            </xsl:attribute>
+                        </xsl:if>
+                        <xsl:if test="@Concepto">
+                            <xsl:attribute name="Concepto">
+                                <xsl:value-of select="@Concepto"/>
+                            </xsl:attribute>
+                        </xsl:if>
+                        <xsl:if test="@PUnitario">
+                            <xsl:attribute name="PUnitario">
+                                <xsl:value-of select="@PUnitario"/>
+                            </xsl:attribute>
+                        </xsl:if>
+                        <xsl:if test="@Importe">
+                            <xsl:attribute name="Importe">
+                                <xsl:value-of select="@Importe"/>
+                            </xsl:attribute>
+                        </xsl:if>
+                        <xsl:if test="@UnidadMedida">
+                            <xsl:attribute name="UnidadMedida">
+                                <xsl:value-of select="@UnidadMedida"/>
+                            </xsl:attribute>
+                        </xsl:if>
+                        <xsl:if test="@FechaRecepcion">
+                            <xsl:attribute name="FechaRecepcion">
+                                <xsl:value-of select="@FechaRecepcion"/>
+                            </xsl:attribute>
+                        </xsl:if>
+                        <xsl:if test="@CostoUnitarioME">
+                            <xsl:attribute name="CostoUnitarioME">
+                                <xsl:value-of select="@CostoUnitarioME"/>
+                            </xsl:attribute>
+                        </xsl:if>
+                        <xsl:if test="@ImporteOrdenME">
+                            <xsl:attribute name="ImporteOrdenME">
+                                <xsl:value-of select="@ImporteOrdenME"/>
+                            </xsl:attribute>
+                        </xsl:if>
+                        <xsl:if test="@NoLinea">
+                            <xsl:attribute name="NoLinea">
+                                <xsl:value-of select="@NoLinea"/>
+                            </xsl:attribute>
+                        </xsl:if>
+                        <xsl:if test="@NoLineas">
+                            <xsl:attribute name="NoLineas">
+                                <xsl:value-of select="@NoLineas"/>
+                            </xsl:attribute>
+                        </xsl:if>
+                        <xsl:if test="@NoLineasAsoc">
+                            <xsl:attribute name="NoLineasAsoc">
+                                <xsl:value-of select="@NoLineasAsoc"/>
+                            </xsl:attribute>
+                        </xsl:if>
+                        <xsl:if test="@Originador">
+                            <xsl:attribute name="Originador">
+                                <xsl:value-of select="@Originador"/>
+                            </xsl:attribute>
+                        </xsl:if>
+                        <xsl:if test="@OrdenCompra">
+                            <xsl:attribute name="OrdenCompra">
+                                <xsl:value-of select="@OrdenCompra"/>
+                            </xsl:attribute>
+                        </xsl:if>
+                        <xsl:if test="@SufijoOrden">
+                            <xsl:attribute name="SufijoOrden">
+                                <xsl:value-of select="@SufijoOrden"/>
+                            </xsl:attribute>
+                        </xsl:if>
+                        <xsl:if test="@TipoOrden">
+                            <xsl:attribute name="TipoOrden">
+                                <xsl:value-of select="@TipoOrden"/>
+                            </xsl:attribute>
+                        </xsl:if>
+                        <xsl:if test="@IvaRet">
+                            <xsl:attribute name="IvaRet">
+                                <xsl:value-of select="@IvaRet"/>
+                            </xsl:attribute>
+                        </xsl:if>
+                    </xsl:element>
+                </xsl:for-each>
+                <!-- /CUERPO -->
+
+
+            </xsl:element>
+            <!-- /ENCABEZADO -->
+
+
+
+        </xsl:element>
+        <!-- /FACTURA -->
+
+    </xsl:template>
+    <!-- /TEMPLATE -->
+
+</xsl:stylesheet>

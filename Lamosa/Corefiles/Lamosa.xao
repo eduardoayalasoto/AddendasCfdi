@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet xmlns:mad="https://www.interfactura.com/Schemas/Documentos"
+    xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:if="https://www.interfactura.com/Schemas/Documentos"
+    xmlns:tr="http://www.tralix.com/cfd/2"
+    xsi:schemaLocation="https://www.interfactura.com/Schemas/Documentos"
+    exclude-result-prefixes="#default if" version="1.0">
+
+    <xsl:output omit-xml-declaration="yes" encoding="UTF-8"/>
+    <xsl:variable name="prefix" select="string('if:')"/>
+
+    <!-- TEMPLATE -->
+    <xsl:template match="/tr:Comprobante">
+
+        <!-- FacturaInterfactura -->
+        <xsl:element name="{concat($prefix,'FacturaInterfactura')}">
+            <xsl:if
+                test="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAipoDocumento/@TipoDocumento">
+                <xsl:attribute name="TipoDocumento">
+                    <xsl:value-of
+                        select="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAipoDocumento/@TipoDocumento"
+                    />
+                </xsl:attribute>
+            </xsl:if>
+
+
+            <xsl:attribute name="xmlns:if"
+                >https://www.interfactura.com/Schemas/Documentos</xsl:attribute>
+
+            <!-- EMISOR -->
+            <xsl:element name="{concat($prefix,'Emisor')}">
+                <xsl:if test="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEmisor/@RI">
+                    <xsl:attribute name="RI">
+                        <xsl:value-of
+                            select="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEmisor/@RI"
+                        />
+                    </xsl:attribute>
+                </xsl:if>
+                <xsl:if
+                    test="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEmisor/@NumProveedor">
+                    <xsl:attribute name="NumProveedor">
+                        <xsl:value-of
+                            select="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEmisor/@NumProveedor"
+                        />
+                    </xsl:attribute>
+                </xsl:if>
+            </xsl:element>
+            <!-- /EMISOR -->
+
+            <!-- PROVEEDOR -->
+            <xsl:element name="{concat($prefix,'Receptor')}">
+                <xsl:if test="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAReceptor/@RI">
+                    <xsl:attribute name="RI">
+                        <xsl:value-of
+                            select="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAReceptor/@RI"
+                        />
+                    </xsl:attribute>
+                </xsl:if>
+            </xsl:element>
+            <!-- /PROVEEDOR -->
+
+            <!-- ENCABEZADO -->
+            <xsl:element name="{concat($prefix,'Encabezado')}">
+                <xsl:if
+                    test="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@formadepago">
+                    <xsl:attribute name="formaDePago">
+                        <xsl:value-of
+                            select="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@formadepago"
+                        />
+                    </xsl:attribute>
+                </xsl:if>
+                <xsl:if
+                    test="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@subtotal">
+                    <xsl:attribute name="SubTotal">
+                        <xsl:value-of
+                            select="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@subtotal"
+                        />
+                    </xsl:attribute>
+                </xsl:if>
+                <xsl:if
+                    test="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@ivapct">
+                    <xsl:attribute name="IVAPCT">
+                        <xsl:value-of
+                            select="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@ivapct"
+                        />
+                    </xsl:attribute>
+                </xsl:if>
+                <xsl:if test="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@iva">
+                    <xsl:attribute name="Iva">
+                        <xsl:value-of
+                            select="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@iva"
+                        />
+                    </xsl:attribute>
+                </xsl:if>
+                <xsl:if
+                    test="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@isrpct">
+                    <xsl:attribute name="ISRPCT">
+                        <xsl:value-of
+                            select="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@isrpct"
+                        />
+                    </xsl:attribute>
+                </xsl:if>
+                <xsl:if test="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@isr">
+                    <xsl:attribute name="ISR">
+                        <xsl:value-of
+                            select="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@isr"
+                        />
+                    </xsl:attribute>
+                </xsl:if>
+                <xsl:if
+                    test="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@ivaretenidopct">
+                    <xsl:attribute name="IvaRetPCT">
+                        <xsl:value-of
+                            select="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@ivaretenidopct"
+                        />
+                    </xsl:attribute>
+                </xsl:if>
+                <xsl:if
+                    test="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@ivaretenido">
+                    <xsl:attribute name="IvaRet">
+                        <xsl:value-of
+                            select="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@ivaretenido"
+                        />
+                    </xsl:attribute>
+                </xsl:if>
+                <xsl:if test="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@total">
+                    <xsl:attribute name="Total">
+                        <xsl:value-of
+                            select="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@total"
+                        />
+                    </xsl:attribute>
+                </xsl:if>
+                <xsl:if
+                    test="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@moneda">
+                    <xsl:attribute name="Moneda">
+                        <xsl:value-of
+                            select="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@moneda"
+                        />
+                    </xsl:attribute>
+                </xsl:if>
+                <xsl:if
+                    test="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@tipodecambio">
+                    <xsl:attribute name="TipoCambio">
+                        <xsl:value-of
+                            select="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@tipodecambio"
+                        />
+                    </xsl:attribute>
+                </xsl:if>
+                <xsl:if
+                    test="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@condiciondepago">
+                    <xsl:attribute name="CondicionPago">
+                        <xsl:value-of
+                            select="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@condiciondepago"
+                        />
+                    </xsl:attribute>
+                </xsl:if>
+                <xsl:if
+                    test="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@tipodedocumento">
+                    <xsl:attribute name="TipoDocumento">
+                        <xsl:value-of
+                            select="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@tipodedocumento"
+                        />
+                    </xsl:attribute>
+                </xsl:if>
+                <xsl:if
+                    test="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@folioreferencia">
+                    <xsl:attribute name="FolioReferencia">
+                        <xsl:value-of
+                            select="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@folioreferencia"
+                        />
+                    </xsl:attribute>
+                </xsl:if>
+                <xsl:if
+                    test="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@observaciones">
+                    <xsl:attribute name="Observaciones">
+                        <xsl:value-of
+                            select="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@observaciones"
+                        />
+                    </xsl:attribute>
+                </xsl:if>
+                <xsl:if
+                    test="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@folioordendecompra">
+                    <xsl:attribute name="FolioOrdenCompra">
+                        <xsl:value-of
+                            select="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@folioordendecompra"
+                        />
+                    </xsl:attribute>
+                </xsl:if>
+                <xsl:if
+                    test="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@plantaemite">
+                    <xsl:attribute name="PlantaEmite">
+                        <xsl:value-of
+                            select="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@plantaemite"
+                        />
+                    </xsl:attribute>
+                </xsl:if>
+                <xsl:if
+                    test="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@folionotarecepcion">
+                    <xsl:attribute name="FolioNotaRecepcion">
+                        <xsl:value-of
+                            select="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@folionotarecepcion"
+                        />
+                    </xsl:attribute>
+                </xsl:if>
+                <xsl:if
+                    test="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@numdeproveedor">
+                    <xsl:attribute name="NumProveedor">
+                        <xsl:value-of
+                            select="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@numdeproveedor"
+                        />
+                    </xsl:attribute>
+                </xsl:if>
+                <xsl:if
+                    test="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@sociedad">
+                    <xsl:attribute name="Sociedad">
+                        <xsl:value-of
+                            select="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@sociedad"
+                        />
+                    </xsl:attribute>
+                </xsl:if>
+                <xsl:if
+                    test="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@procesold">
+                    <xsl:attribute name="ProcesoId">
+                        <xsl:value-of
+                            select="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSAEncabezado/@procesold"
+                        />
+                    </xsl:attribute>
+                </xsl:if>
+                <!-- CUERPO -->
+                <xsl:for-each select="tr:Especiales/tr:metaAddenda/tr:Encabezado/tr:LAMOSACuerpo">
+                    <xsl:element name="{concat($prefix,'Cuerpo')}">
+                        <xsl:if test="@cantidad">
+                            <xsl:attribute name="Cantidad">
+                                <xsl:value-of select="@cantidad"/>
+                            </xsl:attribute>
+                        </xsl:if>
+                        <xsl:if test="@concepto">
+                            <xsl:attribute name="Concepto">
+                                <xsl:value-of select="@concepto"/>
+                            </xsl:attribute>
+                        </xsl:if>
+                        <xsl:if test="@punitario">
+                            <xsl:attribute name="PUnitario">
+                                <xsl:value-of select="@punitario"/>
+                            </xsl:attribute>
+                        </xsl:if>
+                        <xsl:if test="@importe">
+                            <xsl:attribute name="Importe">
+                                <xsl:value-of select="@importe"/>
+                            </xsl:attribute>
+                        </xsl:if>
+                        <xsl:if test="@lineaoc">
+                            <xsl:attribute name="LineaOC">
+                                <xsl:value-of select="@lineaoc"/>
+                            </xsl:attribute>
+                        </xsl:if>
+                        <xsl:if test="@sku">
+                            <xsl:attribute name="SKU">
+                                <xsl:value-of select="@sku"/>
+                            </xsl:attribute>
+                        </xsl:if>
+                        <xsl:if test="@unidad">
+                            <xsl:attribute name="UdeM">
+                                <xsl:value-of select="@unidad"/>
+                            </xsl:attribute>
+                        </xsl:if>
+                    </xsl:element>
+                </xsl:for-each>
+                <!-- /CUERPO -->
+
+
+            </xsl:element>
+            <!-- /ENCABEZADO -->
+
+
+
+        </xsl:element>
+        <!-- /FACTURA -->
+
+    </xsl:template>
+    <!-- /TEMPLATE -->
+
+</xsl:stylesheet>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cfdi:Comprobante
+    xsi:schemaLocation="http://www.sat.gob.mx/cfd/3 http://www.sat.gob.mx/sitio_internet/cfd/3/cfdv32.xsd"
+    version="3.2" fecha="2014-01-10T16:37:44"
+    sello="Xo8CufKJ6k176VONL+jaCwhkC9g/d0LdE3vyo4S+HMGpGVLCsS/lfUsR2JrwRky9mQrW6aRkm52VYA4HQuexFhS++ozu1ZzLZ4tt5H2uDyJ3NrVQQSuLjulHQY2ZmtqdjzCZSYaGUT1j3zmGsb0/GDo/a9Sh/DvdA2R+itliZYs="
+    formaDePago="PAGO EN UNA SOLA EXHIBICION" noCertificado="20001000000100005867"
+    certificado="MIIEdDCCA1ygAwIBAgIUMjAwMDEwMDAwMDAxMDAwMDU4NjcwDQYJKoZIhvcNAQEFBQAwggFvMRgwFgYDVQQDDA9BLkMuIGRlIHBydWViYXMxLzAtBgNVBAoMJlNlcnZpY2lvIGRlIEFkbWluaXN0cmFjacOzbiBUcmlidXRhcmlhMTgwNgYDVQQLDC9BZG1pbmlzdHJhY2nDs24gZGUgU2VndXJpZGFkIGRlIGxhIEluZm9ybWFjacOzbjEpMCcGCSqGSIb3DQEJARYaYXNpc25ldEBwcnVlYmFzLnNhdC5nb2IubXgxJjAkBgNVBAkMHUF2LiBIaWRhbGdvIDc3LCBDb2wuIEd1ZXJyZXJvMQ4wDAYDVQQRDAUwNjMwMDELMAkGA1UEBhMCTVgxGTAXBgNVBAgMEERpc3RyaXRvIEZlZGVyYWwxEjAQBgNVBAcMCUNveW9hY8OhbjEVMBMGA1UELRMMU0FUOTcwNzAxTk4zMTIwMAYJKoZIhvcNAQkCDCNSZXNwb25zYWJsZTogSMOpY3RvciBPcm5lbGFzIEFyY2lnYTAeFw0xMjA3MjcxNzAyMDBaFw0xNjA3MjcxNzAyMDBaMIHbMSkwJwYDVQQDEyBBQ0NFTSBTRVJWSUNJT1MgRU1QUkVTQVJJQUxFUyBTQzEpMCcGA1UEKRMgQUNDRU0gU0VSVklDSU9TIEVNUFJFU0FSSUFMRVMgU0MxKTAnBgNVBAoTIEFDQ0VNIFNFUlZJQ0lPUyBFTVBSRVNBUklBTEVTIFNDMSUwIwYDVQQtExxBQUEwMTAxMDFBQUEgLyBIRUdUNzYxMDAzNFMyMR4wHAYDVQQFExUgLyBIRUdUNzYxMDAzTURGUk5OMDkxETAPBgNVBAsTCFVuaWRhZCAxMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQC2TTQSPONBOVxpXv9wLYo8jezBrb34i/tLx8jGdtyy27BcesOav2c1NS/Gdv10u9SkWtwdy34uRAVe7H0a3VMRLHAkvp2qMCHaZc4T8k47Jtb9wrOEh/XFS8LgT4y5OQYo6civfXXdlvxWU/gdM/e6I2lg6FGorP8H4GPAJ/qCNwIDAQABox0wGzAMBgNVHRMBAf8EAjAAMAsGA1UdDwQEAwIGwDANBgkqhkiG9w0BAQUFAAOCAQEATxMecTpMbdhSHo6KVUg4QVF4Op2IBhiMaOrtrXBdJgzGotUFcJgdBCMjtTZXSlq1S4DG1jr8p4NzQlzxsdTxaB8nSKJ4KEMgIT7E62xRUj15jI49qFz7f2uMttZLNThipunsN/NF1XtvESMTDwQFvas/Ugig6qwEfSZc0MDxMpKLEkEePmQwtZD+zXFSMVa6hmOu4M+FzGiRXbj4YJXn9Myjd8xbL/c+9UIcrYoZskxDvMxc6/6M3rNNDY3OFhBK+V/sPMzWWGt8S1yjmtPfXgFs1t65AZ2hcTwTAuHrKwDatJ1ZPfa482ZBROAAX1waz7WwXp0gso7sDCm2/yUVww=="
+    subTotal="850" TipoCambio="1.0000" Moneda="MXN" total="986" tipoDeComprobante="ingreso"
+    metodoDePago="NO APLICA" LugarExpedicion="BENITO JUAREZ, DISTRITO FEDERAL" serie="SOPO"
+    folio="68209" xmlns:cfdi="http://www.sat.gob.mx/cfd/3"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <cfdi:Emisor rfc="AAA010101AAA" nombre="INVALIDA EMPRESA .S.A DE C.V. 1">
+        <cfdi:DomicilioFiscal calle="MATIAS ROMERO" noExterior="216" noInterior="PISO 3"
+            colonia="DEL VALLE" municipio="BENITO JUAREZ" estado="DISTRITO FEDERAL" pais="MEXICO"
+            codigoPostal="03100"/>
+        <cfdi:RegimenFiscal Regimen="Regimen Fiscal"/>
+    </cfdi:Emisor>
+    <cfdi:Receptor rfc="FCO930823DF0" nombre="FERRO COLORES SA DE CV">
+        <cfdi:Domicilio calle="Oriente 171" noExterior="450" colonia="Ampliación San Juan de Aragón"
+            municipio="Gustavo A. Madero" estado="Distrito Federal" pais="México"
+            codigoPostal="07470"/>
+    </cfdi:Receptor>
+    <cfdi:Conceptos>
+        <cfdi:Concepto cantidad="1" unidad="PZA" descripcion="Prueba Ferromexicana 1"
+            valorUnitario="50" importe="50"/>
+        <cfdi:Concepto cantidad="2" unidad="SRV" descripcion="Prueba Ferromexicana 2"
+            valorUnitario="100" importe="200"/>
+        <cfdi:Concepto cantidad="3" unidad="CJA" descripcion="Prueba Ferromexicana 3"
+            valorUnitario="200" importe="600"/>
+    </cfdi:Conceptos>
+    <cfdi:Impuestos totalImpuestosTrasladados="136">
+        <cfdi:Traslados>
+            <cfdi:Traslado impuesto="IVA" tasa="16" importe="136"/>
+        </cfdi:Traslados>
+    </cfdi:Impuestos>
+    <cfdi:Complemento>
+        <tfd:TimbreFiscalDigital
+            xsi:schemaLocation="http://www.sat.gob.mx/TimbreFiscalDigital http://www.sat.gob.mx/TimbreFiscalDigital/TimbreFiscalDigital.xsd"
+            version="1.0" UUID="c77f0d52-abc0-42b0-8c13-8dfe0fec583e"
+            FechaTimbrado="2014-01-10T16:37:44"
+            selloCFD="Xo8CufKJ6k176VONL+jaCwhkC9g/d0LdE3vyo4S+HMGpGVLCsS/lfUsR2JrwRky9mQrW6aRkm52VYA4HQuexFhS++ozu1ZzLZ4tt5H2uDyJ3NrVQQSuLjulHQY2ZmtqdjzCZSYaGUT1j3zmGsb0/GDo/a9Sh/DvdA2R+itliZYs="
+            noCertificadoSAT="20001000000100005761"
+            selloSAT="nqswkalhAcdaq4xsH2uQsq4NH7zV2rh/z6df+/+Q3//dQ3fxriS8mc9oVXWBmJtG8hRQnlklUQ6TWTEZW9L+Ls0NP/audSBiZsYAOuMrOx4aCGPHQtNKf7d+CIj5PegR6Fq+Ee4rahLuYXHGeXBVKgfKQvwiOdq4bUD3r0qbWgw="
+            xmlns:tfd="http://www.sat.gob.mx/TimbreFiscalDigital"/>
+    </cfdi:Complemento>
+    <cfdi:Addenda>
+        <Ferro:Addenda xmlns:Ferro="mx.com.ferromexicana.addenda"
+            xsi:schemaLocation="mx.com.ferromexicana.addenda http://www.mysuitemex.com/fact/schema/ferromexicana.xsd">
+            <Ferro:NumeroProveedor>1234567</Ferro:NumeroProveedor>
+            <Ferro:Documento Tipo="CO" NumeroDocumento="5234567890" FechaDocumento="2014-01-08"/>
+            <Ferro:Conceptos>
+                <Ferro:Concepto>
+                    <Ferro:Posicion>12345</Ferro:Posicion>
+					<Ferro:NumeroParte>1234567890</Ferro:NumeroParte>
+                    <Ferro:Cantidad>1.000</Ferro:Cantidad>
+                    <Ferro:Unidades>PZA</Ferro:Unidades>
+                    <Ferro:Descripcion>Prueba Ferromexicana 1</Ferro:Descripcion>
+                    <Ferro:PrecioUnitario>50.00</Ferro:PrecioUnitario>
+                    <Ferro:Importe>50.00</Ferro:Importe>
+                </Ferro:Concepto>
+                <Ferro:Concepto>
+                    <Ferro:Posicion>54321</Ferro:Posicion>
+					<Ferro:NumeroParte>1234567890</Ferro:NumeroParte>
+                    <Ferro:Cantidad>2.000</Ferro:Cantidad>
+                    <Ferro:Unidades>SRV</Ferro:Unidades>
+                    <Ferro:Descripcion>Prueba Ferromexicana 2</Ferro:Descripcion>
+                    <Ferro:PrecioUnitario>100.00</Ferro:PrecioUnitario>
+                    <Ferro:Importe>200.00</Ferro:Importe>
+                </Ferro:Concepto>
+                <Ferro:Concepto>
+                    <Ferro:Posicion>00000</Ferro:Posicion>
+					<Ferro:NumeroParte>1234567890</Ferro:NumeroParte>
+                    <Ferro:Cantidad>3.000</Ferro:Cantidad>
+                    <Ferro:Unidades>CJA</Ferro:Unidades>
+                    <Ferro:Descripcion>Prueba Ferromexicana 3</Ferro:Descripcion>
+                    <Ferro:PrecioUnitario>200.00</Ferro:PrecioUnitario>
+                    <Ferro:Importe>600.00</Ferro:Importe>
+                </Ferro:Concepto>
+            </Ferro:Conceptos>
+        </Ferro:Addenda>
+    </cfdi:Addenda>
+</cfdi:Comprobante>

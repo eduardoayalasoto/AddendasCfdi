@@ -1,0 +1,603 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0" xmlns:tr="http://www.tralix.com/cfd/2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" exclude-result-prefixes="tr">
+   <xsl:output method="xml" omit-xml-declaration="yes"/>
+   <xsl:template match="/">
+<!-- 
+[][][][][][][][][][][][][][][][][][][[][][][][][][][][][][][][][][][][][][][][][][][][][][[][][]
+		Marco Antonio Marín Maciel
+		marco.marin@desarrollo80.com
+		Adenda Makita -> Home Depot V 0.5
+		01-Febrero-2011
+[][][][][][][][][][][][][][][][][][][[][][][][][][][][][][][][][][][][][][][][][][][][][][[][][]
+V0.5	agregamos campo PID				 										24-Febrero-2011
+[][][][][][][][][][][][][][][][][][][[][][][][][][][][][][][][][][][][][][][][][][][][][][[][][]
+V0.4	habilitamos AdditionalInformation 										22-Febrero-2011
+[][][][][][][][][][][][][][][][][][][[][][][][][][][][][][][][][][][][][][][][][][][][][][[][][]
+V0.3	agregamos el output method xml y omit declaration solicitado por tralix	15-Febrero-2011
+[][][][][][][][][][][][][][][][][][][[][][][][][][][][][][][][][][][][][][][][][][][][][][[][][]
+V0.2	Revisamos valores y nodos												04-Enero-2010
+[][][][][][][][][][][][][][][][][][][[][][][][][][][][][][][][][][][][][][][][][][][][][][[][][]
+-->
+	 <!-- Nodo requestForPayment -->
+      <requestForPayment>
+          <xsl:attribute name="type">
+          	<xsl:text>SimpleInvoiceType</xsl:text>
+          </xsl:attribute>
+          <xsl:attribute name="contentVersion">
+          	<xsl:text>1.3.1</xsl:text>
+          </xsl:attribute>
+          <xsl:attribute name="documentStructureVersion">
+          	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='RFPDSV']/@valor"/>
+          </xsl:attribute>
+          <xsl:attribute name="documentStatus">
+          	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='RFPDS']/@valor"/>
+          </xsl:attribute>
+        <xsl:if test="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='RFPDD']/@valor != ''">
+          <xsl:attribute name="DeliveryDate">
+          	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='RFPDD']/@valor"/>
+          </xsl:attribute>
+        </xsl:if>
+
+		 <!-- Nodo requestForPaymentIdentification -->
+         <requestForPaymentIdentification>
+         	<entityType>
+            	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='RFPIET']/@valor"/>
+            </entityType>
+         	<uniqueCreatorIdentification>
+            	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='RFPIUCI']/@valor"/>
+            </uniqueCreatorIdentification>
+	  	 </requestForPaymentIdentification>
+		 <!-- Nodo specialInstruction -->
+		 <!--
+         <specialInstruction>
+            <xsl:attribute name="code">
+            	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='SPECIALINSTRUCTIONCODE']/@valor"/>
+            </xsl:attribute>
+            <text>
+            	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='TEXT']/@valor"/>
+            </text>
+	  	 </specialInstruction>
+		 -->
+		 <!-- Nodo OrderIdentification -->
+         <orderIdentification>
+            <referenceIdentification>
+            	<!-- ON / CS -->
+                <xsl:attribute name="type">
+                    <xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='OIT']/@valor"/>
+                </xsl:attribute>
+                <xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='OIRI']/@valor"/>
+            </referenceIdentification>
+            <xsl:if test="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='fechanumpedido']/@valor != ''">
+            <referenceDate>
+            	<!-- YYYYMMDD -->
+				<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='fechanumpedido']/@valor"/>
+            </referenceDate>
+            </xsl:if>
+	  	 </orderIdentification>
+		 <!-- Nodo AdditionalInformation -->
+         <AdditionalInformation>
+            <referenceIdentification>
+                <xsl:attribute name="type">
+                    <xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='OIT']/@valor"/>
+                </xsl:attribute>
+            	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='OIRI']/@valor"/>
+            </referenceIdentification>
+	  	 </AdditionalInformation>
+		 <!-- Nodo deliveryNote -->
+		 <!--
+         <xsl:if test="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='DELREFERENCEIDENTIFICATION']/@valor != ''">
+         <DeliveryNote>
+         	<referenceIdentification>
+            	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='DELREFERENCEIDENTIFICATION']/@valor"/>
+         	</referenceIdentification>
+            <xsl:if test="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='DELREFERENCEDATE']/@valor != ''">
+         	<ReferenceDate>
+         	   <xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='DELREFERENCEDATE']/@valor"/>
+         	</ReferenceDate>
+            </xsl:if>               
+         </DeliveryNote>
+         </xsl:if>
+		 -->
+		 <!-- Nodo buyer -->
+         <buyer>
+         	<gln>
+            	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='BG']/@valor"/>
+         	</gln>
+			<!--
+            <xsl:if test="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='BUYTEXT']/@valor != ''">
+            <contactInformation>
+               <personOrDepartmentName>
+                  <text>
+                     <xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='BUYTEXT']/@valor"/>
+                  </text>
+               </personOrDepartmentName>
+            </contactInformation>
+            </xsl:if>
+			-->
+	  	 </buyer>
+		 <!-- Nodo seller -->
+       <seller>
+         	<gln>
+            	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='SG']/@valor"/>
+            </gln>
+            <alternatePartyIdentification>
+                <xsl:attribute name="type">
+                    <xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='SAPIT']/@valor"/>
+                </xsl:attribute>
+				<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='SAPI']/@valor"/>            	
+            </alternatePartyIdentification>
+	  	 </seller>
+		 <!-- Nodo shipTo -->
+		 <!--
+       <xsl:if test="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='SHIPGIN']/@valor != ''">
+       <shipTo>
+         	<gln>
+            	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='SHIPGIN']/@valor"/>
+            </gln>
+            <nameAndAddress>
+                <name>
+                	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='SELALTERNATEPARTYINDENTIFICATIONTYPE']/@valor"/>
+                </name>
+                <streetAddressOne>
+                	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='SELALTERNATEPARTYINDENTIFICATIONTYPE']/@valor"/>
+                </streetAddressOne>
+                <city>
+                	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='SELALTERNATEPARTYINDENTIFICATIONTYPE']/@valor"/>
+                </city>
+                <postalCode>
+                	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='SELALTERNATEPARTYINDENTIFICATIONTYPE']/@valor"/>
+                </postalCode>
+            </nameAndAddress>
+	  	 </shipTo>
+       </xsl:if>
+	   -->
+		 <!-- Nodo InvoiceCreator -->
+		 <!--
+       <xsl:if test="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='INCGIN']/@valor != ''">
+       <InvoiceCreator>
+         	<gln>
+         	   <xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='INCGIN']/@valor"/>
+            </gln>
+            <alternatePartyIdentification>
+                <xsl:attribute name="type">
+                    <xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='SELALTERNATEPARTYINDENTIFICATIONTYPE']/@valor"/>
+                </xsl:attribute>            	
+            </alternatePartyIdentification>
+            <nameAndAddress>
+                <name>
+                	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='SELALTERNATEPARTYINDENTIFICATIONTYPE']/@valor"/>
+                </name>
+                <streetAddressOne>
+                	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='SELALTERNATEPARTYINDENTIFICATIONTYPE']/@valor"/>
+                </streetAddressOne>
+                <city>
+                	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='SELALTERNATEPARTYINDENTIFICATIONTYPE']/@valor"/>
+                </city>
+                <postalCode>
+                	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='SELALTERNATEPARTYINDENTIFICATIONTYPE']/@valor"/>
+                </postalCode>
+            </nameAndAddress>
+	  	 </InvoiceCreator>
+       </xsl:if>
+	   -->
+		 <!-- Nodo Customs -->
+		 <!--
+       <xsl:if test="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='CUSGIN']/@valor != ''">
+       <Customs>
+         	<gln>
+            	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='CUSGIN']/@valor"/>
+            </gln>
+            <alternatePartyIdentification>
+                <xsl:attribute name="type">
+                	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='CUSALTERNATEPARTYINDENTIFICATIONTYPE']/@valor"/>
+                </xsl:attribute>            	
+            </alternatePartyIdentification>
+         	<ReferenceDate>
+            	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='CUSREFERENCEDATE']/@valor"/>
+	  	 	   </ReferenceDate>
+            <nameAndAddress>
+                <name>
+                	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='CUSNAME']/@valor"/>
+                </name>
+                <city>
+                	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='CUSCITY']/@valor"/>
+                </city>
+            </nameAndAddress>
+	  	 </Customs>
+		 </xsl:if>
+		 -->
+		 <!-- Nodo currency -->
+         <currency>
+            <!-- MXN / USD / XEU -->
+            <xsl:attribute name="currencyISOCode">
+                <xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='CCIC']/@valor"/>
+            </xsl:attribute>
+            <!-- BILLING_CURRENCY -->         	
+         	<currencyFunction>
+            	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='CCF']/@valor"/>
+            </currencyFunction>
+         	<rateOfChange>
+            	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='CROC']/@valor"/>
+            </rateOfChange>
+	  	 </currency>
+		 <!-- Nodo paymentTerms -->
+		<!--
+       <xsl:if test="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='CUSGIN']/@valor != ''">
+       <paymentTerms>
+          <xsl:if test="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='CUSGIN']/@valor != ''">
+            <xsl:attribute name="paymentTermsEvent">
+            	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='CURRATEOFCHANGE']/@valor"/>
+            </xsl:attribute>
+          </xsl:if>
+          <xsl:if test="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='CUSGIN']/@valor != ''">          
+            <xsl:attribute name="PaymentTermsRelationTime">
+            	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='CURRATEOFCHANGE']/@valor"/>
+            </xsl:attribute>
+          </xsl:if>             
+         	<netPayment>
+                <xsl:attribute name="netPaymentTermsType">
+                	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='NETPAYMENTNETPAYMENTTERMSTYPE']/@valor"/>
+                </xsl:attribute>         
+                <paymentTimePeriod>
+                    <timePeriodDue>
+                        <xsl:attribute name="timePeriod">
+                        	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='NETTIMEPERIODDUETIMEPERIOD']/@valor"/>
+                        </xsl:attribute>            
+                        <xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='NETVALUE']/@valor"/>
+                    </timePeriodDue>
+                </paymentTimePeriod>
+            </netPayment>
+            <discountPayment>
+                <xsl:attribute name="discountType">
+                    <xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='NETDISCOUNTPAYMENTDISCOUNTTYPE']/@valor"/>
+                </xsl:attribute>            
+                <percentage>
+                	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='NETPERCENTAGE']/@valor"/>
+                </percentage>
+            </discountPayment>
+       </paymentTerms>
+       </xsl:if>
+	   -->
+		 <!-- Nodo shipmentDetail -->
+		 <!--
+		 <xsl:if test="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='shipmentDetail']/@valor != ''">
+       <shipmentDetail>
+          <xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='shipmentDetail']/@valor"/>
+	  	 </shipmentDetail>
+		 </xsl:if>
+		 -->
+		 <!-- Nodo allowanceCharge -->
+		 <!--
+         <allowanceCharge>
+            <xsl:attribute name="allowanceChargeType">
+                <xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='ALLOWANCECHARGEALLOWANCECHARGETYPE']/@valor"/>
+            </xsl:attribute>            	
+            <xsl:attribute name="settlementType">
+                <xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='ALLOWANCECHARGESETTLEMENTTYPE']/@valor"/>
+            </xsl:attribute>
+            <xsl:if test="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='ALLOWANCESEQUENCENUMBER']/@valor != ''">            
+            <xsl:attribute name="sequenceNumber">
+                <xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='ALLOWANCESEQUENCENUMBER']/@valor"/>
+            </xsl:attribute>
+            </xsl:if>
+            <xsl:if test="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='ALLSPECIALSERVICESTYPE']/@valor != ''">            
+         	<specialServicesType>
+            	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='ALLSPECIALSERVICESTYPE']/@valor"/>
+         	</specialServicesType>
+            </xsl:if>
+            <xsl:if test="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='MONRATEBASE']/@valor != ''">
+         	<monetaryAmountOrPercentage>
+            	<rate>
+                    <xsl:attribute name="base">
+                        <xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='MONRATEBASE']/@valor"/>
+                    </xsl:attribute>
+                    <percentage>
+                    	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='MONPERCENTAGE']/@valor"/>
+                    </percentage>               
+                </rate>
+         	</monetaryAmountOrPercentage>
+            </xsl:if>
+	  	 </allowanceCharge>
+		 -->
+		 <!-- Nodo lineItem -->
+        <xsl:for-each select="/tr:Comprobante/tr:Conceptos/tr:Concepto">
+         <lineItem>
+              <xsl:attribute name="type">
+                 <xsl:text>SimpleInvoiceLineItemType</xsl:text>
+              </xsl:attribute>
+         <xsl:if test="tr:InformacionAdicional/tr:Adicional[@nombre='LIN']/@valor != ''">
+              <xsl:attribute name="number">
+                 <xsl:value-of select="tr:InformacionAdicional/tr:Adicional[@nombre='LIN']/@valor"/>
+              </xsl:attribute>
+			</xsl:if>
+            <tradeItemIdentification>
+            	<gtin>
+            	   <xsl:value-of select="tr:InformacionAdicional/tr:Adicional[@nombre='TIIG']/@valor"/>
+                </gtin>
+            </tradeItemIdentification>
+            <alternateTradeItemIdentification>
+              <xsl:attribute name="type">
+                 <xsl:value-of select="tr:InformacionAdicional/tr:Adicional[@nombre='ATIIT']/@valor"/>
+              </xsl:attribute>
+               <xsl:value-of select="tr:InformacionAdicional/tr:Adicional[@nombre='ATII']/@valor"/>
+            </alternateTradeItemIdentification>
+            <tradeItemDescriptionInformation>
+              <!-- ES / EN -->
+              <xsl:attribute name="language">
+                 <xsl:value-of select="tr:InformacionAdicional/tr:Adicional[@nombre='TIDIL']/@valor"/>
+              </xsl:attribute>
+              <longText>
+              	<xsl:value-of select="tr:InformacionAdicional/tr:Adicional[@nombre='TIDILLT']/@valor"/>
+              </longText>
+            </tradeItemDescriptionInformation>
+            <invoicedQuantity>
+              <xsl:attribute name="unitOfMeasure">
+                 <xsl:value-of select="tr:InformacionAdicional/tr:Adicional[@nombre='IQUOM']/@valor"/>
+              </xsl:attribute>
+              <xsl:value-of select="tr:InformacionAdicional/tr:Adicional[@nombre='IQ']/@valor"/>
+            </invoicedQuantity>
+			<!--
+            <aditionalQuantity>
+              <xsl:attribute name="QuantityType">
+                 <xsl:value-of select="tr:InformacionAdicional/tr:Adicional[@nombre='ADDITIONALQUANTITYQUANTITYTYPE']/@valor"/>
+              </xsl:attribute>
+	          <xsl:value-of select="tr:InformacionAdicional/tr:Adicional[@nombre='ADDITIONALQUANTITY']/@valor"/>
+            </aditionalQuantity>
+			-->
+            <grossPrice>
+              <Amount>
+              	<xsl:value-of select="tr:InformacionAdicional/tr:Adicional[@nombre='GPA']/@valor"/>
+              </Amount>
+            </grossPrice>
+			<!--
+            <netPrice>
+              <Amount>
+              	<xsl:value-of select="tr:InformacionAdicional/tr:Adicional[@nombre='NEPAMOUNT']/@valor"/>
+              </Amount>
+            </netPrice>
+			-->
+			<!--
+            <AdditionalInformation>
+              <referenceIdentification>
+                  <xsl:attribute name="type">
+                     <xsl:value-of select="tr:InformacionAdicional/tr:Adicional[@nombre='ADIREFERENCEIDENTIFICATIONTYPE']/@valor"/>
+                  </xsl:attribute>
+                  <xsl:value-of select="tr:InformacionAdicional/tr:Adicional[@nombre='ADIREFERENCEIDENTIFICATION']/@valor"/>
+              </referenceIdentification>
+            </AdditionalInformation>
+            <xsl:if test="tr:InformacionAdicional/tr:Adicional[@nombre='CUSGIN']/@valor != ''">
+            <Customs>
+              <xsl:if test="tr:InformacionAdicional/tr:Adicional[@nombre='CUSGIN']/@valor != ''">
+              <gln>
+              	<xsl:value-of select="tr:InformacionAdicional/tr:Adicional[@nombre='CUSGIN']/@valor"/>
+              </gln>
+              </xsl:if>
+               <xsl:if test="tr:InformacionAdicional/tr:Adicional[@nombre='CUSDALTERNATEPARTYINDENTIFICATIONTYPE']/@valor != ''">
+              <alternatePartyIdentification>
+                  <xsl:attribute name="type">
+                     <xsl:value-of select="tr:InformacionAdicional/tr:Adicional[@nombre='CUSDALTERNATEPARTYINDENTIFICATIONTYPE']/@valor"/>
+                  </xsl:attribute>
+              </alternatePartyIdentification>
+              </xsl:if>
+              <ReferenceDate>
+              	<xsl:value-of select="tr:InformacionAdicional/tr:Adicional[@nombre='CUSDREFERENCEDATE']/@valor"/>
+              </ReferenceDate>
+              <nameAndAddress>
+                  <name>
+                  	<xsl:value-of select="tr:InformacionAdicional/tr:Adicional[@nombre='CUSDNAME']/@valor"/>
+                  </name>
+              </nameAndAddress>
+            </Customs>
+            </xsl:if>
+            <xsl:if test="tr:InformacionAdicional/tr:Adicional[@nombre='LOGSERIALSHIPINGCONTAINERCODE']/@valor != ''">
+            <LogisticUnits>
+              <serialShippingContainerCode>
+                  <xsl:attribute name="type">
+                     <xsl:value-of select="tr:InformacionAdicional/tr:Adicional[@nombre='LOGSERIALSHIPINGCONTAINERCODETYPE']/@valor"/>
+                  </xsl:attribute>
+                  <xsl:value-of select="tr:InformacionAdicional/tr:Adicional[@nombre='LOGSERIALSHIPINGCONTAINERCODE']/@valor"/>
+              </serialShippingContainerCode>
+            </LogisticUnits>
+            </xsl:if>
+			-->
+            <xsl:if test="tr:InformacionAdicional/tr:Adicional[@nombre='PIPQ']/@valor != ''">
+            <palletInformation>
+              <palletQuantity>
+              	<xsl:value-of select="tr:InformacionAdicional/tr:Adicional[@nombre='PIPQ']/@valor"/>
+              </palletQuantity>
+              <description>
+                  <xsl:attribute name="type">
+                     <xsl:value-of select="tr:InformacionAdicional/tr:Adicional[@nombre='PIT']/@valor"/>
+                  </xsl:attribute>
+				  <xsl:value-of select="tr:InformacionAdicional/tr:Adicional[@nombre='PID']/@valor"/>
+              </description>
+              <transport>
+                  <methodOfPayment>
+                     <xsl:value-of select="tr:InformacionAdicional/tr:Adicional[@nombre='PITRMOP']/@valor"/>
+                  </methodOfPayment>
+              </transport>
+            </palletInformation>
+            </xsl:if>
+			<!--
+            <xsl:if test="tr:InformacionAdicional/tr:Adicional[@nombre='EXTLOTNUMBER']/@valor != ''">
+            <extendedAttributes>
+              <lotNumber>
+                 <xsl:if test="tr:InformacionAdicional/tr:Adicional[@nombre='LOTNUMBERPRODUCTIONDATE']/@valor != ''">
+                  <xsl:attribute name="productionDate">
+                     <xsl:value-of select="tr:InformacionAdicional/tr:Adicional[@nombre='LOTNUMBERPRODUCTIONDATE']/@valor"/>
+                  </xsl:attribute>
+                  </xsl:if>
+                 <xsl:value-of select="tr:InformacionAdicional/tr:Adicional[@nombre='EXTLOTNUMBER']/@valor"/>
+              </lotNumber>
+            </extendedAttributes>
+            </xsl:if>
+			-->
+			<!--
+            <xsl:if test="tr:InformacionAdicional/tr:Adicional[@nombre='ALLDOWANCECHARGEALLOWANCECHARGETYPE']/@valor != ''">
+          	<allowanceCharge>
+              <xsl:attribute name="allowanceChargeType">
+                 <xsl:value-of select="tr:InformacionAdicional/tr:Adicional[@nombre='ALLDOWANCECHARGEALLOWANCECHARGETYPE']/@valor"/>
+              </xsl:attribute>
+          	  <xsl:if test="tr:InformacionAdicional/tr:Adicional[@nombre='ALLDOWANCECHARGESETTLEMENTTYPE']/@valor != ''">
+              <xsl:attribute name="settlementType">
+                 <xsl:value-of select="tr:InformacionAdicional/tr:Adicional[@nombre='ALLDOWANCECHARGESETTLEMENTTYPE']/@valor"/>
+              </xsl:attribute>
+          	  </xsl:if>
+          	  <xsl:if test="tr:InformacionAdicional/tr:Adicional[@nombre='ALLDOWANCECHARGESEQUENCENUMBER']/@valor != ''">
+              <xsl:attribute name="sequenceNumber">
+                 <xsl:value-of select="tr:InformacionAdicional/tr:Adicional[@nombre='ALLDOWANCECHARGESEQUENCENUMBER']/@valor"/>
+              </xsl:attribute>
+          	  </xsl:if>
+          	   <xsl:if test="tr:InformacionAdicional/tr:Adicional[@nombre='ALLDSPECIALSERVICESTYPE']/@valor != ''">
+              <specialServicesType>
+              	<xsl:value-of select="tr:InformacionAdicional/tr:Adicional[@nombre='ALLDSPECIALSERVICESTYPE']/@valor"/>
+              </specialServicesType>
+          	  </xsl:if>
+              <monetaryAmountOrPercentage>
+              	<percentagePerUnit>
+              	   <xsl:value-of select="tr:InformacionAdicional/tr:Adicional[@nombre='ALLDPERCENTAGEPERUNIT']/@valor"/>
+              	</percentagePerUnit>
+               <xsl:if test="tr:InformacionAdicional/tr:Adicional[@nombre='ALLDAMOUNTPERUNIT']/@valor != ''">
+              	<ratePerUnit>
+                	<amountPerUnit>
+                	   <xsl:value-of select="tr:InformacionAdicional/tr:Adicional[@nombre='ALLDAMOUNTPERUNIT']/@valor"/>
+                    </amountPerUnit>
+              	</ratePerUnit>
+               </xsl:if>
+              </monetaryAmountOrPercentage>
+          	</allowanceCharge>
+            </xsl:if>
+			-->
+          	<tradeItemTaxInformation>
+              <taxTypeDescription>
+              	<xsl:value-of select="tr:InformacionAdicional/tr:Adicional[@nombre='TITITTD']/@valor"/>
+              </taxTypeDescription>
+			  <!--
+          	  <xsl:if test="tr:InformacionAdicional/tr:Adicional[@nombre='TRIREFERENCENUMBER']/@valor != ''">
+              <referenceNumber>
+              	<xsl:value-of select="tr:InformacionAdicional/tr:Adicional[@nombre='TRIREFERENCENUMBER']/@valor"/>
+              </referenceNumber>
+          	  </xsl:if>
+			  -->
+              <tradeItemTaxAmount>
+              	<taxPercentage>
+                	<xsl:value-of select="tr:InformacionAdicional/tr:Adicional[@nombre='TITITITATP']/@valor"/>
+               </taxPercentage>
+              	<taxAmount>
+                	<xsl:value-of select="tr:InformacionAdicional/tr:Adicional[@nombre='TITITITATA']/@valor"/>
+               </taxAmount>
+              </tradeItemTaxAmount>
+			  <!--
+              <taxCategory>
+              	<xsl:value-of select="tr:InformacionAdicional/tr:Adicional[@nombre='TRITAXCATEGORY']/@valor"/>
+              </taxCategory>
+			  -->
+          	</tradeItemTaxInformation>
+          	<totalLineAmount>
+			<!--
+              <grossAmount>
+              	<Amount>
+                	<xsl:value-of select="tr:InformacionAdicional/tr:Adicional[@nombre='TLANAA']/@valor"/>
+                </Amount>
+              </grossAmount>
+			  -->
+              <netAmount>
+                <Amount>
+                	<xsl:value-of select="tr:InformacionAdicional/tr:Adicional[@nombre='TLANAA']/@valor"/>
+                </Amount>
+              </netAmount>
+          	</totalLineAmount>
+         </lineItem>
+        </xsl:for-each>
+		<!--
+         <totalAmount>
+         	<Amount>
+            	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='TOTAMOUNT']/@valor"/>
+            </Amount>
+         </totalAmount>
+		 -->
+		<xsl:if test="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='TACAOCT']/@valor != '' and /tr:Comprobante/tr:Extras/tr:elemento[@nombre='TACAOCTA']/@valor != ''">
+         <TotalAllowanceCharge>
+              <xsl:attribute name="allowanceOrChargeType">
+                 <xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='TACAOCT']/@valor"/>
+              </xsl:attribute>
+			  <!--
+			  <xsl:if test="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='TOASPECIALSERVICESTYPE']/@valor != ''">
+              <specialServicesType>
+                 <xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='TOASPECIALSERVICESTYPE']/@valor"/>
+              </specialServicesType>
+			  </xsl:if>
+			  -->
+              <Amount>
+                 <xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='TACAOCTA']/@valor"/>
+              </Amount>
+         </TotalAllowanceCharge>
+		</xsl:if>
+         <baseAmount>
+         	<Amount>
+            	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='BAA']/@valor"/>
+            </Amount>
+         </baseAmount>
+         <tax>
+         	  <!-- GST / VAT / LAC / DES -->
+            <xsl:attribute name="type">
+               <xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='TT']/@valor"/>
+            </xsl:attribute>
+			
+         	<taxPercentage>
+            	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='TAXPERCENTAGE']/@valor"/>
+            </taxPercentage>
+			
+         	<taxAmount>
+            	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='TTTA']/@valor"/>
+            </taxAmount>
+			<!--
+         	<taxCategory>
+            	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='TAXCATEGORY']/@valor"/>
+            </taxCategory>
+			-->
+         </tax>
+         <payableAmount>
+         	<Amount>
+            	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='PAA']/@valor"/>
+            </Amount>
+         </payableAmount>
+      </requestForPayment>
+	  <xsl:if test="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='COMENTARIO']/@valor != ''">
+      <Comentario>
+      	<xsl:value-of select="/tr:Comprobante/tr:Extras/tr:elemento[@nombre='COMENTARIO']/@valor"/>
+      </Comentario>
+	  </xsl:if>
+   </xsl:template>
+</xsl:stylesheet><!-- Stylus Studio meta-information - (c) 2004-2008. Progress Software Corporation. All rights reserved.
+
+<metaInformation>
+	<scenarios>
+		<scenario default="yes" name="Scenario1" userelativepaths="yes" externalpreview="no" url="1.xml" htmlbaseurl="" outputurl="" processortype="internal" useresolver="yes" profilemode="0" profiledepth="" profilelength="" urlprofilexml="" commandline=""
+		          additionalpath="" additionalclasspath="" postprocessortype="none" postprocesscommandline="" postprocessadditionalpath="" postprocessgeneratedext="" validateoutput="no" validator="internal" customvalidator="">
+			<advancedProp name="sInitialMode" value=""/>
+			<advancedProp name="bXsltOneIsOkay" value="true"/>
+			<advancedProp name="bSchemaAware" value="true"/>
+			<advancedProp name="bXml11" value="false"/>
+			<advancedProp name="iValidation" value="0"/>
+			<advancedProp name="bExtensions" value="true"/>
+			<advancedProp name="iWhitespace" value="0"/>
+			<advancedProp name="sInitialTemplate" value=""/>
+			<advancedProp name="bTinyTree" value="true"/>
+			<advancedProp name="bWarnings" value="true"/>
+			<advancedProp name="bUseDTD" value="false"/>
+			<advancedProp name="iErrorHandling" value="fatal"/>
+		</scenario>
+	</scenarios>
+	<MapperMetaTag>
+		<MapperInfo srcSchemaPathIsRelative="yes" srcSchemaInterpretAsXML="no" destSchemaPath="..\TralixCfdv2-b2b.xsd" destSchemaRoot="" destSchemaPathIsRelative="yes" destSchemaInterpretAsXML="no">
+			<SourceSchema srcSchemaPath="1.xml" srcSchemaRoot="" AssociatedInstance="" loaderFunction="document" loaderFunctionUsesURI="no"/>
+		</MapperInfo>
+		<MapperBlockPosition>
+			<template match="/"></template>
+		</MapperBlockPosition>
+		<TemplateContext></TemplateContext>
+		<MapperFilter side="source"></MapperFilter>
+	</MapperMetaTag>
+</metaInformation>
+-->

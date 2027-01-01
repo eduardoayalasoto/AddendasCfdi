@@ -1,0 +1,1136 @@
+<?xml version='1.0' ?>
+<!-- Boreas - Last Revision 19 May 2012 By Chuy -->
+<xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:a="http://www.tralix.com/cfd/2">
+	<xsl:template match="/">
+		<a:Comprobante version="3.1">
+			<xsl:if test="*/*/LugarExpedicion!=''">
+				<xsl:attribute name="LugarExpedicion">
+					<xsl:value-of select="*/*/LugarExpedicion"/>
+				</xsl:attribute>
+			</xsl:if>
+			<!-- validacion pago en parcialidades-->
+			<xsl:variable name="parcialidades">
+				<xsl:value-of select="concat(*/*/FolioFiscalOrig,*/*/FechaFolioFiscalOrig,*/*/MontoFolioFiscalOrig)"/>
+			</xsl:variable>
+			<xsl:choose>
+				<xsl:when test="(*/*/FolioFiscalOrig='' or */*/FechaFolioFiscalOrig='' or */*/MontoFolioFiscalOrig='') and $parcialidades!=''">
+					<xsl:attribute name="ErrorDeDatosFacturaOriginal">
+						<xsl:value-of select="'El folio, fecha o monto de la factura original se está omitiendo'"/>
+					</xsl:attribute>
+				</xsl:when>
+				<xsl:when test="$parcialidades!=''">
+					<xsl:for-each select="*/*/*[name()='FolioFiscalOrig' 
+														or name()='SerieFolioFiscalOrig' 
+														or name()='FechaFolioFiscalOrig' 
+														or name()='MontoFolioFiscalOrig']">
+						<xsl:attribute name="{name()}">
+							<xsl:value-of select="."/>
+						</xsl:attribute>
+					</xsl:for-each>
+				</xsl:when>
+			</xsl:choose>
+			<!-- validacion metodo de pago y no de cta-->
+			<xsl:variable name="validacionCta">
+				<xsl:if test="number(*/*/NumCtaPago)!=number(*/*/NumCtaPago) or
+							  number(*/*/NumCtaPago) &lt;= 0 or
+							  string-length(translate(*/*/NumCtaPago,'1234567890','abcdefghij')) &lt; 4">Cta Invalida</xsl:if>
+			</xsl:variable>
+			<xsl:variable name="metodoDePago">
+				<xsl:choose>
+					<xsl:when test="not(*/*/metodoDePago) or 
+									*/*/metodoDePago='' or 
+									normalize-space(translate(*/*/metodoDePago,'AEIOUNDTFC','aeioundtfc'))='no identificado' or
+									$validacionCta='Cta Invalida'">No identificado</xsl:when>
+					<xsl:otherwise>
+						<xsl:value-of select="*/*/metodoDePago"/>
+					</xsl:otherwise>
+				</xsl:choose>
+			</xsl:variable>
+			<xsl:attribute name="metodoDePago">
+				<xsl:value-of select="$metodoDePago"/>
+			</xsl:attribute>
+			<xsl:if test="$metodoDePago!='No identificado' and $validacionCta=''">
+				<xsl:attribute name="NumCtaPago">
+					<xsl:value-of select="*/*/NumCtaPago"/>
+				</xsl:attribute>
+			</xsl:if>
+			<xsl:if test="Comprobante/encabezadoCFD/totalLetra">
+				<xsl:attribute name="cantidadLetra">
+					<xsl:value-of select="Comprobante/encabezadoCFD/totalLetra"/>
+				</xsl:attribute>
+			</xsl:if>
+			<xsl:if test="Comprobante/pagoCFD/condicionesPago">
+			<xsl:attribute name="condicionesDePago">
+					<xsl:value-of select="Comprobante/pagoCFD/condicionesPago"/>
+			</xsl:attribute>
+			</xsl:if>
+			<xsl:if test="Comprobante/encabezadoCFD/descuento">
+			<xsl:attribute name="descuento">
+				<xsl:value-of select="Comprobante/encabezadoCFD/descuento"/>
+			</xsl:attribute>
+			</xsl:if>
+			<xsl:attribute name="fecha">
+				<xsl:value-of select="Comprobante/encabezadoCFD/fecha"/>
+			</xsl:attribute>
+			<xsl:if test="Comprobante/pagoCFD/vencimientoPago">
+			<xsl:attribute name="fechaVencimiento">
+				<xsl:value-of select="Comprobante/pagoCFD/vencimientoPago"/>
+			</xsl:attribute>
+			</xsl:if>
+			<xsl:if test="Comprobante/encabezadoCFD/folio">
+			<xsl:attribute name="folio">
+				<xsl:value-of select="Comprobante/encabezadoCFD/folio"/>
+			</xsl:attribute>
+			</xsl:if>
+			<xsl:choose>
+				<xsl:when test="Comprobante/pagoCFD/formaPago!=''">
+					<xsl:attribute name="formaDePago">
+						<xsl:value-of select="Comprobante/pagoCFD/formaPago"/>
+					</xsl:attribute>
+				</xsl:when>
+				<xsl:when test="Comprobante/pagoCFD/formaPago=''">
+					<xsl:attribute name="formaDePago">
+						<xsl:text>Pago en una sola Exhibición</xsl:text>
+					</xsl:attribute>
+				</xsl:when>
+				<xsl:otherwise>
+					<xsl:attribute name="formaDePago">
+						<xsl:text>Pago en una sola Exhibición</xsl:text>
+					</xsl:attribute>
+				</xsl:otherwise>
+			</xsl:choose>
+			<xsl:if test="Comprobante/encabezadoCFD/motivoDescuento">
+			<xsl:attribute name="motivoDescuento">
+				<xsl:value-of select="Comprobante/encabezadoCFD/motivoDescuento"/>
+			</xsl:attribute>
+			</xsl:if>
+			<xsl:if test="Comprobante/encabezadoCFD/observaciones">
+			<xsl:attribute name="observaciones">
+				<xsl:value-of select="Comprobante/encabezadoCFD/observaciones"/>
+			</xsl:attribute>
+			</xsl:if>
+			<xsl:if test="Comprobante/encabezadoCFD/observaciones2">
+			<xsl:attribute name="observaciones2">
+				<xsl:value-of select="Comprobante/encabezadoCFD/observaciones2"/>
+			</xsl:attribute>
+			</xsl:if>
+			<xsl:if test="Comprobante/encabezadoCFD/observaciones3">
+			<xsl:attribute name="observaciones3">
+				<xsl:value-of select="Comprobante/encabezadoCFD/observaciones3"/>
+			</xsl:attribute>
+			</xsl:if>
+			<xsl:if test="Comprobante/encabezadoCFD/referencia">
+			<xsl:attribute name="referenciaMensaje">
+				<xsl:value-of select="Comprobante/encabezadoCFD/referencia"/>
+			</xsl:attribute>
+			</xsl:if>
+			<xsl:if test="Comprobante/encabezadoCFD/serie">
+			<xsl:attribute name="serie">
+				<xsl:value-of select="Comprobante/encabezadoCFD/serie"/>
+			</xsl:attribute>
+			</xsl:if>
+			<xsl:attribute name="subTotal">
+				<xsl:value-of select="Comprobante/encabezadoCFD/subTotal"/>
+			</xsl:attribute>
+			<xsl:attribute name="total">
+				<xsl:value-of select="Comprobante/encabezadoCFD/total"/>
+			</xsl:attribute>
+			<Receptor>
+				<xsl:if test="Comprobante/receptorCFD/idReceptor">
+					<xsl:attribute name="identificador">
+						<xsl:value-of select="Comprobante/receptorCFD/idReceptor"/>
+					</xsl:attribute>
+				</xsl:if>
+				<xsl:if test="Comprobante/receptorCFD/nombre">
+				<xsl:attribute name="nombre">
+					<xsl:value-of select="Comprobante/receptorCFD/nombre"/>
+				</xsl:attribute>
+				</xsl:if>
+				<xsl:attribute name="rfc">
+					<xsl:value-of select="Comprobante/receptorCFD/rfc"/>
+				</xsl:attribute>
+				<Domicilio>
+					<xsl:if test="Comprobante/receptorCFD/calle">
+						<xsl:attribute name="calle">
+							<xsl:value-of select="Comprobante/receptorCFD/calle"/>
+						</xsl:attribute>
+					</xsl:if>
+					<xsl:if test="Comprobante/receptorCFD/codigoPostal">
+						<xsl:attribute name="codigoPostal">
+							<xsl:value-of select="Comprobante/receptorCFD/codigoPostal"/>
+						</xsl:attribute>
+					</xsl:if>
+					<xsl:if test="Comprobante/receptorCFD/colonia">
+						<xsl:attribute name="colonia">
+							<xsl:value-of select="Comprobante/receptorCFD/colonia"/>
+						</xsl:attribute>
+					</xsl:if>
+					<xsl:if test="Comprobante/receptorCFD/estado">
+						<xsl:attribute name="estado">
+							<xsl:value-of select="Comprobante/receptorCFD/estado"/>
+						</xsl:attribute>
+					</xsl:if>
+					<xsl:if test="Comprobante/receptorCFD/localidad">
+						<xsl:attribute name="localidad">
+							<xsl:value-of select="Comprobante/receptorCFD/localidad"/>
+						</xsl:attribute>
+					</xsl:if>
+					<xsl:if test="Comprobante/receptorCFD/municipio">
+						<xsl:attribute name="municipio">
+							<xsl:value-of select="Comprobante/receptorCFD/municipio"/>
+						</xsl:attribute>
+					</xsl:if>
+					<xsl:if test="Comprobante/receptorCFD/noExt">
+						<xsl:attribute name="noExterior">
+							<xsl:value-of select="Comprobante/receptorCFD/noExt"/>
+						</xsl:attribute>
+					</xsl:if>
+					<xsl:if test="Comprobante/receptorCFD/noInt">
+						<xsl:attribute name="noInterior">
+							<xsl:value-of select="Comprobante/receptorCFD/noInt"/>
+						</xsl:attribute>
+					</xsl:if>
+					<xsl:attribute name="pais">
+						<xsl:value-of select="Comprobante/receptorCFD/pais"/>
+					</xsl:attribute>
+					<xsl:if test="Comprobante/receptorCFD/referencia">
+						<xsl:attribute name="referencia">
+							<xsl:value-of select="Comprobante/receptorCFD/referencia"/>
+						</xsl:attribute>
+					</xsl:if>
+				</Domicilio>
+				<xsl:if test="Comprobante/emailCFD/email">
+					<EnvioEmail>
+						<xsl:attribute name="email">
+							<xsl:value-of select="Comprobante/emailCFD/email"/>
+						</xsl:attribute>
+						<xsl:if test="Comprobante/emailCFD/asunto">
+						<xsl:attribute name="asunto">
+							<xsl:value-of select="Comprobante/emailCFD/asunto"/>
+						</xsl:attribute>
+						</xsl:if>
+						<xsl:if test="Comprobante/emailCFD/mensaje">
+						<xsl:attribute name="mensaje">
+							<xsl:value-of select="Comprobante/emailCFD/mensaje"/>
+						</xsl:attribute>
+						</xsl:if>
+						<xsl:if test="Comprobante/emailCFD/adjunto">
+						<xsl:attribute name="adjuntar">
+							<xsl:value-of select="Comprobante/emailCFD/adjunto"/>
+						</xsl:attribute>
+						</xsl:if>
+					</EnvioEmail>
+				</xsl:if>
+			</Receptor>
+			<xsl:if test="Comprobante/embarqueCFD/pais">
+			<Embarque>
+				<xsl:if test="Comprobante/embarqueCFD/idEmbarque">
+					<xsl:attribute name="identificador">
+						<xsl:value-of select="Comprobante/embarqueCFD/idEmbarque"/>
+					</xsl:attribute>
+				</xsl:if>
+				<xsl:if test="Comprobante/embarqueCFD/nombre">
+					<xsl:attribute name="nombre">
+						<xsl:value-of select="Comprobante/embarqueCFD/nombre"/>
+					</xsl:attribute>
+				</xsl:if>
+				<Domicilio>
+					<xsl:if test="Comprobante/embarqueCFD/calle">
+						<xsl:attribute name="calle">
+							<xsl:value-of select="Comprobante/embarqueCFD/calle"/>
+						</xsl:attribute>
+					</xsl:if>
+					<xsl:if test="Comprobante/embarqueCFD/codigoPostal">
+						<xsl:attribute name="codigoPostal">
+							<xsl:value-of select="Comprobante/embarqueCFD/codigoPostal"/>
+						</xsl:attribute>
+					</xsl:if>
+					<xsl:if test="Comprobante/embarqueCFD/colonia">
+						<xsl:attribute name="colonia">
+							<xsl:value-of select="Comprobante/embarqueCFD/colonia"/>
+						</xsl:attribute>
+					</xsl:if>
+					<xsl:if test="Comprobante/embarqueCFD/estado">
+						<xsl:attribute name="estado">
+							<xsl:value-of select="Comprobante/embarqueCFD/estado"/>
+						</xsl:attribute>
+					</xsl:if>
+					<xsl:if test="Comprobante/embarqueCFD/localidad">
+						<xsl:attribute name="localidad">
+							<xsl:value-of select="Comprobante/embarqueCFD/localidad"/>
+						</xsl:attribute>
+					</xsl:if>
+					<xsl:if test="Comprobante/embarqueCFD/municipio">
+						<xsl:attribute name="municipio">
+							<xsl:value-of select="Comprobante/embarqueCFD/municipio"/>
+						</xsl:attribute>
+					</xsl:if>
+					<xsl:if test="Comprobante/embarqueCFD/noExt">
+						<xsl:attribute name="noExterior">
+							<xsl:value-of select="Comprobante/embarqueCFD/noExt"/>
+						</xsl:attribute>
+					</xsl:if>
+					<xsl:if test="Comprobante/embarqueCFD/noInt">
+						<xsl:attribute name="noInterior">
+							<xsl:value-of select="Comprobante/embarqueCFD/noInt"/>
+						</xsl:attribute>
+					</xsl:if>
+					<xsl:attribute name="pais">
+						<xsl:value-of select="Comprobante/embarqueCFD/pais"/>
+					</xsl:attribute>
+					<xsl:if test="Comprobante/embarqueCFD/referencia">
+						<xsl:attribute name="referencia">
+							<xsl:value-of select="Comprobante/embarqueCFD/referencia"/>
+						</xsl:attribute>
+					</xsl:if>
+				</Domicilio>
+			</Embarque>
+			</xsl:if>
+			<Conceptos>
+				<xsl:for-each select="Comprobante/conceptosCFD">
+				<Concepto>
+					<xsl:attribute name="cantidad">
+						<xsl:value-of select="cantidad"/>
+					</xsl:attribute>
+					<xsl:if test="categoria">
+						<xsl:attribute name="categoria">
+							<xsl:value-of select="categoria"/>
+						</xsl:attribute>
+					</xsl:if>
+					<xsl:attribute name="descripcion">
+							<xsl:value-of select="descripcion"/>
+					</xsl:attribute>
+					<xsl:attribute name="importeConIVA">
+						<xsl:value-of select="importe"/>
+					</xsl:attribute>
+					<xsl:attribute name="valorUnitarioConIVA">
+						<xsl:value-of select="valorUnitario"/>
+					</xsl:attribute>
+					<xsl:attribute name="importe">
+						<xsl:value-of select="importe"/>
+					</xsl:attribute>
+					<xsl:attribute name="valorUnitario">
+						<xsl:value-of select="valorUnitario"/>
+					</xsl:attribute>
+					<xsl:if test="idInterno">
+						<xsl:attribute name="noIdentificacion">
+							<xsl:value-of select="idInterno"/>
+						</xsl:attribute>
+					</xsl:if>
+					<xsl:variable name="idIN">
+						<xsl:value-of select="idInterno"/>
+					</xsl:variable>
+					<xsl:if test="idExterno">
+						<xsl:attribute name="noIdentificacionExterno">
+							<xsl:value-of select="idExterno"/>
+						</xsl:attribute>
+					</xsl:if>
+					
+					<!-- Cambio a requerido -->
+					<!--xsl:if test="unidadMedia"-->
+					<xsl:attribute name="unidad">
+						<xsl:value-of select="unidadMedia"/>
+					</xsl:attribute>
+					<!--/xsl:if-->
+					<xsl:if test="../aduanasCFD/aduana and ../aduanasCFD/fechaAduana">
+						<xsl:for-each select="/Comprobante/aduanasCFD ">
+							<xsl:if test="$idIN = idProducto">
+								<InformacionAduanera>
+									<xsl:attribute name="fecha">
+										<xsl:value-of select="fechaAduana"/>
+									</xsl:attribute>
+									
+									<xsl:if test="aduana">
+										<xsl:attribute name="aduana">
+											<xsl:value-of select="aduana"/>
+										</xsl:attribute>
+									</xsl:if>
+									
+									<xsl:attribute name="numero">
+										<xsl:value-of select="numeroPedimento"/>
+									</xsl:attribute>
+									
+									<xsl:if test="glnAduana">
+										<xsl:attribute name="gln">
+											<xsl:value-of select="glnAduana"/>
+										</xsl:attribute>
+									</xsl:if>
+								</InformacionAduanera>
+							</xsl:if>
+						</xsl:for-each>
+					</xsl:if>
+				</Concepto>
+				</xsl:for-each>
+			</Conceptos>
+			<Impuestos>
+				<xsl:if test="Comprobante/encabezadoCFD/totalRetenidos">
+					<xsl:attribute name="totalImpuestosRetenidos">
+						<xsl:value-of select="Comprobante/encabezadoCFD/totalRetenidos"/>
+					</xsl:attribute>
+				</xsl:if>
+				<xsl:if test="Comprobante/encabezadoCFD/totalTraslados">
+					<xsl:attribute name="totalImpuestosTrasladados">
+						<xsl:value-of select="Comprobante/encabezadoCFD/totalTraslados"/>
+					</xsl:attribute>
+				</xsl:if>
+				<xsl:if test="Comprobante/impuestosRetenidosCFD">
+					<Retenciones>
+						<xsl:for-each select="Comprobante/impuestosRetenidosCFD">
+						<Retencion>
+							<xsl:attribute name="importe">
+								<xsl:value-of select="importe"/>
+							</xsl:attribute>
+							<xsl:attribute name="impuesto">
+								<xsl:value-of select="impuesto"/>
+							</xsl:attribute>
+						</Retencion>
+						</xsl:for-each>
+					</Retenciones>
+				</xsl:if>
+				<xsl:if test="Comprobante/impuestosTrasladosCFD">
+					<Traslados>
+						<xsl:for-each select="Comprobante/impuestosTrasladosCFD">
+						<Traslado>
+							<xsl:attribute name="importe">
+								<xsl:value-of select="importe"/>
+							</xsl:attribute>
+							<xsl:attribute name="impuesto">
+								<xsl:value-of select="impuesto"/>
+							</xsl:attribute>
+							<xsl:attribute name="tasa">
+								<xsl:value-of select="tasa"/>
+							</xsl:attribute>
+						</Traslado>
+						</xsl:for-each>
+					</Traslados>
+				</xsl:if>
+			</Impuestos>
+			<Especiales>
+				<xsl:if test="Comprobante/inicioCFD/idArchivo">
+					<Comprobante>
+						<xsl:attribute name="idArchivo">
+							<xsl:value-of select="Comprobante/inicioCFD/idArchivo"/>
+						</xsl:attribute>
+						<xsl:attribute name="tipoCFD">
+							<xsl:value-of select="Comprobante/inicioCFD/tipoCFD"/>
+						</xsl:attribute>
+						<xsl:if test="Comprobante/finCFD/numLineas">
+							<xsl:attribute name="numLineas">
+								<xsl:value-of select="Comprobante/finCFD/numLineas"/>
+							</xsl:attribute>
+						</xsl:if>
+					</Comprobante>
+				</xsl:if>
+				<xsl:if test="Comprobante/pagoCFD/observacionesPago">
+					<Pago>
+						<xsl:attribute name="observacionesPago">
+							<xsl:value-of select="Comprobante/pagoCFD/observacionesPago"/>
+						</xsl:attribute>
+					</Pago>
+				</xsl:if>
+				<xsl:if test="Comprobante/receptorCFD/taxId">
+					<Receptor>
+						<xsl:attribute name="taxId">
+							<xsl:value-of select="Comprobante/receptorCFD/taxId"/>
+						</xsl:attribute>
+					</Receptor>
+				</xsl:if>
+				<!-- ########################################################### Addenda La Costeña ##################################################### -->
+				<xsl:if test="Comprobante/encabezadoCostena">
+					<metaAddenda>
+						<mad:holder xmlns:mad="http://www.tralix.com/metadenda/1">
+							<mad:group name="general">
+								<mad:holder>
+									<mad:field name="requestForPaymentDocumentStatus_a">
+										<xsl:attribute name="value">
+											<xsl:value-of select="Comprobante/encabezadoCostena/funcionDocumento"/>
+										</xsl:attribute>
+									</mad:field>
+									<mad:field name="deliveryDate_a">
+										<xsl:attribute name="value">
+											<xsl:value-of select="substring-before(Comprobante/encabezadoCFD/fecha, 'T')"/>
+										</xsl:attribute>
+									</mad:field>
+									<mad:field name="requestForPaymentIdentificationEntityType_a1.1">
+										<xsl:attribute name="value">
+											<xsl:choose>
+												<xsl:when test="Comprobante/inicioCFD/tipoCFD = 'FACTURA'">INVOICE</xsl:when>
+												<xsl:when test="Comprobante/inicioCFD/tipoCFD = 'NOTA DE CRÉDITO'">CREDIT_NOTE</xsl:when>
+												<xsl:when test="Comprobante/inicioCFD/tipoCFD = 'NOTA DE DÉBITO'">DEBIT_NOTE</xsl:when>
+												<xsl:when test="Comprobante/inicioCFD/tipoCFD = 'NOTA DE CARGO'">CREDIT_NOTE</xsl:when>
+												<xsl:when test="Comprobante/inicioCFD/tipoCFD = 'COMPROBANTE DE INGRESO'">HONORARY_RECEIPT</xsl:when>
+											</xsl:choose>
+										</xsl:attribute>
+									</mad:field>
+									<mad:field name="uniqueCreatorIdentificaton_Folio_a.1.2">
+										<xsl:attribute name="value">
+											<xsl:value-of select="Comprobante/encabezadoCFD/folio"/>
+										</xsl:attribute>
+									</mad:field>
+									<mad:field name="uniqueCreatorIdentificaton_Serie_a.1.2">
+										<xsl:attribute name="value">
+											<xsl:value-of select="Comprobante/encabezadoCFD/serie"/>
+										</xsl:attribute>
+									</mad:field>
+									<mad:field name="paymentTermsEvent_a.12">
+										<xsl:attribute name="value">
+											<xsl:value-of select="Comprobante/informacionPagoCostena/terminos"/>
+										</xsl:attribute>
+									</mad:field>
+									<mad:field name="paymentTermsRelationTime_a.12">
+										<xsl:attribute name="value">
+											<xsl:value-of select="Comprobante/informacionPagoCostena/tiempoPago"/>
+										</xsl:attribute>
+									</mad:field>
+									<mad:field name="netPaymentTermsType_a.12.1">
+										<xsl:attribute name="value">
+											<xsl:value-of select="Comprobante/informacionPagoCostena/tipoTerminoPago"/>
+										</xsl:attribute>
+									</mad:field>
+									<mad:field name="timePeriod_a.12.1.1.1" value="DAYS"/>
+									<mad:field name="value_a.12.1.1.1.1">
+										<xsl:attribute name="value">
+											<xsl:value-of select="Comprobante/informacionPagoCostena/diasPago"/>
+										</xsl:attribute>
+									</mad:field>
+									<mad:field name="discountType_a.12.2">
+										<xsl:attribute name="value">
+											<xsl:value-of select="Comprobante/informacionPagoCostena/descuentoPago"/>
+										</xsl:attribute>
+									</mad:field>
+									<mad:field name="percentage_a.12.2.1">
+										<xsl:attribute name="value">
+											<xsl:value-of select="Comprobante/informacionPagoCostena/porcentajeDescuento"/>
+										</xsl:attribute>
+									</mad:field>
+									<mad:field name="referenceIdentification_a.3.1">
+										<xsl:attribute name="value">
+											<xsl:value-of select="Comprobante/encabezadoCostena/noOrdenCompra"/>
+										</xsl:attribute>
+									</mad:field>
+									<mad:field name="referenceDate_a.3.2">
+										<xsl:attribute name="value">
+											<xsl:value-of select="Comprobante/encabezadoCostena/fechaOrdenCompra"/>
+										</xsl:attribute>
+									</mad:field>
+									<mad:field name="referenceIdentification_a.5.1">
+										<xsl:attribute name="value">
+											<xsl:value-of select="Comprobante/encabezadoCostena/noNotaEntrega"/>
+										</xsl:attribute>
+									</mad:field>
+									<mad:field name="referenceDate_a.5.2">
+										<xsl:attribute name="value">
+											<xsl:value-of select="Comprobante/encabezadoCostena/fechaNotaEntrega"/>
+										</xsl:attribute>
+									</mad:field>
+									<mad:group name="camposIterablesGeneral">
+										<mad:holder>
+											<mad:table name="gridInstrucionesEspeciales">
+												<xsl:for-each select="Comprobante/instruccionesEspecialesCostena">
+													<mad:row>
+														<mad:column name="specialInstructionCode_a.2">
+															<xsl:attribute name="value">
+																<xsl:value-of select="codigo"/>
+															</xsl:attribute>
+														</mad:column>
+														<mad:column name="btnVentInfoComp_Text_a.2.1">
+															<mad:holder>
+																<mad:table name="gridInfoComp_a2.1">
+																	<xsl:for-each select="texto">
+																		<mad:row>
+																			<mad:column name="specialInstructionText_a.2.1">
+																				<xsl:attribute name="value">
+																					<xsl:value-of select="text()"/>
+																				</xsl:attribute>
+																			</mad:column>
+																		</mad:row>
+																	</xsl:for-each>
+																</mad:table>
+															</mad:holder>
+														</mad:column>
+													</mad:row>
+												</xsl:for-each>
+											</mad:table>
+											<mad:table name="referenciaAdicionalGrid_a.4">
+												<xsl:for-each select="Comprobante/referenciaAdicionalCostena">
+												<mad:row>
+													<mad:column name="referenceIdentification_a.4.1">
+														<xsl:attribute name="value">
+															<xsl:value-of select="referencia"/>
+														</xsl:attribute>
+													</mad:column>
+													<mad:column name="referenceIdentificationType_a.4.1">
+														<xsl:attribute name="value">
+															<xsl:value-of select="tipo"/>
+														</xsl:attribute>
+													</mad:column>
+												</mad:row>
+												</xsl:for-each>
+											</mad:table>
+											<mad:table name="gridDivisa_a.11.1">
+												<xsl:for-each select="Comprobante/divisasCostena">
+													<mad:row>
+														<mad:column name="currencyISOCode_a.11">
+															<xsl:attribute name="value">
+																<xsl:value-of select="codigo"/>
+															</xsl:attribute>
+														</mad:column>
+														<mad:column name="currencyFunction_a.11.1">
+															<xsl:attribute name="value">
+																<xsl:value-of select="funcion"/>
+															</xsl:attribute>
+														</mad:column>
+														<mad:column name="rateOfChange_a.11.2">
+															<xsl:attribute name="value">
+																<xsl:value-of select="tasaCambio"/>
+															</xsl:attribute>
+														</mad:column>
+													</mad:row>
+												</xsl:for-each>
+											</mad:table>
+											<mad:table name="gridCargosDescuentosGlobales_a.14">
+												<xsl:for-each select="Comprobante/cargosDescuentosCostena">
+													<mad:row>
+														<mad:column name="allowanceChargeType_a.14">
+															<xsl:attribute name="value">
+																<xsl:value-of select="tipo"/>
+															</xsl:attribute>
+														</mad:column>
+														<mad:column name="settlementType_a.14">
+															<xsl:attribute name="value">
+																<xsl:value-of select="tipoEstablecido"/>
+															</xsl:attribute>
+														</mad:column>
+														<mad:column name="sequenceNumber_1.14">
+															<xsl:attribute name="value">
+																<xsl:value-of select="secuenciaCalculo"/>
+															</xsl:attribute>
+														</mad:column>
+														<mad:column name="specialServicesType_a.14.1">
+															<xsl:attribute name="value">
+																<xsl:value-of select="motivoCargoDescuento"/>
+															</xsl:attribute>
+														</mad:column>
+														<mad:column name="base_a.14.2.1">
+															<xsl:attribute name="value">
+																<xsl:value-of select="tipoTasa"/>
+															</xsl:attribute>
+														</mad:column>
+														<mad:column name="percentage_a.14.2.1.1">
+															<xsl:attribute name="value">
+																<xsl:value-of select="porcentaje"/>
+															</xsl:attribute>
+														</mad:column>
+													</mad:row>
+												</xsl:for-each>
+											</mad:table>
+										</mad:holder>
+									</mad:group>
+								</mad:holder>
+							</mad:group>
+							<mad:group name="buyer">
+								<mad:holder>
+									<mad:field name="buyerGln_a.6.1">
+										<xsl:attribute name="value">
+											<xsl:value-of select="Comprobante/compradorCostena/noGLn"/>
+										</xsl:attribute>
+									</mad:field>
+									<mad:field name="buyerText_a.6.2.1.1">
+										<xsl:attribute name="value">
+											<xsl:value-of select="Comprobante/compradorCostena/contacto"/>
+										</xsl:attribute>
+									</mad:field>
+									<mad:field name="shipToGln_a.8.1">
+										<xsl:attribute name="value">
+											<xsl:value-of select="Comprobante/lugarEntregaCostena/noGLn"/>
+										</xsl:attribute>
+									</mad:field>
+									<mad:field name="shipToName_a.8.2.1" >
+										<xsl:attribute name="value">
+											<xsl:value-of select="Comprobante/lugarEntregaCostena/nombre"/>
+										</xsl:attribute>
+									</mad:field>
+									<mad:field name="streetAddressOne_a.8.2.2">
+										<xsl:attribute name="value">
+											<xsl:value-of select="Comprobante/lugarEntregaCostena/domicilio"/>
+										</xsl:attribute>
+									</mad:field>
+									<mad:field name="city_a.8.2.3" >
+										<xsl:attribute name="value">
+											<xsl:value-of select="Comprobante/lugarEntregaCostena/ciudad"/>
+										</xsl:attribute>
+									</mad:field>
+									<mad:field name="postalCode_a.8.2.4">
+										<xsl:attribute name="value">
+											<xsl:value-of select="Comprobante/lugarEntregaCostena/codigoPostal"/>
+										</xsl:attribute>
+									</mad:field>
+								</mad:holder>
+							</mad:group>
+							<mad:group name="seller">
+								<mad:holder>
+									<mad:field name="sellerGln_a.7.1">
+										<xsl:attribute name="value">
+											<xsl:value-of select="Comprobante/vendedorCostena/noGLn"/>
+										</xsl:attribute>
+									</mad:field>
+									<mad:field name="alternatePartyIdentification_a7.2">
+										<xsl:attribute name="value">
+											<xsl:value-of select="Comprobante/vendedorCostena/idAdicional"/>
+										</xsl:attribute>
+									</mad:field>
+									<mad:field name="sellerType_a7.2">
+										<xsl:attribute name="value">
+											<xsl:value-of select="Comprobante/vendedorCostena/tipoId"/>
+										</xsl:attribute>
+									</mad:field>
+									<mad:group name="invoiceCreator_a.9">
+										<mad:holder>
+											<mad:field name="InvoiceCreatorGln_a.9.1">
+												<xsl:attribute name="value">
+													<xsl:value-of select="Comprobante/emisorCostena/noGLn"/>
+												</xsl:attribute>
+											</mad:field>
+											<mad:field name="alternatePartyIdentification_a.9.2">
+												<xsl:attribute name="value">
+													<xsl:value-of select="Comprobante/emisorCostena/idSecundario"/>
+												</xsl:attribute>
+											</mad:field>
+											<mad:field name="alternatePartyIdentificationType_a.9.2">
+												<xsl:attribute name="value">
+													<xsl:value-of select="Comprobante/emisorCostena/tipoIdSecundario"/>
+												</xsl:attribute>
+											</mad:field>
+											<mad:field name="name_a.9.3.1">
+												<xsl:attribute name="value">
+													<xsl:value-of select="Comprobante/emisorCostena/nombre"/>
+												</xsl:attribute>
+											</mad:field>
+											<mad:field name="streetAddressOne_a.9.3.2_calle">
+												<xsl:attribute name="value">
+													<xsl:value-of select="Comprobante/emisorCostena/domicilio"/>
+												</xsl:attribute>
+											</mad:field>
+											<!--<mad:field name="streetAddressOne_a.9.3.2_noExterior" value=""/>
+											<mad:field name="streetAddressOne_a.9.3.2_noInterior" value=""/>
+											<mad:field name="streetAddressOne_a.9.3.2_colonia" value=""/>-->
+											<mad:field name="city_a.9.3.3">
+												<xsl:attribute name="value">
+													<xsl:value-of select="Comprobante/emisorCostena/ciudad"/>
+												</xsl:attribute>
+											</mad:field>
+											<mad:field name="postalCode_a.9.3.4">
+												<xsl:attribute name="value">
+													<xsl:value-of select="Comprobante/emisorCostena/codigoPostal"/>
+												</xsl:attribute>
+											</mad:field>
+										</mad:holder>
+									</mad:group>
+								</mad:holder>
+							</mad:group>
+							<mad:group name="customs">
+								<mad:holder>
+									<mad:table name="gridCustoms">
+										<xsl:for-each select="Comprobante/aduanasCFD">
+											<mad:row>
+												<mad:column name="customsGln_a.10.1">
+													<xsl:attribute name="value">
+														<xsl:value-of select="glnAduana"/>
+													</xsl:attribute>
+												</mad:column>
+												<mad:column name="alternatePartyIdentification_a.10.2">
+													<xsl:attribute name="value">
+														<xsl:value-of select="numeroPedimento"/>
+													</xsl:attribute>
+												</mad:column>
+												<mad:column name="type_a.10.2" value="TN"/>
+												<mad:column name="referenceDate_a.10.3">
+													<xsl:attribute name="value">
+														<xsl:value-of select="fechaAduana"/>
+													</xsl:attribute>
+												</mad:column>
+												<mad:column name="name_a.10.4.1">
+													<xsl:attribute name="value">
+														<xsl:value-of select="aduana"/>
+													</xsl:attribute>
+												</mad:column>
+												<mad:column name="city_a.10.4.2">
+													<xsl:attribute name="value">
+														<xsl:value-of select="ciudadAduana"/>
+													</xsl:attribute>
+												</mad:column>
+											</mad:row>
+										</xsl:for-each>
+									</mad:table>
+								</mad:holder>
+							</mad:group>
+							<mad:group name="totals">
+								<mad:holder>
+									<mad:field name="amount_a.16.1">
+										<xsl:attribute name="value">
+											<xsl:value-of select="Comprobante/encabezadoCostena/totalLineasProductos"/>
+										</xsl:attribute>
+									</mad:field>
+									<mad:group name="camposIterablesTotals">
+										<mad:holder>
+											<mad:table name="gridCargosDescuentosTotales">
+												<xsl:for-each select="Comprobante/cargosDescuentosTotalesCostena">
+													<mad:row>
+														<mad:column name="allowanceOrChargeType_a.17">
+															<xsl:attribute name="value">
+																<xsl:value-of select="indicadorcargoDescuento"/>
+															</xsl:attribute>
+														</mad:column>
+														<mad:column name="specialServicesType_a.17.1">
+															<xsl:attribute name="value">
+																<xsl:value-of select="tipoCargoDescuento"/>
+															</xsl:attribute>
+														</mad:column>
+														<mad:column name="amount_a.17.2">
+															<xsl:attribute name="value">
+																<xsl:value-of select="monto"/>
+															</xsl:attribute>
+														</mad:column>
+													</mad:row>
+												</xsl:for-each>
+											</mad:table>
+											<mad:table name="gridImpuestosTotales">
+												<xsl:for-each select="Comprobante/impuestosTrasladosCFD">
+													<mad:row>
+														<mad:column name="taxType_a.19">
+															<xsl:attribute name="value">
+																<xsl:choose>
+																	<xsl:when test="impuesto = 'IVA'">VAT</xsl:when>
+																	<xsl:when test="impuesto = 'IEPS'">GST</xsl:when>
+																	<xsl:when test="impuesto = 'ISR'">LAC</xsl:when>
+																</xsl:choose>
+															</xsl:attribute>
+														</mad:column>
+														<mad:column name="taxPercentage_a.19.1">
+															<xsl:attribute name="value">
+																<xsl:value-of select="tasa"/>
+															</xsl:attribute>
+														</mad:column>
+														<mad:column name="taxAmount_a.19.2">
+															<xsl:attribute name="value">
+																<xsl:value-of select="importe"/>
+															</xsl:attribute>
+														</mad:column>
+														<mad:column name="taxCategory_a.19.3" value="TRANSFERIDO"/>
+													</mad:row>
+												</xsl:for-each>
+												<xsl:for-each select="Comprobante/impuestosRetenidosCFD">
+													<mad:row>
+														<mad:column name="taxType_a.19">
+															<xsl:attribute name="value">
+																<xsl:choose>
+																	<xsl:when test="impuesto = 'IVA'">VAT</xsl:when>
+																	<xsl:when test="impuesto = 'IEPS'">GST</xsl:when>
+																	<xsl:when test="impuesto = 'ISR'">LAC</xsl:when>
+																</xsl:choose>
+															</xsl:attribute>
+														</mad:column>
+														<mad:column name="taxPercentage_a.19.1" value="0.00"/>
+														<mad:column name="taxAmount_a.19.2">
+															<xsl:attribute name="value">
+																<xsl:value-of select="importe"/>
+															</xsl:attribute>
+														</mad:column>
+														<mad:column name="taxCategory_a.19.3" value="RETENIDO"/>
+													</mad:row>
+												</xsl:for-each>
+											</mad:table>
+										</mad:holder>
+									</mad:group>
+									<mad:field name="amount_a.18.1">
+										<xsl:attribute name="value">
+											<xsl:value-of select="Comprobante/encabezadoCFD/subTotal"/>
+										</xsl:attribute>
+									</mad:field>
+									<mad:field name="payableAmount_a.20.1">
+										<xsl:attribute name="value">
+											<xsl:value-of select="Comprobante/encabezadoCFD/total"/>
+										</xsl:attribute>
+									</mad:field>
+								</mad:holder>
+							</mad:group>
+							<mad:table name="detalle">
+								<xsl:for-each select="Comprobante/conceptosCostena">
+									<xsl:variable name="idConcepto" select="idConcepto"/>
+									<mad:row>
+										<mad:column name="longText_a.15.3.1">
+											<xsl:attribute name="value">
+												<xsl:value-of select="/Comprobante/conceptosCFD[idInterno = $idConcepto]/descripcion"/>
+											</xsl:attribute>
+										</mad:column>
+										<mad:column name="invoicedQuantity_a.15.4">
+											<xsl:attribute name="value">
+												<xsl:value-of select="/Comprobante/conceptosCFD[idInterno = $idConcepto]/cantidad"/>
+											</xsl:attribute>
+										</mad:column>
+										<mad:column name="unitOfMeasure_a.15.4">
+											<xsl:attribute name="value">
+												<xsl:value-of select="/Comprobante/conceptosCFD[idInterno = $idConcepto]/unidadMedia"/>
+											</xsl:attribute>
+										</mad:column>
+										<mad:column name="grossPriceAmount_a.15.6.1">
+											<xsl:attribute name="value">
+												<xsl:value-of select="precioBruto"/>
+											</xsl:attribute>
+										</mad:column>
+										<mad:column name="netPriceAmount_a.15.7">
+											<xsl:attribute name="value">
+												<xsl:value-of select="precioNeto"/>
+											</xsl:attribute>
+										</mad:column>
+										<mad:column name="amount_a.15.15.1.1">
+											<xsl:attribute name="value">
+												<xsl:value-of select="importeBruto"/>
+											</xsl:attribute>
+										</mad:column>
+										<mad:column name="netAmount_a.15.15.2.1">
+											<xsl:attribute name="value">
+												<xsl:value-of select="importeNeto"/>
+											</xsl:attribute>
+										</mad:column>
+										<mad:column name="moreDetail">
+											<mad:holder>
+												<mad:group name="generalDetail">
+													<mad:holder>
+														<mad:field name="gtin_a.15.1.1">
+															<xsl:attribute name="value">
+																<xsl:value-of select="noGtin"/>
+															</xsl:attribute>
+														</mad:field>
+														<mad:field name="language_a.15.3">
+															<xsl:attribute name="value">
+																<xsl:value-of select="lenguajeDescripcion"/>
+															</xsl:attribute>
+														</mad:field>
+														<mad:field name="referenceIdentification_a.15.8.1">
+															<xsl:attribute name="value">
+																<xsl:value-of select="ordenCompra"/>
+															</xsl:attribute>
+														</mad:field>
+														<mad:field name="referenceIdentificationType_a.15.8.1" value="ON"/>
+														<mad:field name="serialShippingContainerCode_a.15.10.1">
+															<xsl:attribute name="value">
+																<xsl:value-of select="codigoLogistica"/>
+															</xsl:attribute>
+														</mad:field>
+														<mad:field name="serialShippingContainerCodeType_a.15.10.1">
+															<xsl:attribute name="value">
+																<xsl:value-of select="tipoCodigoLogistica"/>
+															</xsl:attribute>
+														</mad:field>
+														<mad:group name="palletInformation_a.15.11">
+															<mad:holder>
+																<mad:field name="palletQuantity_a.15.11.1">
+																	<xsl:attribute name="value">
+																		<xsl:value-of select="/Comprobante/empaquetadoConceptosCostena[idConcepto = $idConcepto]/cantidadPaquetes"/>
+																	</xsl:attribute>
+																</mad:field>
+																<mad:field name="description_a.15.11.2">
+																	<xsl:attribute name="value">
+																		<xsl:value-of select="/Comprobante/empaquetadoConceptosCostena[idConcepto = $idConcepto]/descripcion"/>
+																	</xsl:attribute>
+																</mad:field>
+																<mad:field name="desciptionType_a.15.11.2">
+																	<xsl:attribute name="value">
+																		<xsl:value-of select="/Comprobante/empaquetadoConceptosCostena[idConcepto = $idConcepto]/tipoPaquete"/>
+																	</xsl:attribute>
+																</mad:field>
+																<mad:field name="methodOfPayment_a.15.11.3.1">
+																	<xsl:attribute name="value">
+																		<xsl:value-of select="/Comprobante/empaquetadoConceptosCostena[idConcepto = $idConcepto]/pagoTransporte"/>
+																	</xsl:attribute>
+																</mad:field>
+															</mad:holder>
+														</mad:group>
+														<mad:group name="camposIterablesGeneralDetail">
+															<mad:holder>
+																<mad:table name="gridTipoIidentificacionAdicional">
+																	<xsl:for-each select="/Comprobante/idAlternoConceptosCostena[idConcepto = $idConcepto]">
+																		<mad:row>
+																			<mad:column
+																				name="alternateTradeItemIdentification_a.15.2">
+																				<xsl:attribute name="value">
+																					<xsl:value-of select="idAlterno"/>
+																				</xsl:attribute>
+																			</mad:column>
+																			<mad:column name="type_a.15.2">
+																				<xsl:attribute name="value">
+																					<xsl:value-of select="tipoIdAlterno"/>
+																				</xsl:attribute>
+																			</mad:column>
+																		</mad:row>
+																	</xsl:for-each>
+																</mad:table>
+																<mad:table name="gridCantidadAdicional">
+																	<mad:row>
+																		<mad:column name="aditionalQuantity_a.15.5">
+																			<xsl:attribute name="value">
+																				<xsl:value-of select="cantidadAdicional"/>
+																			</xsl:attribute>
+																		</mad:column>
+																		<mad:column name="quantityType_a.15.5">
+																			<xsl:attribute name="value">
+																				<xsl:value-of select="tipoCantidadAdicional"/>
+																			</xsl:attribute>
+																		</mad:column>
+																	</mad:row>
+																</mad:table>
+																<mad:table name="gridNoLoteFechaProd">
+																	<mad:row>
+																		<mad:column name="lotNumber_a.15.12.1">
+																			<xsl:attribute name="value">
+																				<xsl:value-of select="noLote"/>
+																			</xsl:attribute>
+																		</mad:column>
+																		<mad:column name="productionDate_a.15.12.1">
+																			<xsl:attribute name="value">
+																				<xsl:value-of select="fechaProduccionLote"/>
+																			</xsl:attribute>
+																		</mad:column>
+																	</mad:row>
+																</mad:table>
+																<mad:table name="gridCargosDescuentosGlobalesLineaArticulo">
+																	<xsl:for-each select="/Comprobante/cargosDescuentoConceptosCostena[idConcepto = $idConcepto]">
+																		<mad:row>
+																			<mad:column name="allowanceChargeType_a.15.13">
+																				<xsl:attribute name="value">
+																					<xsl:value-of select="indicadorCargoDescuento"/>
+																				</xsl:attribute>
+																			</mad:column>
+																			<mad:column name="settlementType_a.15.13">
+																				<xsl:attribute name="value">
+																					<xsl:value-of select="imputacion"/>
+																				</xsl:attribute>
+																			</mad:column>
+																			<mad:column name="sequenceNumber_a.15.13">
+																				<xsl:attribute name="value">
+																					<xsl:value-of select="secuenciaCalculo"/>
+																				</xsl:attribute>
+																			</mad:column>
+																			<mad:column name="specialServicesType_a.15.13.1">
+																				<xsl:attribute name="value">
+																					<xsl:value-of select="conceptoCargoDescuento"/>
+																				</xsl:attribute>
+																			</mad:column>
+																			<mad:column name="percentagePerUnit_a.15.13.2.1">
+																				<xsl:attribute name="value">
+																					<xsl:value-of select="porcentaje"/>
+																				</xsl:attribute>
+																			</mad:column>
+																			<mad:column name="amountPerUnit_a.15.13.2.2.1">
+																				<xsl:attribute name="value">
+																					<xsl:value-of select="importe"/>
+																				</xsl:attribute>
+																			</mad:column>
+																		</mad:row>
+																	</xsl:for-each>
+																</mad:table>
+															</mad:holder>
+														</mad:group>
+													</mad:holder>
+												</mad:group>
+												<mad:group name="customsDetail">
+													<mad:holder>
+														<mad:table name="gridCustomDetail">
+															<xsl:for-each select="/Comprobante/aduanasCFD[idProducto = $idConcepto]">
+																<mad:row>
+																	<mad:column name="glnAduana_a.15.9.1">
+																		<xsl:attribute name="value">
+																			<xsl:value-of select="glnAduana"/>
+																		</xsl:attribute>
+																	</mad:column>
+																	<mad:column name="alternatePartyIdentification_a.15.9.2">
+																		<xsl:attribute name="value">
+																			<xsl:value-of select="numeroPedimento"/>
+																		</xsl:attribute>
+																	</mad:column>
+																	<mad:column name="alternatePartyIdentificationType_a.15.9.2"
+																		value="TN"/>
+																	<mad:column name="referenceDate_a.15.9.3">
+																		<xsl:attribute name="value">
+																			<xsl:value-of select="fechaAduana"/>
+																		</xsl:attribute>
+																	</mad:column>
+																	<mad:column name="name_a.15.9.4.1">
+																		<xsl:attribute name="value">
+																			<xsl:value-of select="aduana"/>
+																		</xsl:attribute>
+																	</mad:column>
+																</mad:row>
+															</xsl:for-each>
+														</mad:table>
+													</mad:holder>
+												</mad:group>
+												<mad:group name="taxDetail">
+													<mad:holder>
+														<mad:table name="gridTaxes">
+															<xsl:for-each select="/Comprobante/impuestosConceptosCostena[idConcepto = $idConcepto]">
+																<mad:row>
+																	<mad:column name="taxTypeDescription_a.15.14.1">
+																		<xsl:attribute name="value">
+																			<xsl:value-of select="impuesto"/>
+																		</xsl:attribute>
+																	</mad:column>
+																	<mad:column name="referenceNumber_a.15.14.2">
+																		<xsl:attribute name="value">
+																			<xsl:value-of select="noReferencia"/>
+																		</xsl:attribute>
+																	</mad:column>
+																	<mad:column name="taxPercentage_a.15.14.3.1">
+																		<xsl:attribute name="value">
+																			<xsl:value-of select="tasa"/>
+																		</xsl:attribute>
+																	</mad:column>
+																	<mad:column name="taxAmount_a.15.14.3.2">
+																		<xsl:attribute name="value">
+																			<xsl:value-of select="importe"/>
+																		</xsl:attribute>
+																	</mad:column>
+																	<mad:column name="taxCategory_a.15.14.4">
+																		<xsl:attribute name="value">
+																			<xsl:value-of select="calificador"/>
+																		</xsl:attribute>
+																	</mad:column>
+																</mad:row>
+															</xsl:for-each>
+														</mad:table>
+													</mad:holder>
+												</mad:group>
+											</mad:holder>
+										</mad:column>
+									</mad:row>
+								</xsl:for-each>
+							</mad:table>
+						</mad:holder>
+					</metaAddenda>
+				</xsl:if>
+				<!-- ########################################################### Addenda La Costeña ##################################################### -->				
+			</Especiales>
+			<xsl:if test="Comprobante/encabezadoCFD/moneda != ''">
+			<Moneda>
+				<xsl:choose>
+					<xsl:when test="Comprobante/encabezadoCFD/moneda = 'MXN' or Comprobante/encabezadoCFD/moneda = 'MXP'">
+						<xsl:attribute name="tipo">
+							<xsl:value-of select="Comprobante/encabezadoCFD/moneda"/>
+						</xsl:attribute>
+						<xsl:attribute name="cambio">1.0000</xsl:attribute>
+					</xsl:when>
+					<xsl:otherwise>
+						<xsl:attribute name="tipo">
+							<xsl:value-of select="Comprobante/encabezadoCFD/moneda"/>
+						</xsl:attribute>
+						<xsl:attribute name="cambio">
+							<xsl:value-of select="Comprobante/encabezadoCFD/tipoCambio"/>
+						</xsl:attribute>
+					</xsl:otherwise>
+				</xsl:choose>
+			</Moneda>
+			</xsl:if>
+		</a:Comprobante>
+	</xsl:template>
+</xsl:stylesheet>

@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet xmlns:mad="http://www.tralix.com/metadenda/1"
+    xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:tr="http://www.tralix.com/cfd/2"
+    version="1.0">
+    <xsl:output omit-xml-declaration="yes" encoding="UTF-8"/>
+    <xsl:template match="/tr:Comprobante/tr:Especiales/tr:metaAddenda/mad:holder">
+        <!--header factura-->
+        <xsl:element name="factura">
+            <xsl:if test="mad:group[@name='RASSINIencabezado']/mad:field/@TipoDocumento">
+                <xsl:attribute name="tipoDocumento">
+                    <xsl:value-of
+                        select="mad:group[@name='RASSINIencabezado']/mad:field/@TipoDocumento"/>
+                </xsl:attribute>
+            </xsl:if>
+            <xsl:if test="mad:group[@name='RASSINIencabezado']/mad:field/@TipoDocumentoFiscal">
+                <xsl:attribute name="TipoDocumentoFiscal">
+                    <xsl:value-of
+                        select="mad:group[@name='RASSINIencabezado']/mad:field/@TipoDocumentoFiscal"
+                    />
+                </xsl:attribute>
+            </xsl:if>
+            <xsl:attribute name="version">
+                <xsl:value-of select="'1.0'"/>
+            </xsl:attribute>
+            <xsl:if test="mad:group[@name='RASSINIencabezado']/mad:field/@Serie">
+                <xsl:attribute name="serie">
+                    <xsl:value-of select="mad:group[@name='RASSINIencabezado']/mad:field/@Serie"/>
+                </xsl:attribute>
+            </xsl:if>
+            <xsl:if test="mad:group[@name='RASSINIencabezado']/mad:field/@Folio">
+                <xsl:attribute name="folioFiscal">
+                    <xsl:value-of select="mad:group[@name='RASSINIencabezado']/mad:field/@Folio"/>
+                </xsl:attribute>
+            </xsl:if>
+            <xsl:if test="mad:group[@name='RASSINIencabezado']/mad:field/@Fecha">
+                <xsl:attribute name="fecha">
+                    <xsl:value-of select="mad:group[@name='RASSINIencabezado']/mad:field/@Fecha"/>
+                </xsl:attribute>
+            </xsl:if>
+            <xsl:if test="mad:group[@name='RASSINIencabezado']/mad:field/@Subtotal">
+                <xsl:attribute name="subtotal">
+                    <xsl:value-of select="mad:group[@name='RASSINIencabezado']/mad:field/@Subtotal"
+                    />
+                </xsl:attribute>
+            </xsl:if>
+            <xsl:if test="mad:group[@name='RASSINIencabezado']/mad:field/@RetencionISR">
+                <xsl:attribute name="retenciondeisr">
+                    <xsl:value-of
+                        select="mad:group[@name='RASSINIencabezado']/mad:field/@RetencionISR"/>
+                </xsl:attribute>
+            </xsl:if>
+            <xsl:if test="mad:group[@name='RASSINIencabezado']/mad:field/@IVA">
+                <xsl:attribute name="IVA">
+                    <xsl:value-of select="mad:group[@name='RASSINIencabezado']/mad:field/@IVA"/>
+                </xsl:attribute>
+            </xsl:if>
+            <xsl:if test="mad:group[@name='RASSINIencabezado']/mad:field/@RetencionIVA">
+                <xsl:attribute name="retenciondeiva">
+                    <xsl:value-of
+                        select="mad:group[@name='RASSINIencabezado']/mad:field/@RetencionIVA"/>
+                </xsl:attribute>
+            </xsl:if>
+            <xsl:if test="mad:group[@name='RASSINIencabezado']/mad:field/@Total">
+                <xsl:attribute name="Total">
+                    <xsl:value-of select="mad:group[@name='RASSINIencabezado']/mad:field/@Total"/>
+                </xsl:attribute>
+            </xsl:if>
+            <xsl:if test="mad:group[@name='RASSINIencabezado']/mad:field/@ReferenciaProveedor">
+                <xsl:attribute name="referenciaProveedor">
+                    <xsl:value-of
+                        select="mad:group[@name='RASSINIencabezado']/mad:field/@ReferenciaProveedor"
+                    />
+                </xsl:attribute>
+            </xsl:if>
+            <xsl:if test="mad:group[@name='RASSINIencabezado']/mad:field/@OrdenCompra">
+                <xsl:attribute name="ordendecompra">
+                    <xsl:value-of
+                        select="mad:group[@name='RASSINIencabezado']/mad:field/@OrdenCompra"/>
+                </xsl:attribute>
+            </xsl:if>
+            <!--Contacto-->
+            <xsl:if test="mad:group[@name='RASSINIencabezado']/mad:field/@CorreoContacto">
+                <xsl:element name="contacto">
+                    <xsl:attribute name="correo">
+                        <xsl:value-of
+                            select="mad:group[@name='RASSINIencabezado']/mad:field/@CorreoContacto"
+                        />
+                    </xsl:attribute>
+                </xsl:element>
+            </xsl:if>
+            <!--Cancelación-->
+            <xsl:if test="mad:group[@name='RASSINIencabezado']/mad:field/@Cancela">
+                <xsl:element name="Cancelacion">
+                    <xsl:attribute name="cancela">
+                        <xsl:value-of
+                            select="mad:group[@name='RASSINIencabezado']/mad:field/@Cancela"/>
+                    </xsl:attribute>
+                    <xsl:attribute name="sustituye">
+                        <xsl:value-of
+                            select="mad:group[@name='RASSINIencabezado']/mad:field/@Sustituye"/>
+                    </xsl:attribute>
+                </xsl:element>
+            </xsl:if>
+            <!--moneda-->
+            <xsl:if test="mad:group[@name='RASSINIencabezado']/mad:field/@TipoMoneda">
+                <xsl:element name="moneda">
+                    <xsl:attribute name="tipomoneda">
+                        <xsl:value-of
+                            select="mad:group[@name='RASSINIencabezado']/mad:field/@TipoMoneda"/>
+                    </xsl:attribute>
+                    <xsl:attribute name="tipocambio">
+                        <xsl:value-of
+                            select="mad:group[@name='RASSINIencabezado']/mad:field/@TipoCambio"/>
+                    </xsl:attribute>
+                </xsl:element>
+            </xsl:if>
+            <!--proveedor-->
+            <xsl:if test="mad:group[@name='RASSINIencabezado']/mad:field/@CodigoProveedor">
+                <xsl:element name="proveedor">
+                    <xsl:attribute name="codigo">
+                        <xsl:value-of
+                            select="mad:group[@name='RASSINIencabezado']/mad:field/@CodigoProveedor"
+                        />
+                    </xsl:attribute>
+                    <xsl:attribute name="nombre">
+                        <xsl:value-of
+                            select="mad:group[@name='RASSINIencabezado']/mad:field/@NombreProveedor"
+                        />
+                    </xsl:attribute>
+                </xsl:element>
+            </xsl:if>
+            <!--destino-->
+            <xsl:if test="mad:group[@name='RASSINIencabezado']/mad:field/@CodigoDestino">
+                <xsl:element name="destino">
+                    <xsl:attribute name="codigo">
+                        <xsl:value-of
+                            select="mad:group[@name='RASSINIencabezado']/mad:field/@CodigoDestino"/>
+                    </xsl:attribute>
+                    <xsl:attribute name="nombre">
+                        <xsl:value-of
+                            select="mad:group[@name='RASSINIencabezado']/mad:field/@NombreDestino"/>
+                    </xsl:attribute>
+                </xsl:element>
+            </xsl:if>
+            <!--notas-->
+            <xsl:if test="mad:group[@name='RASSINIencabezado']/mad:field/@Nota">
+                <xsl:element name="Nota">
+                    <xsl:value-of select="mad:group[@name='RASSINIencabezado']/mad:field/@Nota"/>
+                </xsl:element>
+            </xsl:if>
+            <!--conceptos-->
+            <xsl:element name="Articulos">
+                <xsl:for-each select="mad:group[@name='RASSINIconcepto']/mad:field">
+                    <xsl:element name="articulo">
+                        <xsl:attribute name="numero">
+                            <xsl:value-of select="@Numero"/>
+                        </xsl:attribute>
+                        <xsl:attribute name="cantidad">
+                            <xsl:value-of select="@Cantidad"/>
+                        </xsl:attribute>
+                        <xsl:attribute name="unidadDeMedida">
+                            <xsl:value-of select="@UnidadMedida"/>
+                        </xsl:attribute>
+                        <xsl:attribute name="precioUnitario">
+                            <xsl:value-of select="@PrecioUnitario"/>
+                        </xsl:attribute>
+                        <xsl:attribute name="montoDeLinea">
+                            <xsl:value-of select="@MontoLinea"/>
+                        </xsl:attribute>
+                    </xsl:element>
+
+                </xsl:for-each>
+            </xsl:element>
+        </xsl:element>
+    </xsl:template>
+</xsl:stylesheet>

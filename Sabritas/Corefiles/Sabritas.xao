@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet
+    xmlns:mad="http://www.tralix.com/metadenda/1"    
+    xmlns:xsl="http://www.w3.org/1999/XSL/Transform" 
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:tr="http://www.tralix.com/cfd/33"
+    version="1.0">
+
+    <xsl:output omit-xml-declaration="yes" encoding="UTF-8" indent="yes"/>
+    
+    <!-- TEMPLATE -->
+    <xsl:template match="/*[local-name()='Comprobante']">
+        <!-- RequestCFD -->
+        <RequestCFD>
+            <xsl:attribute name="tipo">
+                <xsl:text>AddendaPCO</xsl:text>
+            </xsl:attribute>
+            <xsl:attribute name="version">
+                <xsl:text>2.0</xsl:text>
+            </xsl:attribute>
+            <xsl:if test="*[local-name()='Especiales']/*[local-name()='Addenda']/*[local-name()='RequestCFD']/@idPedido">
+                <xsl:attribute name="idPedido">
+                    <xsl:value-of select="*[local-name()='Especiales']/*[local-name()='Addenda']/*[local-name()='RequestCFD']/@idPedido"/>
+                </xsl:attribute>
+            </xsl:if>
+            <!-- Documento -->
+            <Documento>
+                <xsl:attribute name="folioUUID">
+                    <xsl:value-of select="*[local-name()='TimbreFiscalDigital']/@UUID"/>
+                </xsl:attribute>
+                <xsl:if test="*[local-name()='Especiales']/*[local-name()='Addenda']/*[local-name()='RequestCFD']/*[local-name()='Documento']/@tipoDoc">
+                    <xsl:attribute name="tipoDoc">
+                        <xsl:value-of
+                            select="*[local-name()='Especiales']/*[local-name()='Addenda']/*[local-name()='RequestCFD']/*[local-name()='Documento']/@tipoDoc"/>
+                    </xsl:attribute>
+                </xsl:if>
+            </Documento>
+            <!-- Proveedor -->
+            <Proveedor>
+                <xsl:if test="*[local-name()='Especiales']/*[local-name()='Addenda']/*[local-name()='RequestCFD']/*[local-name()='Proveedor']/@idProveedor">
+                    <xsl:attribute name="idProveedor">
+                        <xsl:value-of
+                            select="*[local-name()='Especiales']/*[local-name()='Addenda']/*[local-name()='RequestCFD']/*[local-name()='Proveedor']/@idProveedor"
+                        />
+                    </xsl:attribute>
+                </xsl:if>
+            </Proveedor>
+            <!-- Recepciones -->
+            <Recepciones>
+                <Recepcion>
+                    <xsl:if
+                        test="*[local-name()='Especiales']/*[local-name()='Addenda']/*[local-name()='RequestCFD']/*[local-name()='Recepciones']/*[local-name()='Recepcion']/@idRecepcion">
+                        <xsl:attribute name="idRecepcion">
+                            <xsl:value-of
+                                select="*[local-name()='Especiales']/*[local-name()='Addenda']/*[local-name()='RequestCFD']/*[local-name()='Recepciones']/*[local-name()='Recepcion']/@idRecepcion"
+                            />
+                        </xsl:attribute>
+                    </xsl:if>
+                    <xsl:for-each
+                        select="*[local-name()='Especiales']/*[local-name()='Addenda']/*[local-name()='RequestCFD']/*[local-name()='Recepciones']/*[local-name()='Recepcion']/*[local-name()='Concepto']">
+                        <Concepto>
+                            <xsl:attribute name="cantidad">
+                                <xsl:value-of select="@cantidad"/>
+                            </xsl:attribute>
+                            <xsl:attribute name="unidad">
+                                <xsl:value-of select="@unidad"/>
+                            </xsl:attribute>
+                            <xsl:attribute name="descripcion">
+                                <xsl:value-of select="@descripcion"/>
+                            </xsl:attribute>
+                            <xsl:attribute name="valorUnitario">
+                                <xsl:value-of select="format-number(@valorUnitario, '0.00')"/>
+                            </xsl:attribute>
+                            <xsl:attribute name="importe">
+                                <xsl:value-of select="format-number(@importe, '0.00')"/>
+                            </xsl:attribute>
+                        </Concepto>
+                    </xsl:for-each>
+                </Recepcion>
+            </Recepciones>
+        </RequestCFD>
+    </xsl:template>
+</xsl:stylesheet>

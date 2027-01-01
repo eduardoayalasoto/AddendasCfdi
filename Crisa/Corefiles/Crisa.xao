@@ -1,0 +1,628 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet xmlns:mad="http://www.tralix.com/metadenda/1"
+    xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:tr="http://www.tralix.com/cfd/2"
+    version="1.0">
+    <xsl:output omit-xml-declaration="yes" encoding="UTF-8"/>
+    <xsl:template match="/tr:Comprobante/tr:Especiales/tr:metaAddenda/mad:holder">
+        <!-- REQUESTFORPAYMENT -->
+        <xsl:element name="requestForPayment">
+            <xsl:attribute name="type">SimpleInvoiceType</xsl:attribute>
+            <xsl:attribute name="contentVersion">1.3.1</xsl:attribute>
+            <xsl:attribute name="documentStructureVersion">AMC7.1</xsl:attribute>
+            <xsl:if
+                test="mad:group[@name = 'general']/tr:RequestForPayment/@RequestForPaymentdocumentStatus">
+                <xsl:attribute name="documentStatus">
+                    <xsl:value-of
+                        select="mad:group[@name = 'general']/tr:RequestForPayment/@RequestForPaymentdocumentStatus"
+                    />
+                </xsl:attribute>
+            </xsl:if>
+            <xsl:if
+                test="mad:group[@name = 'general']/tr:RequestForPayment/@RequestForPaymentDeliveryDate">
+                <xsl:attribute name="DeliveryDate">
+                    <xsl:value-of
+                        select="mad:group[@name = 'general']/tr:RequestForPayment/@RequestForPaymentDeliveryDate"
+                    />
+                </xsl:attribute>
+            </xsl:if>
+            <!--requestForPaymentIdentification-->
+            <xsl:element name="requestForPaymentIdentification">
+                <xsl:if
+                    test="mad:group[@name = 'general']/tr:requestForPaymentIdentification/@requestForPaymentIdentificationentityType">
+                    <xsl:element name="entityType">
+                        <xsl:value-of
+                            select="mad:group[@name = 'general']/tr:requestForPaymentIdentification/@requestForPaymentIdentificationentityType"
+                        />
+                    </xsl:element>
+                </xsl:if>
+                <xsl:if
+                    test="mad:group[@name = 'general']/tr:requestForPaymentIdentification/@requestForPaymentIdentificationuniqueCreatorIdentification">
+                    <xsl:element name="uniqueCreatorIdentification">
+                        <xsl:value-of
+                            select="mad:group[@name = 'general']/tr:requestForPaymentIdentification/@requestForPaymentIdentificationuniqueCreatorIdentification"
+                        />
+                    </xsl:element>
+                </xsl:if>
+            </xsl:element>
+            <!--specialInstruction-->
+            <xsl:element name="specialInstruction">
+                <xsl:if
+                    test="mad:group[@name = 'general']/tr:specialInstruction/@specialInstructioncode">
+                    <xsl:attribute name="code">
+                        <xsl:value-of
+                            select="mad:group[@name = 'general']/tr:specialInstruction/@specialInstructioncode"
+                        />
+                    </xsl:attribute>
+                </xsl:if>
+                <xsl:if
+                    test="mad:group[@name = 'general']/tr:specialInstruction/@specialInstructiontext">
+                    <xsl:element name="text">
+                        <xsl:value-of
+                            select="mad:group[@name = 'general']/tr:specialInstruction/@specialInstructiontext"
+                        />
+                    </xsl:element>
+                </xsl:if>
+            </xsl:element>
+            <!--orderIdentification-->
+            <xsl:element name="orderIdentification">
+                <xsl:if
+                    test="mad:group[@name = 'general']/tr:orderIdentification/@orderIdentificationreferenceIdentification">
+                    <xsl:element name="referenceIdentification">
+                        <xsl:attribute name="type">
+                            <xsl:value-of
+                                select="mad:group[@name = 'general']/tr:orderIdentification/@orderIdentificationtype"
+                            />
+                        </xsl:attribute>
+                        <xsl:value-of
+                            select="mad:group[@name = 'general']/tr:orderIdentification/@orderIdentificationreferenceIdentification"
+                        />
+                    </xsl:element>
+                </xsl:if>
+                <xsl:if
+                    test="mad:group[@name = 'general']/tr:orderIdentification/@orderIdentificationReferenceDate">
+                    <xsl:element name="ReferenceDate">
+                        <xsl:value-of
+                            select="mad:group[@name = 'general']/tr:orderIdentification/@orderIdentificationReferenceDate"
+                        />
+                    </xsl:element>
+                </xsl:if>
+            </xsl:element>
+            <!--AdditionalInformation-->
+            <xsl:element name="AdditionalInformation">
+                <xsl:if
+                    test="mad:group[@name = 'general']/tr:AdditionalInformation/@AdditionalInformationreferenceIdentification">
+                    <xsl:element name="referenceIdentification">
+                        <xsl:attribute name="type">
+                            <xsl:value-of
+                                select="mad:group[@name = 'general']/tr:AdditionalInformation/@AdditionalInformationtype"
+                            />
+                        </xsl:attribute>
+                        <xsl:value-of
+                            select="mad:group[@name = 'general']/tr:AdditionalInformation/@AdditionalInformationreferenceIdentification"
+                        />
+                    </xsl:element>
+                </xsl:if>
+            </xsl:element>
+            <!--DeliveryNote-->
+            <xsl:element name="DeliveryNote">
+                <xsl:if
+                    test="mad:group[@name = 'general']/tr:DeliveryNote/@DeliveryNotereferenceIdentification">
+                    <xsl:element name="referenceIdentification">
+                        <xsl:value-of
+                            select="mad:group[@name = 'general']/tr:DeliveryNote/@DeliveryNotereferenceIdentification"
+                        />
+                    </xsl:element>
+                </xsl:if>
+                <xsl:if
+                    test="mad:group[@name = 'general']/tr:DeliveryNote/@DeliveryNoteReferenceDate">
+                    <xsl:element name="ReferenceDate">
+                        <xsl:value-of
+                            select="mad:group[@name = 'general']/tr:DeliveryNote/@DeliveryNoteReferenceDate"
+                        />
+                    </xsl:element>
+                </xsl:if>
+            </xsl:element>
+            <!--buyer-->
+            <xsl:element name="buyer">
+                <xsl:if test="mad:group[@name = 'general']/tr:buyer/@buyergln">
+                    <xsl:element name="gln">
+                        <xsl:value-of select="mad:group[@name = 'general']/tr:buyer/@buyergln"/>
+                    </xsl:element>
+                </xsl:if>
+                <xsl:if test="mad:group[@name = 'general']/tr:buyer/@buyercontactInformation">
+                    <xsl:element name="contactInformation">
+                        <xsl:element name="personOrDepartmentName">
+                            <xsl:element name="text">
+                                <xsl:value-of
+                                    select="mad:group[@name = 'general']/tr:buyer/@buyercontactInformation"
+                                />
+                            </xsl:element>
+                        </xsl:element>
+                    </xsl:element>
+                </xsl:if>
+            </xsl:element>
+            <!--seller-->
+            <xsl:element name="seller">
+                <xsl:if test="mad:group[@name = 'general']/tr:seller/@sellergln">
+                    <xsl:element name="gln">
+                        <xsl:value-of select="mad:group[@name = 'general']/tr:seller/@sellergln"/>
+                    </xsl:element>
+                </xsl:if>
+                <xsl:if
+                    test="mad:group[@name = 'general']/tr:seller/@selleralternatePartyIdentification">
+                    <xsl:element name="alternatePartyIdentification">
+                        <xsl:if test="mad:group[@name = 'general']/tr:seller/@sellertype">
+                            <xsl:attribute name="type">
+                                <xsl:value-of
+                                    select="mad:group[@name = 'general']/tr:seller/@sellertype"/>
+                            </xsl:attribute>
+                        </xsl:if>
+                        <xsl:value-of
+                            select="mad:group[@name = 'general']/tr:seller/@selleralternatePartyIdentification"
+                        />
+                    </xsl:element>
+                </xsl:if>
+            </xsl:element>
+            <!--shipTo-->
+            <xsl:element name="shipTo">
+                <xsl:if test="mad:group[@name = 'general']/tr:shipTo/@shipTogln">
+                    <xsl:element name="gln">
+                        <xsl:value-of select="mad:group[@name = 'general']/tr:shipTo/@shipTogln"/>
+                    </xsl:element>
+                </xsl:if>
+                <xsl:if test="mad:group[@name = 'general']/tr:shipTo/@shipToname">
+                    <xsl:element name="nameAndAddress">
+                        <xsl:if test="mad:group[@name = 'general']/tr:shipTo/@shipToname">
+                            <xsl:element name="name">
+                                <xsl:value-of
+                                    select="mad:group[@name = 'general']/tr:shipTo/@shipToname"/>
+                            </xsl:element>
+                        </xsl:if>
+                        <xsl:if
+                            test="mad:group[@name = 'general']/tr:shipTo/@shipTostreetAddressOne">
+                            <xsl:element name="streetAddressOne">
+                                <xsl:value-of
+                                    select="mad:group[@name = 'general']/tr:shipTo/@shipTostreetAddressOne"
+                                />
+                            </xsl:element>
+                        </xsl:if>
+                        <xsl:if test="mad:group[@name = 'general']/tr:shipTo/@shipTocity">
+                            <xsl:element name="city">
+                                <xsl:value-of
+                                    select="mad:group[@name = 'general']/tr:shipTo/@shipTocity"/>
+                            </xsl:element>
+                        </xsl:if>
+                        <xsl:if test="mad:group[@name = 'general']/tr:shipTo/@shipTopostalCode">
+                            <xsl:element name="postalCode">
+                                <xsl:value-of
+                                    select="mad:group[@name = 'general']/tr:shipTo/@shipTopostalCode"
+                                />
+                            </xsl:element>
+                        </xsl:if>
+                    </xsl:element>
+                </xsl:if>
+            </xsl:element>
+            <!--shipTo-->
+            <xsl:element name="InvoiceCreator">
+                <xsl:if test="mad:group[@name = 'general']/tr:InvoiceCreator/@InvoiceCreatorgln">
+                    <xsl:element name="gln">
+                        <xsl:value-of
+                            select="mad:group[@name = 'general']/tr:InvoiceCreator/@InvoiceCreatorgln"
+                        />
+                    </xsl:element>
+                </xsl:if>
+                <xsl:if
+                    test="mad:group[@name = 'general']/tr:InvoiceCreator/@InvoiceCreatoralternatePartyIdentification">
+                    <xsl:element name="alternatePartyIdentification">
+                        <xsl:if
+                            test="mad:group[@name = 'general']/tr:InvoiceCreator/@InvoiceCreatortype">
+                            <xsl:attribute name="type">
+                                <xsl:value-of
+                                    select="mad:group[@name = 'general']/tr:InvoiceCreator/@InvoiceCreatortype"
+                                />
+                            </xsl:attribute>
+                        </xsl:if>
+                        <xsl:value-of
+                            select="mad:group[@name = 'general']/tr:InvoiceCreator/@InvoiceCreatoralternatePartyIdentification"
+                        />
+                    </xsl:element>
+                </xsl:if>
+                <xsl:if test="mad:group[@name = 'general']/tr:InvoiceCreator/@InvoiceCreatorname">
+                    <xsl:element name="nameAndAddress">
+                        <xsl:if
+                            test="mad:group[@name = 'general']/tr:InvoiceCreator/@InvoiceCreatorname">
+                            <xsl:element name="name">
+                                <xsl:value-of
+                                    select="mad:group[@name = 'general']/tr:InvoiceCreator/@InvoiceCreatorname"
+                                />
+                            </xsl:element>
+                        </xsl:if>
+                        <xsl:if
+                            test="mad:group[@name = 'general']/tr:InvoiceCreator/@InvoiceCreatorstreetAddressOne">
+                            <xsl:element name="streetAddressOne">
+                                <xsl:value-of
+                                    select="mad:group[@name = 'general']/tr:InvoiceCreator/@InvoiceCreatorstreetAddressOne"
+                                />
+                            </xsl:element>
+                        </xsl:if>
+                        <xsl:if
+                            test="mad:group[@name = 'general']/tr:InvoiceCreator/@InvoiceCreatorcity">
+                            <xsl:element name="city">
+                                <xsl:value-of
+                                    select="mad:group[@name = 'general']/tr:InvoiceCreator/@InvoiceCreatorcity"
+                                />
+                            </xsl:element>
+                        </xsl:if>
+                        <xsl:if
+                            test="mad:group[@name = 'general']/tr:InvoiceCreator/@InvoiceCreatorpostalCode">
+                            <xsl:element name="postalCode">
+                                <xsl:value-of
+                                    select="mad:group[@name = 'general']/tr:InvoiceCreator/@InvoiceCreatorpostalCode"
+                                />
+                            </xsl:element>
+                        </xsl:if>
+                    </xsl:element>
+                </xsl:if>
+            </xsl:element>
+            <!--Customs-->
+            <xsl:element name="Customs">
+                <xsl:if test="mad:group[@name = 'general']/tr:Customs/@Customsgln">
+                    <xsl:element name="gln">
+                        <xsl:value-of select="mad:group[@name = 'general']/tr:Customs/@Customsgln"/>
+                    </xsl:element>
+                </xsl:if>
+                <xsl:if
+                    test="mad:group[@name = 'general']/tr:Customs/@CustomsalternatePartyIdentification">
+                    <xsl:element name="alternatePartyIdentification">
+                        <xsl:attribute name="type">
+                            <xsl:value-of
+                                select="mad:group[@name = 'general']/tr:Customs/@Customstype"/>
+                        </xsl:attribute>
+                        <xsl:value-of
+                            select="mad:group[@name = 'general']/tr:Customs/@CustomsalternatePartyIdentification"
+                        />
+                    </xsl:element>
+                </xsl:if>
+                <xsl:if test="mad:group[@name = 'general']/tr:Customs/@CustomsReferenceDate">
+                    <xsl:element name="ReferenceDate">
+                        <xsl:value-of
+                            select="mad:group[@name = 'general']/tr:Customs/@CustomsReferenceDate"/>
+                    </xsl:element>
+                </xsl:if>
+                <xsl:if test="mad:group[@name = 'general']/tr:Customs/@Customsname">
+                    <xsl:element name="nameAndAddress">
+                        <xsl:if test="mad:group[@name = 'general']/tr:Customs/@Customsname">
+                            <xsl:element name="name">
+                                <xsl:value-of
+                                    select="mad:group[@name = 'general']/tr:Customs/@Customsname"/>
+                            </xsl:element>
+                        </xsl:if>
+                        <xsl:if test="mad:group[@name = 'general']/tr:Customs/@Customscity">
+                            <xsl:element name="city">
+                                <xsl:value-of
+                                    select="mad:group[@name = 'general']/tr:Customs/@Customscity"/>
+                            </xsl:element>
+                        </xsl:if>
+                    </xsl:element>
+                </xsl:if>
+            </xsl:element>
+            <!--Currency-->
+            <xsl:if test="mad:group[@name = 'general']/tr:currency/@currencycurrencyISOCode">
+                <xsl:element name="currency">
+                    <xsl:if test="mad:group[@name = 'general']/tr:currency/@currencycurrencyISOCode">
+                        <xsl:attribute name="currencyISOCode">
+                            <xsl:value-of
+                                select="mad:group[@name = 'general']/tr:currency/@currencycurrencyISOCode"
+                            />
+                        </xsl:attribute>
+                    </xsl:if>
+                    <xsl:if test="mad:group[@name = 'general']/tr:currency/@currencycurrencyISOCode">
+                        <xsl:element name="currencyFunction">
+                            <xsl:value-of
+                                select="mad:group[@name = 'general']/tr:currency/@currencycurrencyFunction"
+                            />
+                        </xsl:element>
+                    </xsl:if>
+                    <xsl:if test="mad:group[@name = 'general']/tr:currency/@currencyrateOfChange">
+                        <xsl:element name="rateOfChange">
+                            <xsl:value-of
+                                select="mad:group[@name = 'general']/tr:currency/@currencyrateOfChange"
+                            />
+                        </xsl:element>
+                    </xsl:if>
+                </xsl:element>
+            </xsl:if>
+            <!--paymentTerms-->
+            <xsl:if
+                test="mad:group[@name = 'general']/tr:paymentTerms/@paymentTermspaymentTermsEvent">
+                <xsl:element name="paymentTerms">
+                    <xsl:if
+                        test="mad:group[@name = 'general']/tr:paymentTerms/@paymentTermspaymentTermsEvent">
+                        <xsl:attribute name="paymentTermsEvent">
+                            <xsl:value-of
+                                select="mad:group[@name = 'general']/tr:paymentTerms/@paymentTermspaymentTermsEvent"
+                            />
+                        </xsl:attribute>
+                    </xsl:if>
+                    <xsl:if
+                        test="mad:group[@name = 'general']/tr:paymentTerms/@paymentTermsPaymentTermsRelationTime">
+                        <xsl:attribute name="PaymentTermsRelationTime">
+                            <xsl:value-of
+                                select="mad:group[@name = 'general']/tr:paymentTerms/@paymentTermsPaymentTermsRelationTime"
+                            />
+                        </xsl:attribute>
+                    </xsl:if>
+
+                </xsl:element>
+            </xsl:if>
+            <!--shipmentDetail-->
+            <xsl:if
+                test="mad:group[@name = 'general']/tr:shipmentDetail/@shipmentDetailshipmentDetail">
+                <xsl:element name="shipmentDetail">
+                    <xsl:if
+                        test="mad:group[@name = 'general']/tr:shipmentDetail/@shipmentDetailshipmentDetail">
+                        <xsl:value-of
+                            select="mad:group[@name = 'general']/tr:shipmentDetail/@shipmentDetailshipmentDetail"
+                        />
+                    </xsl:if>
+                </xsl:element>
+            </xsl:if>
+
+            <!--allowanceCharge-->
+            <xsl:if
+                test="mad:group[@name = 'general']/tr:allowanceCharge/@allowanceChargeallowanceChargeType">
+                <xsl:element name="allowanceCharge">
+                    <xsl:if
+                        test="mad:group[@name = 'general']/tr:allowanceCharge/@allowanceChargeallowanceChargeType">
+                        <xsl:attribute name="allowanceChargeType">
+                            <xsl:value-of
+                                select="mad:group[@name = 'general']/tr:allowanceCharge/@allowanceChargeallowanceChargeType"
+                            />
+                        </xsl:attribute>
+                    </xsl:if>
+                    <xsl:if
+                        test="mad:group[@name = 'general']/tr:allowanceCharge/@allowanceChargesettlementType">
+                        <xsl:attribute name="settlementType">
+                            <xsl:value-of
+                                select="mad:group[@name = 'general']/tr:allowanceCharge/@allowanceChargesettlementType"
+                            />
+                        </xsl:attribute>
+                    </xsl:if>
+                    <xsl:if
+                        test="mad:group[@name = 'general']/tr:allowanceCharge/@allowanceChargesequenceNumber">
+                        <xsl:attribute name="sequenceNumber">
+                            <xsl:value-of
+                                select="mad:group[@name = 'general']/tr:allowanceCharge/@allowanceChargesequenceNumber"
+                            />
+                        </xsl:attribute>
+                    </xsl:if>
+                    <xsl:if
+                        test="mad:group[@name = 'general']/tr:allowanceCharge/@allowanceChargespecialServicesType">
+                        <xsl:element name="specialServicesType">
+                            <xsl:value-of
+                                select="mad:group[@name = 'general']/tr:allowanceCharge/@allowanceChargespecialServicesType"
+                            />
+                        </xsl:element>
+                    </xsl:if>
+                    <xsl:if
+                        test="mad:group[@name = 'general']/tr:allowanceCharge/@allowanceChargerateBase">
+                        <xsl:element name="monetaryAmountOrPercentage">
+                            <xsl:element name="rate">
+                                <xsl:if
+                                    test="mad:group[@name = 'general']/tr:allowanceCharge/@allowanceChargerateBase">
+                                    <xsl:attribute name="base">
+                                        <xsl:value-of
+                                            select="mad:group[@name = 'general']/tr:allowanceCharge/@allowanceChargerateBase"
+                                        />
+                                    </xsl:attribute>
+                                </xsl:if>
+                                <xsl:element name="percentage">
+                                    <xsl:value-of
+                                        select="mad:group[@name = 'general']/tr:allowanceCharge/@allowanceChargepercentage"
+                                    />
+                                </xsl:element>
+                            </xsl:element>
+                        </xsl:element>
+                    </xsl:if>
+                </xsl:element>
+            </xsl:if>
+            <!--lineItem-->
+            <xsl:for-each select="mad:table[@name = 'detalle']/mad:row/mad:column/tr:Concepto">
+                <xsl:element name="lineItem">
+                    <xsl:if test="@type">
+                        <xsl:attribute name="type">
+                            <xsl:value-of select="@type"/>
+                        </xsl:attribute>
+                    </xsl:if>
+                    <xsl:if test="@number">
+                        <xsl:attribute name="number">
+                            <xsl:value-of select="@number"/>
+                        </xsl:attribute>
+                    </xsl:if>
+                    <xsl:if test="tr:tradeItemIdentification/@gtin">
+                        <xsl:element name="tradeItemIdentification">
+                            <xsl:element name="gtin">
+                                <xsl:value-of select="tr:tradeItemIdentification/@gtin"/>
+                            </xsl:element>
+                        </xsl:element>
+                    </xsl:if>
+                    <xsl:if test="tr:alternateTradeItemIdentification">
+                        <xsl:element name="alternateTradeItemIdentification">
+                            <xsl:value-of select="tr:alternateTradeItemIdentification"/>
+                        </xsl:element>
+                    </xsl:if>
+                    <xsl:if test="tr:tradeItemDescriptionInformation">
+                        <xsl:element name="tradeItemDescriptionInformation">
+                            <xsl:attribute name="language">
+                                <xsl:value-of select="tr:tradeItemDescriptionInformation/@language"
+                                />
+                            </xsl:attribute>
+                            <xsl:value-of select="tr:tradeItemDescriptionInformation/tr:longText"/>
+                        </xsl:element>
+                    </xsl:if>
+                    <xsl:if test="tr:invoicedQuantity/@unitOfMeasure">
+                        <xsl:element name="invoicedQuantity">
+                            <xsl:attribute name="unitOfMeasure">
+                                <xsl:value-of select="tr:invoicedQuantity/@unitOfMeasure"/>
+                            </xsl:attribute>
+                            <xsl:value-of select="tr:invoicedQuantity"/>
+                        </xsl:element>
+                    </xsl:if>
+                    <xsl:if test="tr:aditionalQuantity">
+                        <xsl:element name="aditionalQuantity">
+                            <xsl:attribute name="QuantityType">
+                                <xsl:value-of select="tr:aditionalQuantity/@QuantityType"/>
+                            </xsl:attribute>
+                            <xsl:value-of select="tr:aditionalQuantity"/>
+                        </xsl:element>
+                    </xsl:if>
+                    <xsl:if test="tr:grossPrice">
+                        <xsl:element name="grossPrice">
+                            <xsl:element name="Amount">
+                                <xsl:value-of select="tr:grossPrice/tr:Amount"/>
+                            </xsl:element>
+                        </xsl:element>
+                    </xsl:if>
+                    <xsl:if test="tr:netPrice">
+                        <xsl:element name="netPrice">
+                            <xsl:element name="Amount">
+                                <xsl:value-of select="tr:netPrice/tr:Amount"/>
+                            </xsl:element>
+                        </xsl:element>
+                    </xsl:if>
+                    <xsl:if test="tr:AdditionalInformation">
+                        <xsl:element name="AdditionalInformation">
+                            <xsl:element name="referenceIdentification">
+                                <xsl:attribute name="type">
+                                    <xsl:value-of
+                                        select="tr:AdditionalInformation/tr:referenceIdentification/@QuantityType"
+                                    />
+                                </xsl:attribute>
+                                <xsl:value-of
+                                    select="tr:AdditionalInformation/tr:referenceIdentification"/>
+                            </xsl:element>
+                        </xsl:element>
+                    </xsl:if>
+                    <xsl:if test="tr:Customs">
+                        <xsl:element name="Customs"/>
+                    </xsl:if>
+                    <xsl:if test="tr:LogisticUnits">
+                        <xsl:element name="LogisticUnits"/>
+                    </xsl:if>
+                    <xsl:if test="tr:palletInformation">
+                        <xsl:element name="palletInformation"/>
+                    </xsl:if>
+                    <xsl:if test="tr:extendedAttributes">
+                        <xsl:element name="extendedAttributes">
+                            <xsl:element name="lotNumber">
+                                <xsl:value-of select="tr:extendedAttributes/tr:lotNumber"/>
+                            </xsl:element>
+                        </xsl:element>
+                    </xsl:if>
+                    <xsl:if test="tr:allowanceCharge">
+                        <xsl:element name="allowanceCharge"/>
+                    </xsl:if>
+                    <xsl:if test="tr:tradeItemTaxInformation">
+                        <xsl:element name="tradeItemTaxInformation">
+                            <xsl:element name="taxTypeDescription">
+                                <xsl:value-of
+                                    select="tr:tradeItemTaxInformation/tr:taxTypeDescription"/>
+                            </xsl:element>
+                            <xsl:element name="referenceNumber">
+                                <xsl:value-of select="tr:tradeItemTaxInformation/tr:referenceNumber"
+                                />
+                            </xsl:element>
+                            <xsl:element name="tradeItemTaxAmount">
+                                <xsl:element name="taxPercentage">
+                                    <xsl:value-of
+                                        select="tr:tradeItemTaxInformation/tr:tradeItemTaxAmount/tr:taxPercentage"
+                                    />
+                                </xsl:element>
+                                <xsl:element name="taxAmount">
+                                    <xsl:value-of
+                                        select="tr:tradeItemTaxInformation/tr:tradeItemTaxAmount/tr:taxAmount"
+                                    />
+                                </xsl:element>
+                            </xsl:element>
+                            <xsl:element name="taxCategory">
+                                <xsl:value-of select="tr:tradeItemTaxInformation/tr:taxCategory"/>
+                            </xsl:element>
+                        </xsl:element>
+                    </xsl:if>
+                    <xsl:if test="tr:totalLineAmount">
+                        <xsl:element name="totalLineAmount">
+                            <xsl:element name="grossAmount">
+                                <xsl:value-of select="tr:totalLineAmount/tr:grossAmount/tr:Amount"/>
+                            </xsl:element>
+                            <xsl:element name="netAmount">
+                                <xsl:value-of select="tr:totalLineAmount/tr:netAmount/tr:Amount"/>
+                            </xsl:element>
+                        </xsl:element>
+                    </xsl:if>
+                </xsl:element>
+            </xsl:for-each>
+
+            <!--totalAmount-->
+            <xsl:if test="mad:group[@name = 'general']/tr:totalAmount/@totalAmountAmount">
+                <xsl:element name="totalAmount">
+                    <xsl:element name="Amount">
+                        <xsl:value-of select="mad:group[@name = 'general']/tr:totalAmount/@totalAmountAmount"/>
+                    </xsl:element>
+                </xsl:element>
+            </xsl:if>
+            
+            <!--TotalAllowanceCharge-->
+            <xsl:if test="mad:group[@name = 'general']/tr:TotalAllowanceCharge/@TotalAllowanceChargeallowanceOrChargeType">
+                <xsl:element name="TotalAllowanceCharge">
+                    <xsl:attribute name="allowanceOrChargeType">
+                        <xsl:value-of select="mad:group[@name = 'general']/tr:TotalAllowanceCharge/@TotalAllowanceChargeallowanceOrChargeType"/>
+                    </xsl:attribute>
+                    <xsl:element name="specialServicesType">
+                        <xsl:value-of select="mad:group[@name = 'general']/tr:TotalAllowanceCharge/@TotalAllowanceChargespecialServicesType"/>
+                    </xsl:element>
+                    <xsl:element name="Amount">
+                        <xsl:value-of select="mad:group[@name = 'general']/tr:TotalAllowanceCharge/@TotalAllowanceChargeAmount"/>
+                    </xsl:element>
+                </xsl:element>
+            </xsl:if>
+            
+            <!--baseAmount-->
+            <xsl:if test="mad:group[@name = 'general']/tr:baseAmount/@baseAmountAmount">
+                <xsl:element name="baseAmount">
+                    <xsl:element name="Amount">
+                        <xsl:value-of select="mad:group[@name = 'general']/tr:baseAmount/@baseAmountAmount"/>
+                    </xsl:element>
+                </xsl:element>
+            </xsl:if>
+            
+            <!--baseAmount-->
+            <xsl:if test="mad:group[@name = 'general']/tr:tax/@taxtype">
+                <xsl:element name="tax">
+                    <xsl:attribute name="type">
+                        <xsl:value-of select="mad:group[@name = 'general']/tr:tax/@taxtype"/>
+                    </xsl:attribute>
+                    <xsl:element name="taxPercentage">
+                        <xsl:value-of select="mad:group[@name = 'general']/tr:tax/@taxtaxPercentage"/>
+                    </xsl:element>
+                    <xsl:element name="taxAmount">
+                        <xsl:value-of select="mad:group[@name = 'general']/tr:tax/@taxtaxAmount"/>
+                    </xsl:element>
+                    <xsl:element name="taxCategory">
+                        <xsl:value-of select="mad:group[@name = 'general']/tr:tax/@taxtaxCategory"/>
+                    </xsl:element>
+                </xsl:element>
+            </xsl:if>
+            
+            <!--payableAmount-->
+            <xsl:if test="mad:group[@name = 'general']/tr:payableAmount/@payableAmountAmount">
+                <xsl:element name="payableAmount">
+                    <xsl:element name="Amount">
+                        <xsl:value-of select="mad:group[@name = 'general']/tr:payableAmount/@payableAmountAmount"/>
+                    </xsl:element>
+                </xsl:element>
+            </xsl:if>
+            
+        </xsl:element>
+    </xsl:template>
+</xsl:stylesheet>
