@@ -21,15 +21,20 @@ No es lo mismo que un **complemento** (Pagos, Carta Porte, Comercio Exterior), q
 
 ## Cómo funciona en XSA
 
-```mermaid
-flowchart LR
-    A["TXT del emisor"] --> B["Conector<br/>.xconv"]
-    B --> C["Adaptador<br/>.xsa"]
-    C --> D["XML de Tralix<br/>con datos de la addenda"]
-    D --> E["XSA"]
-    F["Addenda<br/>.xao"] --> E
-    E --> G["CFDI con cfdi:Addenda"]
-    H["Esquema .xsd"] -. valida .-> G
+```text
+TXT del emisor
+      │
+      ▼
+Conector (.xconv)        convierte el TXT en XML
+      │
+      ▼
+Adaptador (.xsa)         genera el XML de Tralix con los datos de la addenda
+      │
+      ▼
+XSA  ◄── Addenda (.xao)  arma el nodo que pide la empresa
+      │
+      ▼
+CFDI con cfdi:Addenda    se valida con el esquema (.xsd), si existe
 ```
 
 1. El **conector** convierte el TXT en XML.
